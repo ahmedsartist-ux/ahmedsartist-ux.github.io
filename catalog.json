@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-11-29T08:02:36Z",
+ "updated": "2026-11-29T17:49:18Z",
  "seller": {
   "nameAr": "م. أحمد سعد",
   "nameEn": "Eng. Ahmed Saad",
@@ -11,7 +11,7 @@
   "mac": {
    "bundle": "com.ahmedsaad.asstore",
    "app": "AS Store.app",
-   "version": "1.0.0",
+   "version": "1.1.0",
    "minOS": "13.0",
    "downloads": [
     {
@@ -19,13 +19,13 @@
      "label": "أي ماك (Apple Silicon و Intel)",
      "file": "AS-Store-mac.zip",
      "url": "https://github.com/ahmedsartist-ux/AS-Store/releases/latest/download/AS-Store-mac.zip",
-     "sha256": "dd03972d808541333271e78e286396829bb0e1cacc0df9846b3b3c3227598111",
-     "size": 844105
+     "sha256": "7b78606935463ba2da0d3c5efe970dbe3e8cd792c361de8b73269d62387c99fa",
+     "size": 848127
     }
    ]
   },
   "windows": {
-   "version": "1.0.0",
+   "version": "1.1.0",
    "exe": "AS Store.exe",
    "folder": "AS Store",
    "downloads": [
@@ -34,8 +34,8 @@
      "label": "Windows 64-bit",
      "file": "AS-Store-windows.zip",
      "url": "https://github.com/ahmedsartist-ux/AS-Store/releases/latest/download/AS-Store-windows.zip",
-     "sha256": "002fb7f792c332e7652339ff9fdc4a1ee62a8a359af2d1f6421d0cf4d100e8bb",
-     "size": 115157869
+     "sha256": "8bab186bf24a6db1bc4f2169de227a4b70f776e39f6a4e10aa814480103c09ac",
+     "size": 115163720
     }
    ]
   }
@@ -434,7 +434,7 @@
     "mac": {
      "bundle": "com.ahmedsaad.ashasr",
      "app": "AS Hasr.app",
-     "version": "1.0.0",
+     "version": "2.0.0",
      "minOS": "13.0",
      "downloads": [
       {
@@ -442,13 +442,13 @@
        "label": "Apple Silicon (M1 – M4) بس",
        "file": "AS-Hasr-mac.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Hasr/releases/latest/download/AS-Hasr-mac.zip",
-       "sha256": "e85339616c4a6a8c04512c8f0d8c6078388ac4e0868dea03a3197decdddc5afe",
-       "size": 178085499
+       "sha256": "fef553562f1dba87874c6914e861df029e64b97c7bb8706480d21b41ceca9841",
+       "size": 178631323
       }
      ]
     },
     "windows": {
-     "version": "1.0.0",
+     "version": "2.0.0",
      "exe": "AS Hasr.exe",
      "folder": "AS Hasr",
      "downloads": [
@@ -457,8 +457,8 @@
        "label": "Windows 64-bit",
        "file": "AS-Hasr-windows.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Hasr/releases/latest/download/AS-Hasr-windows.zip",
-       "sha256": "fb102273f8f674bc15c94e20aaf0e9c8a43a0d559d9aa3b2dd8838b8d6d5fa91",
-       "size": 215157880
+       "sha256": "bb857711189a9b2280f2aa4905c2293bc1a7b4308be2bd7e209e8b80b8089139",
+       "size": 216313065
       }
      ]
     }

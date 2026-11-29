@@ -51,7 +51,8 @@
   const clean = (s, max) => (s || "").replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, max);
   const req = {
     p: clean(q.get("p"), 40), d: clean(q.get("d"), 24).toUpperCase(), n: clean(q.get("n"), 60),
-    m: clean(q.get("m"), 20).replace(/\D/g, ""), t: clean(q.get("t"), 40), k: q.get("k") === "renew" ? "renew" : ""
+    m: clean(q.get("m"), 20).replace(/\D/g, ""), t: clean(q.get("t"), 40), k: q.get("k") === "renew" ? "renew" : "",
+    r: /^[a-z0-9-]{1,20}$/.test(q.get("r") || "") ? q.get("r") : ""
   };
   const card = document.getElementById("card"), foot = document.getElementById("foot");
   const h = (tag, attrs, ...kids) => {
@@ -66,7 +67,7 @@
     return;
   }
   const params = new URLSearchParams();
-  for (const k of ["p", "d", "n", "m", "t", "k"]) if (req[k]) params.set(k, req[k]);
+  for (const k of ["p", "d", "n", "m", "t", "k", "r"]) if (req[k]) params.set(k, req[k]);
   const appURL = "ascontrol://req?" + params.toString();
 
   const copyBtn = (v) => {
@@ -84,7 +85,7 @@
   if (req.k) title.append(h("span", { class: "renew", text: "عميل قديم" }));
   card.append(
     h("header", {}, h("img", { src: "../icons/as-control.png", alt: "" }), h("div", {}, title, h("p", { text: "افتحه في AS Control والبيانات هتبقى متكتبة" }))),
-    h("dl", {}, row("البرنامج", req.p, "code"), row("الاسم", req.n), row("الموبايل", req.m, "code"), row("كود الجهاز", req.d, "code"), req.t ? row("المدة المطلوبة", req.t) : null),
+    h("dl", {}, row("البرنامج", req.p, "code"), row("الاسم", req.n), row("الموبايل", req.m, "code"), row("كود الجهاز", req.d, "code"), req.t ? row("المدة المطلوبة", req.t) : null, req.r ? row("الباقة المطلوبة", ({ basic: "أساسي", office: "مكاتب", business: "شركات" })[req.r] || req.r) : null),
     h("a", { class: "open", href: appURL, text: "افتح في AS Control" })
   );
   const mobile = /android|iphone|ipad|ipod/i.test(navigator.userAgent);
