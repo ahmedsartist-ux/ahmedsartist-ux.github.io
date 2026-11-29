@@ -196,3 +196,11 @@ h2.sec { font-size: 21px; margin: 6px 0 14px; }
   .app-head img { width: 84px; height: 84px; }
   .shots { grid-auto-columns: 92%; }
 }
+
+/* Inside the AS Store app (Windows): install buttons on every row */
+.act { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 4px; align-self: center; }
+.pill { border: 1px solid var(--line); background: var(--paper); color: var(--brand); border-radius: 999px; padding: 6px 16px; font-weight: 600; font-size: 14px; cursor: pointer; }
+.pill.on { background: var(--brand); color: var(--brand-ink); border-color: transparent; }
+.act progress { width: 90px; accent-color: var(--brand); }
+.act .err { color: #C0392B; font-size: 12px; max-width: 180px; text-align: end; }
+.app-head .act { margin-top: 12px; align-items: flex-start; }

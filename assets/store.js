@@ -3,7 +3,11 @@
 // from AS Control) and shows the list and each program's page. Everything from the files goes in as text.
 (() => {
   const WA = "201019752501";
-  const state = { catalog: null, shop: null, platform: "all", os: detectOS(), arch: null };
+  // Inside the AS Store app for Windows the page gets `window.asstore` and installs programs itself.
+  const native = window.asstore || null;
+  const SITE = native ? "https://ahmedsartist-ux.github.io/" : "";
+  const asset = (p) => (/^https:\/\//.test(p) ? p : SITE + p);
+  const state = { catalog: null, shop: null, platform: "all", os: native ? "windows" : detectOS(), arch: null, installed: {}, phase: {} };
   const $ = (s, el = document) => el.querySelector(s);
 
   function h(tag, attrs, ...kids) {
@@ -67,7 +71,12 @@
     const box = $("#hero-actions"), note = $("#hero-note");
     box.textContent = ""; note.textContent = "";
     const store = state.catalog.store && state.catalog.store.mac;
-    if (state.os === "mac" && store) {
+    if (native) {
+      const ups = state.catalog.apps.filter((a) => winBuild(a) && state.installed[a.id] && newer(winBuild(a).version, state.installed[a.id].version));
+      box.append(h("a", { class: "btn btn-primary", href: "#catalog", text: "شوف البرامج" }));
+      if (ups.length) box.append(h("button", { type: "button", class: "btn btn-plain", text: `حدّث الكل (${ups.length})`, onclick: () => ups.reduce((p, a) => p.then(() => install(a)), Promise.resolve()) }));
+      note.textContent = "البرامج بتتثبّت وتتحدّث من هنا. التفعيل بيتطلب من جوّه كل برنامج.";
+    } else if (state.os === "mac" && store) {
       box.append(h("a", { class: "btn btn-primary", href: store.downloads[0].url },
         h("img", { src: "icons/as-store.png", alt: "" }),
         h("span", { class: "stack" }, "نزّل AS Store للماك", h("small", { text: "ثبّت كل البرامج وحدّثها من مكان واحد" }))));
@@ -86,7 +95,7 @@
     const rots = [-7, 4, -3, 6, 3, -5, 7, -2, -6, 2, 5, -4, 6, -3, 4, -6, 3];
     state.catalog.apps.slice(0, 16).forEach((a, i) => {
       wall.append(h("a", { href: "#/app/" + a.id, style: `--rot:${rots[i % rots.length]}deg;--dy:${(i % 3) * 3}px;--i:${i}`, "aria-label": a.name },
-        h("img", { src: a.icon, alt: "", width: 128, height: 128, loading: i < 8 ? "eager" : "lazy" }),
+        h("img", { src: asset(a.icon), alt: "", width: 128, height: 128, loading: i < 8 ? "eager" : "lazy" }),
         h("span", { class: "tip", text: a.name })));
     });
     if (!sessionStorageGet("dropped")) { wall.classList.add("drop"); sessionStorageSet("dropped", "1"); }
@@ -116,9 +125,58 @@
     const plans = plansFor(a.id);
     return h("li", { class: "app-row" },
       h("a", { href: "#/app/" + a.id },
-        h("img", { src: a.icon, alt: "", width: 72, height: 72, loading: "lazy" }),
+        h("img", { src: asset(a.icon), alt: "", width: 72, height: 72, loading: "lazy" }),
         h("div", {}, h("h3", { text: a.name }), h("p", { text: a.tagline }), chips(a)),
-        plans.length ? h("span", { class: "price", text: "من " + plans[0].price }) : null));
+        native ? actionButton(a) : plans.length ? h("span", { class: "price", text: "من " + plans[0].price }) : null));
+  }
+
+  // ---- Installing (Windows app only)
+
+  const winBuild = (a) => (a.platforms.windows && Array.isArray(a.platforms.windows.downloads) && a.platforms.windows.downloads.length ? a.platforms.windows : null);
+  const newer = (x, y) => {
+    const a = String(x).split(".").map(Number), b = String(y).split(".").map(Number);
+    for (let i = 0; i < Math.max(a.length, b.length); i++) { const d = (a[i] || 0) - (b[i] || 0); if (d) return d > 0; }
+    return false;
+  };
+
+  function actionButton(a) {
+    const box = h("span", { class: "act", "data-act": a.id });
+    fillAction(box, a);
+    return box;
+  }
+
+  function fillAction(box, a) {
+    box.textContent = "";
+    const ph = state.phase[a.id];
+    const stop = (fn) => (e) => { e.preventDefault(); e.stopPropagation(); fn(); };
+    if (ph && ph.kind === "downloading") { box.append(h("progress", { max: 1, value: ph.p || 0, "aria-label": "بيتحمّل" })); return; }
+    if (ph && ph.kind === "installing") { box.append(h("span", { class: "chip", text: "بيتثبّت…" })); return; }
+    const b = winBuild(a), have = state.installed[a.id];
+    if (b && have) {
+      if (newer(b.version, have.version)) box.append(h("button", { type: "button", class: "pill on", text: "تحديث", onclick: stop(() => install(a)) }));
+      else box.append(h("button", { type: "button", class: "pill", text: "فتح", onclick: stop(() => native.open(a.id)) }));
+    } else if (b) {
+      box.append(h("button", { type: "button", class: "pill on", text: ph && ph.kind === "failed" ? "جرّب تاني" : "تثبيت", onclick: stop(() => install(a)) }));
+    } else if (a.platforms.windows) {
+      box.append(h("span", { class: "chip", text: "قريب" }));
+    } else {
+      box.append(h("span", { class: "chip", text: a.platforms.mac ? "للماك" : "للموبايل" }));
+    }
+    if (ph && ph.kind === "failed") box.append(h("span", { class: "err", text: ph.message }));
+  }
+
+  function refreshAction(id) {
+    const a = state.catalog.apps.find((x) => x.id === id);
+    document.querySelectorAll(`[data-act="${CSS.escape(id)}"]`).forEach((el) => fillAction(el, a));
+  }
+
+  async function install(a) {
+    state.phase[a.id] = { kind: "downloading", p: 0 };
+    refreshAction(a.id);
+    const r = await native.install(a.id);
+    state.phase[a.id] = r && r.ok ? undefined : { kind: "failed", message: (r && r.message) || "التثبيت ما نجحش." };
+    state.installed = await native.installed();
+    refreshAction(a.id);
   }
 
   // ---- Program page
@@ -131,17 +189,17 @@
     document.title = a.name + " — AS Store";
 
     const head = h("div", { class: "app-head" },
-      h("img", { src: a.icon, alt: "", width: 120, height: 120 }),
-      h("div", {}, h("h1", { text: a.name }), h("p", { text: a.tagline }), chips(a)));
+      h("img", { src: asset(a.icon), alt: "", width: 120, height: 120 }),
+      h("div", {}, h("h1", { text: a.name }), h("p", { text: a.tagline }), chips(a), native ? actionButton(a) : null));
 
     const main = h("div", {});
     if (a.shots && a.shots.length) {
       const strip = h("div", { class: "shots" + (a.shots.length === 1 ? " single" : ""), role: "list" });
       a.shots.forEach((s, i) => strip.append(h("button", { type: "button", role: "listitem", "aria-label": `صورة ${i + 1} من ${a.name}`, onclick: () => openShot(s) },
-        h("img", { src: s, alt: `${a.name} — صورة ${i + 1}`, loading: "lazy" }))));
+        h("img", { src: asset(s), alt: `${a.name} — صورة ${i + 1}`, loading: "lazy" }))));
       main.append(strip);
     } else {
-      main.append(h("div", { class: "noshot" }, h("img", { src: a.icon, alt: "" })));
+      main.append(h("div", { class: "noshot" }, h("img", { src: asset(a.icon), alt: "" })));
     }
     main.append(h("p", { class: "about", text: a.about }));
     main.append(h("h2", { class: "sec", text: "بيعمل إيه" }));
@@ -217,7 +275,7 @@
 
   function openShot(src) {
     const d = $("#lightbox");
-    $("img", d).src = src;
+    $("img", d).src = asset(src);
     if (d.showModal) d.showModal();
   }
 
@@ -255,12 +313,18 @@
   async function start() {
     if (state.os === "mac") state.arch = macArch();
     try {
-      state.catalog = await getJSON("catalog.json");
+      state.catalog = await getJSON(SITE + "catalog.json");
     } catch (e) {
       $("#catalog").append(h("p", { class: "empty-filter", text: "القايمة ما حمّلتش. اعمل تحديث للصفحة، أو كلّمني على واتساب 01019752501." }));
       return;
     }
-    try { state.shop = await getJSON("shop.json"); } catch (_) { state.shop = null; }
+    try { state.shop = await getJSON(SITE + "shop.json"); } catch (_) { state.shop = null; }
+    if (native) {
+      state.installed = await native.installed();
+      native.onProgress((id, kind, p) => {
+        if (kind === "downloading" || kind === "installing") { state.phase[id] = { kind, p }; refreshAction(id); }
+      });
+    }
     if (state.os === "android" || state.os === "ios") {
       state.platform = "phone";
       document.querySelectorAll(".filters button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.platform === "phone")));

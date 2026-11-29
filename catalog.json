@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-11-29T05:52:11Z",
+ "updated": "2026-11-29T07:27:29Z",
  "seller": {
   "nameAr": "م. أحمد سعد",
   "nameEn": "Eng. Ahmed Saad",
@@ -18,7 +18,24 @@
      "arch": "universal",
      "label": "أي ماك (Apple Silicon و Intel)",
      "file": "AS-Store-mac.zip",
-     "url": "https://github.com/ahmedsartist-ux/AS-Store/releases/latest/download/AS-Store-mac.zip"
+     "url": "https://github.com/ahmedsartist-ux/AS-Store/releases/latest/download/AS-Store-mac.zip",
+     "sha256": "dd03972d808541333271e78e286396829bb0e1cacc0df9846b3b3c3227598111",
+     "size": 844105
+    }
+   ]
+  },
+  "windows": {
+   "version": "1.0.0",
+   "exe": "AS Store.exe",
+   "folder": "AS Store",
+   "downloads": [
+    {
+     "arch": "x64",
+     "label": "Windows 64-bit",
+     "file": "AS-Store-windows.zip",
+     "url": "https://github.com/ahmedsartist-ux/AS-Store/releases/latest/download/AS-Store-windows.zip",
+     "sha256": "002fb7f792c332e7652339ff9fdc4a1ee62a8a359af2d1f6421d0cf4d100e8bb",
+     "size": 115157869
     }
    ]
   }
@@ -75,13 +92,17 @@
        "arch": "arm64",
        "label": "Apple Silicon (M1 – M4)",
        "file": "AS-Fonts-mac-AppleSilicon.zip",
-       "url": "https://github.com/ahmedsartist-ux/AS-Fonts/releases/latest/download/AS-Fonts-mac-AppleSilicon.zip"
+       "url": "https://github.com/ahmedsartist-ux/AS-Fonts/releases/latest/download/AS-Fonts-mac-AppleSilicon.zip",
+       "sha256": "9fa81926f59ef94733e11b16b241d57a0771838758c3c4fe040c45f4ff6aa80d",
+       "size": 130571572
       },
       {
        "arch": "x86_64",
        "label": "Intel",
        "file": "AS-Fonts-mac-Intel.zip",
-       "url": "https://github.com/ahmedsartist-ux/AS-Fonts/releases/latest/download/AS-Fonts-mac-Intel.zip"
+       "url": "https://github.com/ahmedsartist-ux/AS-Fonts/releases/latest/download/AS-Fonts-mac-Intel.zip",
+       "sha256": "09ff65fcc9099352ff87b47881fddca0024cd13f423fbd1aa92584190d5fcea8",
+       "size": 136539817
       }
      ]
     },
@@ -120,13 +141,17 @@
        "arch": "arm64",
        "label": "Apple Silicon (M1 – M4)",
        "file": "AS-Vector-mac-AppleSilicon.zip",
-       "url": "https://github.com/ahmedsartist-ux/AS-Vector/releases/latest/download/AS-Vector-mac-AppleSilicon.zip"
+       "url": "https://github.com/ahmedsartist-ux/AS-Vector/releases/latest/download/AS-Vector-mac-AppleSilicon.zip",
+       "sha256": "c531c869f77cc66a7aa3ad575de5c6cf54b03fbe8aff843ba205eef9db4b4aa6",
+       "size": 174338888
       },
       {
        "arch": "x86_64",
        "label": "Intel",
        "file": "AS-Vector-mac-Intel.zip",
-       "url": "https://github.com/ahmedsartist-ux/AS-Vector/releases/latest/download/AS-Vector-mac-Intel.zip"
+       "url": "https://github.com/ahmedsartist-ux/AS-Vector/releases/latest/download/AS-Vector-mac-Intel.zip",
+       "sha256": "f59f2b5d004d7c6f2ad4659c926bb6feb2e5e241718ae14b589fcf4e549f0257",
+       "size": 154912895
       }
      ]
     }
@@ -163,13 +188,17 @@
        "arch": "arm64",
        "label": "Apple Silicon (M1 – M4)",
        "file": "AS-Barcode-mac-AppleSilicon.zip",
-       "url": "https://github.com/ahmedsartist-ux/AS-Barcode/releases/latest/download/AS-Barcode-mac-AppleSilicon.zip"
+       "url": "https://github.com/ahmedsartist-ux/AS-Barcode/releases/latest/download/AS-Barcode-mac-AppleSilicon.zip",
+       "sha256": "6e580b51fd973adf9639fb61bc7f6f3f719dcf0338318527cc4be596f7fb734a",
+       "size": 122199388
       },
       {
        "arch": "x86_64",
        "label": "Intel",
        "file": "AS-Barcode-mac-Intel.zip",
-       "url": "https://github.com/ahmedsartist-ux/AS-Barcode/releases/latest/download/AS-Barcode-mac-Intel.zip"
+       "url": "https://github.com/ahmedsartist-ux/AS-Barcode/releases/latest/download/AS-Barcode-mac-Intel.zip",
+       "sha256": "2ca857f3f2cbb2717db832b60cda8f98300b8ea2a34ec7bea3c34c1b7680595f",
+       "size": 128068101
       }
      ]
     },
@@ -208,7 +237,9 @@
        "arch": "arm64",
        "label": "Apple Silicon (M1 – M4) بس",
        "file": "AS-Convert-mac.zip",
-       "url": "https://github.com/ahmedsartist-ux/AS-Convert/releases/latest/download/AS-Convert-mac.zip"
+       "url": "https://github.com/ahmedsartist-ux/AS-Convert/releases/latest/download/AS-Convert-mac.zip",
+       "sha256": "3269550afce3ebe371224eafc29a5026fa193192911379e28b7a48d5c52665a8",
+       "size": 201857827
       }
      ]
     }
@@ -242,13 +273,17 @@
        "arch": "arm64",
        "label": "Apple Silicon (M1 – M4)",
        "file": "AS-Struct-mac-AppleSilicon.zip",
-       "url": "https://github.com/ahmedsartist-ux/AS-Struct/releases/latest/download/AS-Struct-mac-AppleSilicon.zip"
+       "url": "https://github.com/ahmedsartist-ux/AS-Struct/releases/latest/download/AS-Struct-mac-AppleSilicon.zip",
+       "sha256": "b93ed673262911379a96caeb6548d19602e16abf03ebe2fd431a4f1a0c887244",
+       "size": 293300665
       },
       {
        "arch": "x86_64",
        "label": "Intel",
        "file": "AS-Struct-mac-Intel.zip",
-       "url": "https://github.com/ahmedsartist-ux/AS-Struct/releases/latest/download/AS-Struct-mac-Intel.zip"
+       "url": "https://github.com/ahmedsartist-ux/AS-Struct/releases/latest/download/AS-Struct-mac-Intel.zip",
+       "sha256": "f0b8fa5abe406e69cc4def655a3110544cbc87544f86d63a41763a092b531c67",
+       "size": 299389177
       }
      ]
     }
@@ -281,13 +316,17 @@
        "arch": "arm64",
        "label": "Apple Silicon (M1 – M4)",
        "file": "CivilCAD-mac-AppleSilicon.zip",
-       "url": "https://github.com/ahmedsartist-ux/CivilCAD/releases/latest/download/CivilCAD-mac-AppleSilicon.zip"
+       "url": "https://github.com/ahmedsartist-ux/CivilCAD/releases/latest/download/CivilCAD-mac-AppleSilicon.zip",
+       "sha256": "047dcd294a522da0263f1f44a35dd4930fcf029033dc6c487a2ce4b204056a04",
+       "size": 295962457
       },
       {
        "arch": "x86_64",
        "label": "Intel",
        "file": "CivilCAD-mac-Intel.zip",
-       "url": "https://github.com/ahmedsartist-ux/CivilCAD/releases/latest/download/CivilCAD-mac-Intel.zip"
+       "url": "https://github.com/ahmedsartist-ux/CivilCAD/releases/latest/download/CivilCAD-mac-Intel.zip",
+       "sha256": "dc1dad784e9cc3a5dced7c84802d191dbcc0f10ded6a27a5775264091e9105d4",
+       "size": 303151028
       }
      ]
     }
@@ -320,13 +359,17 @@
        "arch": "arm64",
        "label": "Apple Silicon (M1 – M4)",
        "file": "Prim-AS-mac-AppleSilicon.zip",
-       "url": "https://github.com/ahmedsartist-ux/Prim-AS/releases/latest/download/Prim-AS-mac-AppleSilicon.zip"
+       "url": "https://github.com/ahmedsartist-ux/Prim-AS/releases/latest/download/Prim-AS-mac-AppleSilicon.zip",
+       "sha256": "a7afbc42ca1729aff5b7eca1a19058866e9a01cd0500dfaa64dd54993c0a11c8",
+       "size": 128942406
       },
       {
        "arch": "x86_64",
        "label": "Intel",
        "file": "Prim-AS-mac-Intel.zip",
-       "url": "https://github.com/ahmedsartist-ux/Prim-AS/releases/latest/download/Prim-AS-mac-Intel.zip"
+       "url": "https://github.com/ahmedsartist-ux/Prim-AS/releases/latest/download/Prim-AS-mac-Intel.zip",
+       "sha256": "c1e573825bf9297e21ee1ff497d34bfd679687231ab66e30533bbebfeec8d133",
+       "size": 134662168
       }
      ]
     },
@@ -362,7 +405,9 @@
        "arch": "arm64",
        "label": "Apple Silicon (M1 – M4) بس",
        "file": "AS-Hasr-mac.zip",
-       "url": "https://github.com/ahmedsartist-ux/AS-Hasr/releases/latest/download/AS-Hasr-mac.zip"
+       "url": "https://github.com/ahmedsartist-ux/AS-Hasr/releases/latest/download/AS-Hasr-mac.zip",
+       "sha256": "e85339616c4a6a8c04512c8f0d8c6078388ac4e0868dea03a3197decdddc5afe",
+       "size": 178085499
       }
      ]
     }
@@ -395,13 +440,17 @@
        "arch": "arm64",
        "label": "Apple Silicon (M1 – M4)",
        "file": "AS-Island-mac-AppleSilicon.zip",
-       "url": "https://github.com/ahmedsartist-ux/AS-Island/releases/latest/download/AS-Island-mac-AppleSilicon.zip"
+       "url": "https://github.com/ahmedsartist-ux/AS-Island/releases/latest/download/AS-Island-mac-AppleSilicon.zip",
+       "sha256": "6ec1453da5f1e88c636c8300b988d791b2f29cbee4705bd53a1d2ec74def5c9f",
+       "size": 119873251
       },
       {
        "arch": "x86_64",
        "label": "Intel",
        "file": "AS-Island-mac-Intel.zip",
-       "url": "https://github.com/ahmedsartist-ux/AS-Island/releases/latest/download/AS-Island-mac-Intel.zip"
+       "url": "https://github.com/ahmedsartist-ux/AS-Island/releases/latest/download/AS-Island-mac-Intel.zip",
+       "sha256": "d87b6689e2fb3c1a5f1fdc2e87101d6c96c6ba2a7c3a3c117b9d1f01e07832d5",
+       "size": 127061929
       }
      ]
     }
@@ -436,7 +485,9 @@
        "arch": "universal",
        "label": "أي ماك (Apple Silicon و Intel)",
        "file": "AS-Archive-mac.zip",
-       "url": "https://github.com/ahmedsartist-ux/AS-Archive/releases/latest/download/AS-Archive-mac.zip"
+       "url": "https://github.com/ahmedsartist-ux/AS-Archive/releases/latest/download/AS-Archive-mac.zip",
+       "sha256": "631387b3e5d27dfdb8e453718a989ad293c506228eaf6d67133e6e8a032d2e1f",
+       "size": 12182642
       }
      ]
     },
@@ -472,7 +523,9 @@
        "arch": "arm64",
        "label": "Apple Silicon (M1 – M4) بس",
        "file": "ADM-mac.zip",
-       "url": "https://github.com/ahmedsartist-ux/ADM/releases/latest/download/ADM-mac.zip"
+       "url": "https://github.com/ahmedsartist-ux/ADM/releases/latest/download/ADM-mac.zip",
+       "sha256": "4f92392178c6ae80d9608c1743984a0dde0ae9cedf303bb873f724f688b366a9",
+       "size": 5811390
       }
      ]
     }
@@ -505,7 +558,9 @@
        "arch": "arm64",
        "label": "Apple Silicon (M1 – M4) بس",
        "file": "AS-Remote-mac.zip",
-       "url": "https://github.com/ahmedsartist-ux/AS-Remote/releases/latest/download/AS-Remote-mac.zip"
+       "url": "https://github.com/ahmedsartist-ux/AS-Remote/releases/latest/download/AS-Remote-mac.zip",
+       "sha256": "709f0fe150a8bdeca77a179a29974ba1a3108dfa25651a88e844c8bf41dee246",
+       "size": 4004402
       }
      ]
     }
@@ -539,7 +594,9 @@
        "arch": "universal",
        "label": "أي ماك (Apple Silicon و Intel)",
        "file": "AS-TV-mac.zip",
-       "url": "https://github.com/ahmedsartist-ux/AS-TV/releases/latest/download/AS-TV-mac.zip"
+       "url": "https://github.com/ahmedsartist-ux/AS-TV/releases/latest/download/AS-TV-mac.zip",
+       "sha256": "48d53e89f4f2388417aa922c0479329accde7203792ebd4d92a34ceef2f76be8",
+       "size": 38506707
       }
      ]
     }
@@ -574,7 +631,9 @@
        "arch": "universal",
        "label": "أي ماك (Apple Silicon و Intel)",
        "file": "AS-Player-mac.zip",
-       "url": "https://github.com/ahmedsartist-ux/AS-Player-Mac/releases/latest/download/AS-Player-mac.zip"
+       "url": "https://github.com/ahmedsartist-ux/AS-Player-Mac/releases/latest/download/AS-Player-mac.zip",
+       "sha256": "864a22d61f408e3e8b8e591b56bd7ddf26c65530883794ce8e0b637449d36004",
+       "size": 37960386
       }
      ]
     },
