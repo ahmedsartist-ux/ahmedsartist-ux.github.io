@@ -82,6 +82,12 @@
         h("span", { class: "stack" }, "نزّل AS Store للماك", h("small", { text: "ثبّت كل البرامج وحدّثها من مكان واحد" }))));
       box.append(h("a", { class: "btn btn-plain", href: "#catalog", text: "شوف البرامج" }));
       note.textContent = "أول مرة بس: لو الماك قال إنه مش عارف المطوّر، افتح الإعدادات ← الخصوصية والأمان ← «افتح على أي حال».";
+    } else if (state.os === "windows" && winStore()) {
+      box.append(h("a", { class: "btn btn-primary", href: winStore().downloads[0].url },
+        h("img", { src: "icons/as-store.png", alt: "" }),
+        h("span", { class: "stack" }, "نزّل AS Store للويندوز", h("small", { text: "ثبّت البرامج وحدّثها من مكان واحد" }))));
+      box.append(h("a", { class: "btn btn-plain", href: "#catalog", text: "شوف البرامج" }));
+      note.textContent = "فك الضغط (كليك يمين ← Extract All) وافتح AS Store.exe. لو ظهرت رسالة Windows protected your PC ← More info ← Run anyway.";
     } else {
       box.append(h("a", { class: "btn btn-primary", href: "#catalog", text: "شوف البرامج" }));
       box.append(h("a", { class: "btn btn-wa", href: waLink("أهلاً، عايز أسأل عن برامجك"), target: "_blank", rel: "noopener", text: "اسأل على واتساب" }));
@@ -132,6 +138,10 @@
 
   // ---- Installing (Windows app only)
 
+  const winStore = () => {
+    const w = state.catalog && state.catalog.store && state.catalog.store.windows;
+    return w && Array.isArray(w.downloads) && w.downloads.length ? w : null;
+  };
   const winBuild = (a) => (a.platforms.windows && Array.isArray(a.platforms.windows.downloads) && a.platforms.windows.downloads.length ? a.platforms.windows : null);
   const newer = (x, y) => {
     const a = String(x).split(".").map(Number), b = String(y).split(".").map(Number);
@@ -204,14 +214,28 @@
     main.append(h("p", { class: "about", text: a.about }));
     main.append(h("h2", { class: "sec", text: "بيعمل إيه" }));
     main.append(h("ul", { class: "features" }, a.features.map((f) => h("li", { text: f }))));
-    if (a.platforms.mac) {
+    const macSteps = () => {
+      if (!a.platforms.mac || native) return;
       main.append(h("h2", { class: "sec", text: "التثبيت على الماك" }));
       main.append(h("ol", { class: "install" },
         h("li", {}, h("span", {}, h("b", { text: "الأسهل: من AS Store. " }), "بيختار النسخة المناسبة لجهازك ويثبّتها ويحدّثها لوحده، من غير رسايل تحذير.")),
         h("li", {}, h("span", {}, h("b", { text: "أو نزّل الملف وافتحه. " }), "هيطلع البرنامج، اسحبه لفولدر Applications.")),
         h("li", {}, h("span", {}, h("b", { text: "أول مرة: " }), "لو الماك قال إنه مش عارف المطوّر، افتح الإعدادات ← الخصوصية والأمان ← «افتح على أي حال».")),
         h("li", {}, h("span", {}, h("b", { text: "فعّل: " }), "اكتب اسمك ورقمك جوّه البرنامج ودوس «اطلب التفعيل على واتساب». أول ما يتفعّل بيفتح لوحده."))));
-    }
+    };
+    const winSteps = () => {
+      const w = winBuild(a);
+      if (!w) return;
+      main.append(h("h2", { class: "sec", text: "التثبيت على الويندوز" }));
+      main.append(h("ol", { class: "install" }, native ? [
+        h("li", {}, h("span", {}, h("b", { text: "ثبّته من هنا: " }), "دوس «تثبيت» فوق، وهيتعمل له اختصار في قايمة Start وعلى سطح المكتب.")),
+      ] : [
+        h("li", {}, h("span", {}, h("b", { text: "الأسهل: من AS Store للويندوز. " }), "بيثبّت البرنامج ويعمل له اختصار في قايمة Start وعلى سطح المكتب، ويحدّثه لوحده.")),
+        h("li", {}, h("span", {}, h("b", { text: "أو نزّل الملف " }), "وفك الضغط (كليك يمين ← Extract All)، وافتح " + w.exe + " من الفولدر.")),
+        h("li", {}, h("span", {}, h("b", { text: "أول مرة: " }), "لو ظهرت رسالة Windows protected your PC، دوس More info ← Run anyway.")),
+      ], h("li", {}, h("span", {}, h("b", { text: "فعّل: " }), "اكتب اسمك ورقمك جوّه البرنامج ودوس «اطلب التفعيل على واتساب». أول ما يتفعّل بيفتح لوحده."))));
+    };
+    (state.os === "windows" ? [winSteps, macSteps] : [macSteps, winSteps]).forEach((f) => f());
 
     const side = h("aside", {}, getPanel(a), pricePanel(a));
     view.append(h("a", { class: "back", href: "#/" }, "كل البرامج"), head, h("div", { class: "app-grid" }, main, side));
@@ -220,7 +244,8 @@
   function getPanel(a) {
     const p = h("div", { class: "panel" }, h("h2", { text: "نزّل" }));
     const mac = a.platforms.mac;
-    if (mac) {
+    const macPart = () => {
+      if (!mac) return;
       const arch = state.arch;
       const sorted = [...mac.downloads].sort((x, y) => (y.arch === arch) - (x.arch === arch));
       if (state.os === "mac") {
@@ -231,8 +256,23 @@
       sorted.forEach((d, i) => p.append(h("a", { class: "btn btn-plain", href: d.url },
         h("span", { class: "stack" }, "ماك — " + d.label, h("small", { text: (i === 0 && arch && d.arch === arch) ? "مناسبة لجهازك" : d.file })))));
       p.append(h("p", { class: "hint", text: "مش عارف نوع جهازك؟ من قايمة التفاحة ← About This Mac: لو مكتوب Chip يبقى Apple Silicon، ولو Processor يبقى Intel. الماك الإصدار " + mac.minOS + " أو أحدث." }));
-    }
-    if (a.platforms.windows) p.append(h("p", { class: "hint soon", text: "نسخة الويندوز جاية قريب." }));
+    };
+    const winPart = () => {
+      const w = winBuild(a);
+      if (!w) {
+        if (a.platforms.windows) p.append(h("p", { class: "hint soon", text: "نسخة الويندوز جاية قريب." }));
+        return;
+      }
+      if (native) return;
+      if (state.os === "windows" && winStore()) {
+        p.append(h("a", { class: "btn btn-primary", href: winStore().downloads[0].url },
+          h("img", { src: "icons/as-store.png", alt: "" }),
+          h("span", { class: "stack" }, "نزّل AS Store للويندوز", h("small", { text: "بيثبّت البرنامج ويحدّثه لوحده" }))));
+      }
+      w.downloads.forEach((d) => p.append(h("a", { class: "btn btn-plain", href: d.url },
+        h("span", { class: "stack" }, "ويندوز 10 / 11 — 64 بت", h("small", { text: (state.os === "windows" ? "مناسبة لجهازك — " : "") + d.file })))));
+    };
+    (state.os === "windows" ? [winPart, macPart] : [macPart, winPart]).forEach((f) => f());
     const web = a.platforms.web;
     if (web && web.url) p.append(h("a", { class: "btn btn-primary", href: web.url, target: "_blank", rel: "noopener" },
       h("span", { class: "stack" }, "افتح على الموبايل", h("small", { text: "من المتصفح، وضيفه للشاشة الرئيسية" }))));
