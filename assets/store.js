@@ -1,6 +1,6 @@
 "use strict";
-// AS Store on the web: reads catalog.json (the programs) and shop.json (prices and payment methods, published
-// from AS Control) and shows the list and each program's page. Everything from the files goes in as text.
+// AS Store on the web, and inside the AS Store app for Windows. Reads catalog.json (the programs) and shop.json
+// (prices and payment methods, published from AS Control). Everything from the files goes in as text.
 (() => {
   const WA = "201019752501";
   // Inside the AS Store app for Windows the page gets `window.asstore` and installs programs itself.
@@ -9,6 +9,8 @@
   const asset = (p) => (/^https:\/\//.test(p) ? p : SITE + p);
   const state = { catalog: null, shop: null, platform: "all", os: native ? "windows" : detectOS(), arch: null, installed: {}, phase: {} };
   const $ = (s, el = document) => el.querySelector(s);
+  let uid = 0;
+  const nid = () => "s" + (++uid);
 
   function h(tag, attrs, ...kids) {
     const el = document.createElement(tag);
@@ -21,6 +23,36 @@
     }
     for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false) el.append(k instanceof Node ? k : String(k));
     return el;
+  }
+
+  // Line icons, built as SVG elements (no markup strings).
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const SQUARES = [["rect", { x: 4, y: 4, width: 7, height: 7, rx: 1.5 }], ["rect", { x: 13, y: 4, width: 7, height: 7, rx: 1.5 }],
+    ["rect", { x: 4, y: 13, width: 7, height: 7, rx: 1.5 }], ["rect", { x: 13, y: 13, width: 7, height: 7, rx: 1.5 }]];
+  const ICONS = {
+    discover: [["circle", { cx: 12, cy: 12, r: 9 }], ["path", { d: "M15.5 8.5l-2 5-5 2 2-5z" }]],
+    design: [["path", { d: "M4 20l4-1 11-11-3-3L5 16z" }], ["path", { d: "M14 6l3 3" }]],
+    engineering: [["path", { d: "M3 21h18" }], ["path", { d: "M5 21V9l7-5 7 5v12" }], ["path", { d: "M9 21v-6h6v6" }]],
+    mac: [["rect", { x: 3, y: 4, width: 18, height: 12, rx: 2 }], ["path", { d: "M8 20h8" }]],
+    media: [["rect", { x: 3, y: 5, width: 18, height: 14, rx: 2 }], ["path", { d: "M10 9l5 3-5 3z" }]],
+    phone: [["rect", { x: 7, y: 2, width: 10, height: 20, rx: 2 }], ["path", { d: "M11 18h2" }]],
+    grid: SQUARES,
+    updates: [["path", { d: "M12 4v11" }], ["path", { d: "M7 10l5 5 5-5" }], ["path", { d: "M5 20h14" }]],
+    back: [["path", { d: "M9 6l6 6-6 6" }]],
+    check: [["path", { d: "M5 12l4 4 10-10" }]],
+    copy: [["rect", { x: 8, y: 8, width: 12, height: 12, rx: 2 }], ["path", { d: "M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" }]],
+  };
+  function icon(name, size = 18, width = 2) {
+    const s = document.createElementNS(SVGNS, "svg");
+    const base = { viewBox: "0 0 24 24", width: size, height: size, fill: "none", stroke: "currentColor", "stroke-width": width,
+      "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true", focusable: "false" };
+    for (const [k, v] of Object.entries(base)) s.setAttribute(k, String(v));
+    for (const [tag, at] of ICONS[name] || SQUARES) {
+      const e = document.createElementNS(SVGNS, tag);
+      for (const [k, v] of Object.entries(at)) e.setAttribute(k, String(v));
+      s.append(e);
+    }
+    return s;
   }
 
   function detectOS() {
@@ -49,91 +81,392 @@
   const waLink = (text) => "https://wa.me/" + WA + "?text=" + encodeURIComponent(text);
   const platformsOf = (a) => Object.keys(a.platforms || {});
   const matches = (a, f) => f === "all" || (f === "phone" ? platformsOf(a).some((p) => ["android", "ios", "web"].includes(p)) : platformsOf(a).includes(f));
+  const visible = () => state.catalog.apps.filter((a) => matches(a, state.platform));
+  const catName = (id) => (state.catalog.categories.find((c) => c.id === id) || {}).name || "";
+
+  const PLAT = { mac: "ماك", windows: "ويندوز", android: "أندرويد", ios: "آيفون", web: "أي موبايل" };
+  const SECTION = { design: "للمصممين والمطابع", engineering: "للمهندسين والمكاتب", mac: "أدوات للماك", media: "فرجة وصوت", phone: "للموبايل" };
+  const PHRASE = { all: "للماك والويندوز والموبايل", mac: "للماك", windows: "للويندوز", phone: "للموبايل" };
+
+  function plural(n) {
+    if (n === 1) return "برنامج واحد";
+    if (n === 2) return "برنامجين";
+    if (n >= 3 && n <= 10) return n + " برامج";
+    return n + " برنامج";
+  }
+
+  // ---- Prices (shop.json holds them as text, e.g. "1,999 ج (طلاب 799 ج)" or "أساسي 449 ج · مكاتب 899 ج")
 
   function plansFor(id) {
     const s = state.shop;
     if (!s || !s.plans) return [];
-    return (s.plans[id] && s.plans[id].length ? s.plans[id] : s.plans["*"]) || [];
+    const list = (s.plans[id] && s.plans[id].length ? s.plans[id] : s.plans["*"]) || [];
+    return list.filter((p) => p && typeof p.name === "string" && typeof p.price === "string");
+  }
+  const pricesIn = (str) => (String(str || "").replace(/\([^)]*\)/g, "").match(/\d[\d,]*/g) || [])
+    .map((x) => Number(x.replace(/,/g, ""))).filter((n) => Number.isFinite(n) && n > 0);
+  const singlePrice = (str) => { const n = pricesIn(str); return n.length === 1 ? n[0] : null; };
+  const egp = (n) => Math.round(n).toLocaleString("en-US") + " ج";
+
+  function cheapest(plans) {
+    let best = null;
+    for (const p of plans) for (const n of pricesIn(p.price)) if (!best || n < best.n) best = { n, plan: p };
+    return best;
+  }
+  function priceTag(a) {
+    const plans = plansFor(a.id);
+    if (!plans.length) return null;
+    const c = cheapest(plans);
+    if (!c) return plans[0].price;
+    const several = plans.length > 1 || pricesIn(plans[0].price).length > 1;
+    return (several ? "من " : "") + egp(c.n);
   }
 
-  const PLAT = { mac: "ماك", windows: "ويندوز", android: "أندرويد", ios: "آيفون", web: "أي موبايل" };
   function chips(a) {
     return h("div", { class: "chips" }, platformsOf(a).map((p) => {
       const v = a.platforms[p];
       const soon = v && v.status === "soon";
-      return h("span", { class: "chip" + (soon ? "" : " on"), text: PLAT[p] + (soon ? " قريب" : "") });
+      return h("span", { class: "chip" + (soon ? " soon" : ""), text: PLAT[p] + (soon ? " قريب" : "") });
     }));
   }
 
-  // ---- Home
+  // ---- Search: Arabic letters that people type interchangeably count as the same
 
-  function renderHero() {
-    const box = $("#hero-actions"), note = $("#hero-note");
-    box.textContent = ""; note.textContent = "";
-    const store = state.catalog.store && state.catalog.store.mac;
-    if (native) {
-      const ups = state.catalog.apps.filter((a) => winBuild(a) && state.installed[a.id] && newer(winBuild(a).version, state.installed[a.id].version));
-      box.append(h("a", { class: "btn btn-primary", href: "#catalog", text: "شوف البرامج" }));
-      if (ups.length) box.append(h("button", { type: "button", class: "btn btn-plain", text: `حدّث الكل (${ups.length})`, onclick: () => ups.reduce((p, a) => p.then(() => install(a)), Promise.resolve()) }));
-      note.textContent = "البرامج بتتثبّت وتتحدّث من هنا. التفعيل بيتطلب من جوّه كل برنامج.";
-    } else if (state.os === "mac" && store) {
-      box.append(h("a", { class: "btn btn-primary", href: store.downloads[0].url },
-        h("img", { src: "icons/as-store.png", alt: "" }),
-        h("span", { class: "stack" }, "نزّل AS Store للماك", h("small", { text: "ثبّت كل البرامج وحدّثها من مكان واحد" }))));
-      box.append(h("a", { class: "btn btn-plain", href: "#catalog", text: "شوف البرامج" }));
-      note.textContent = "أول مرة بس: لو الماك قال إنه مش عارف المطوّر، افتح الإعدادات ← الخصوصية والأمان ← «افتح على أي حال».";
-    } else if (state.os === "windows" && winStore()) {
-      box.append(h("a", { class: "btn btn-primary", href: winStore().downloads[0].url },
-        h("img", { src: "icons/as-store.png", alt: "" }),
-        h("span", { class: "stack" }, "نزّل AS Store للويندوز", h("small", { text: "ثبّت البرامج وحدّثها من مكان واحد" }))));
-      box.append(h("a", { class: "btn btn-plain", href: "#catalog", text: "شوف البرامج" }));
-      note.textContent = "فك الضغط (كليك يمين ← Extract All) وافتح AS Store.exe. لو ظهرت رسالة Windows protected your PC ← More info ← Run anyway.";
-    } else {
-      box.append(h("a", { class: "btn btn-primary", href: "#catalog", text: "شوف البرامج" }));
-      box.append(h("a", { class: "btn btn-wa", href: waLink("أهلاً، عايز أسأل عن برامجك"), target: "_blank", rel: "noopener", text: "اسأل على واتساب" }));
-      if (state.os === "windows") note.textContent = "نسخ الويندوز جاية قريب. اسأل على واتساب عن البرنامج اللي محتاجه.";
-    }
-  }
-
-  function renderWall() {
-    const wall = $("#wall");
-    wall.textContent = "";
-    const rots = [-7, 4, -3, 6, 3, -5, 7, -2, -6, 2, 5, -4, 6, -3, 4, -6, 3];
-    state.catalog.apps.slice(0, 16).forEach((a, i) => {
-      wall.append(h("a", { href: "#/app/" + a.id, style: `--rot:${rots[i % rots.length]}deg;--dy:${(i % 3) * 3}px;--i:${i}`, "aria-label": a.name },
-        h("img", { src: asset(a.icon), alt: "", width: 128, height: 128, loading: i < 8 ? "eager" : "lazy" }),
-        h("span", { class: "tip", text: a.name })));
+  const norm = (s) => String(s || "").toLowerCase().normalize("NFKD")
+    .replace(/[ً-ٰٟـ]/g, "").replace(/[إأآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
+    .replace(/\s+/g, " ").trim();
+  function search(q) {
+    const words = norm(q).split(" ").filter(Boolean);
+    if (!words.length) return [];
+    return state.catalog.apps.filter((a) => {
+      const hay = norm([a.name, a.tagline, a.about, (a.features || []).join(" "), catName(a.category), SECTION[a.category]].join(" "));
+      return words.every((w) => hay.includes(w));
     });
-    if (!sessionStorageGet("dropped")) { wall.classList.add("drop"); sessionStorageSet("dropped", "1"); }
   }
 
-  function sessionStorageGet(k) { try { return sessionStorage.getItem(k); } catch (_) { return null; } }
-  function sessionStorageSet(k, v) { try { sessionStorage.setItem(k, v); } catch (_) { /* private mode */ } }
+  // ---- Shared pieces
 
-  function renderCatalog() {
-    const root = $("#catalog");
-    root.textContent = "";
-    let shown = 0;
+  function pageHead(title, sub, withFilter = true) {
+    return h("header", { class: "page-head" },
+      h("div", {}, h("h1", { text: title }), sub ? h("p", { class: "sub", text: sub }) : null),
+      withFilter ? platformSwitch() : null);
+  }
+
+  function platformSwitch() {
+    const opts = [["all", "كل الأجهزة"], ["mac", "ماك"], ["windows", "ويندوز"], ["phone", "موبايل"]];
+    return h("div", { class: "seg", role: "group", "aria-label": "نوع الجهاز" }, opts.map(([v, t]) =>
+      h("button", { type: "button", "aria-pressed": String(state.platform === v), text: t, onclick: () => { state.platform = v; render(); } })));
+  }
+
+  function appCard(a) {
+    const tag = native ? null : priceTag(a);
+    return h("li", { class: "card" },
+      h("img", { src: asset(a.icon), alt: "", width: 64, height: 64, loading: "lazy" }),
+      h("div", { class: "card-t" }, h("a", { class: "card-name", href: "#/app/" + a.id, text: a.name }), h("span", { text: a.tagline })),
+      native ? actionButton(a) : tag ? h("span", { class: "price", text: tag }) : null);
+  }
+
+  function appTile(a) {
+    const life = singlePrice((plansFor(a.id).find((p) => p.id === "lifetime") || {}).price);
+    const tag = life ? egp(life) : priceTag(a);
+    return h("li", { class: "tile" },
+      h("img", { src: asset(a.icon), alt: "", width: 72, height: 72, loading: "lazy" }),
+      h("a", { class: "tile-name", href: "#/app/" + a.id, text: a.name }),
+      tag ? h("span", { class: "price", text: tag }) : null);
+  }
+
+  function section(title, href, list, kind, note) {
+    const id = nid();
+    return h("section", { class: "sec", "aria-labelledby": id },
+      h("div", { class: "sec-head" }, h("h2", { id, text: title }), href ? h("a", { href, text: "الكل", "aria-label": "كل " + title }) : null),
+      h("ul", { class: kind === "tile" ? "tiles" : "cards" }, list.map(kind === "tile" ? appTile : appCard)),
+      note ? h("p", { class: "note", text: note }) : null);
+  }
+
+  const emptyFor = () => h("p", { class: "empty", text: state.platform === "windows"
+    ? "مفيش برامج للويندوز في القسم ده لسه."
+    : "مفيش برامج هنا لسه. جرّب «كل الأجهزة»." });
+
+  // ---- Views
+
+  function featured(apps) {
+    const pick = apps.filter((a) => a.shots && a.shots.length && (native || plansFor(a.id).length));
+    if (!pick.length) return null;
+    const chosen = pick.find((a) => a.id === state.catalog.featured);
+    // A different program every day, the same one all day.
+    return chosen || pick[Math.floor(Date.now() / 86400000) % pick.length];
+  }
+
+  function heroCard(a) {
+    const c = cheapest(plansFor(a.id));
+    const line = native ? "" : c ? (c.plan.id === "month" ? `من ${egp(c.n)} في الشهر` : priceTag(a)) : "";
+    return h("a", { class: "hero", href: "#/app/" + a.id },
+      h("div", { class: "hero-text" },
+        h("div", { class: "hero-app" }, h("img", { src: asset(a.icon), alt: "", width: 56, height: 56 }), h("span", { text: a.name })),
+        h("h2", { text: a.tagline }),
+        h("p", { text: a.about }),
+        h("div", { class: "hero-cta" },
+          h("span", { class: "btn btn-primary", text: !native && plansFor(a.id).length ? "شوف الباقات" : "شوف البرنامج" }),
+          line ? h("span", { class: "muted", text: line }) : null)),
+      h("div", { class: "hero-shot" }, h("img", { src: asset(a.shots[0]), alt: "شاشة من " + a.name })));
+  }
+
+  function viewDiscover() {
+    document.title = "AS Store — برامج م. أحمد سعد";
+    const apps = visible();
+    const out = [pageHead("اكتشف", plural(apps.length) + " " + PHRASE[state.platform])];
+    const f = featured(apps);
+    if (f) out.push(heroCard(f));
     for (const c of state.catalog.categories) {
-      const apps = state.catalog.apps.filter((a) => a.category === c.id && matches(a, state.platform));
-      if (!apps.length) continue;
-      shown += apps.length;
-      root.append(h("section", { class: "cat", "aria-labelledby": "c-" + c.id },
-        h("h2", { id: "c-" + c.id, text: c.name }),
-        h("ul", { class: "apps" }, apps.map(appRow))));
+      const list = apps.filter((a) => a.category === c.id);
+      if (!list.length) continue;
+      const student = c.id === "engineering" && list.some((a) => plansFor(a.id).some((p) => /طلاب/.test(p.price)))
+        ? "طالب؟ فيه سعر خاص للطلاب على الاشتراك السنوي في برامج الهندسة." : null;
+      out.push(section(SECTION[c.id] || c.name, "#/c/" + c.id, list.slice(0, 8), "card", student));
     }
-    if (!shown) root.append(h("p", { class: "empty-filter", text: state.platform === "windows"
-      ? "نسخ الويندوز بتتجهز دلوقتي. ابعتلي على واتساب اسم البرنامج اللي محتاجه وهبلّغك أول ما ينزل."
-      : "مفيش برامج هنا لسه." }));
+    if (!native) {
+      // The cheapest programs you buy once: their one-time price, not their lowest plan.
+      const once = apps.map((a) => ({ a, n: singlePrice((plansFor(a.id).find((p) => p.id === "lifetime") || {}).price) }))
+        .filter((x) => x.n).sort((x, y) => x.n - y.n).slice(0, 6);
+      if (once.length) out.push(section("تدفع مرة وتستخدم على طول", null, once.map((x) => x.a), "tile"));
+    }
+    if (!apps.length) out.push(emptyFor());
+    return out;
   }
 
-  function appRow(a) {
+  function viewCategory(id) {
+    const c = state.catalog.categories.find((x) => x.id === id);
+    if (!c) return viewDiscover();
+    document.title = c.name + " — AS Store";
+    const list = visible().filter((a) => a.category === id);
+    return [pageHead(c.name, plural(list.length) + " " + PHRASE[state.platform]), list.length ? h("ul", { class: "cards" }, list.map(appCard)) : emptyFor()];
+  }
+
+  function viewSearch(q) {
+    document.title = "بحث — AS Store";
+    const list = search(q);
+    return [pageHead(`نتايج «${q}»`, list.length ? plural(list.length) : "", false),
+      list.length ? h("ul", { class: "cards" }, list.map(appCard))
+        : h("p", { class: "empty", text: "مفيش برنامج بالكلام ده. جرّب كلمة تانية، زي «فيكتور» أو «PDF» أو «حصر»." })];
+  }
+
+  function viewMine(updatesOnly) {
+    document.title = (updatesOnly ? "التحديثات" : "برامجي") + " — AS Store";
+    const list = updatesOnly ? pendingUpdates() : state.catalog.apps.filter((a) => state.installed[a.id]);
+    const head = pageHead(updatesOnly ? "التحديثات" : "برامجي", list.length ? plural(list.length) : "", false);
+    if (updatesOnly && list.length > 1) head.append(h("button", { type: "button", class: "btn btn-primary", text: "حدّث الكل", onclick: updateAll }));
+    const empty = updatesOnly ? "كل برامجك على آخر نسخة." : "لسه ما ثبّتّش برامج. اختار برنامج من «اكتشف» ودوس «تثبيت».";
+    return [head, list.length ? h("ul", { class: "cards" }, list.map(appCard)) : h("p", { class: "empty", text: empty })];
+  }
+
+  function viewApp(id) {
+    const a = state.catalog.apps.find((x) => x.id === id);
+    if (!a) { location.hash = "#/"; return []; }
+    document.title = a.name + " — AS Store";
     const plans = plansFor(a.id);
-    return h("li", { class: "app-row" },
-      h("a", { href: "#/app/" + a.id },
-        h("img", { src: asset(a.icon), alt: "", width: 72, height: 72, loading: "lazy" }),
-        h("div", {}, h("h3", { text: a.name }), h("p", { text: a.tagline }), chips(a)),
-        native ? actionButton(a) : plans.length ? h("span", { class: "price", text: "من " + plans[0].price }) : null));
+
+    const cta = native ? actionButton(a)
+      : h("a", { class: "btn btn-primary", href: "#get", onclick: (e) => { e.preventDefault(); jump("get"); } }, "نزّل");
+    const head = h("header", { class: "app-head" },
+      h("img", { src: asset(a.icon), alt: "", width: 128, height: 128 }),
+      h("div", { class: "app-head-t" }, h("h1", { text: a.name }), h("p", { text: a.tagline }), chips(a)),
+      h("div", { class: "app-head-cta" }, cta,
+        !native && plans.length ? h("a", { href: "#plans", onclick: (e) => { e.preventDefault(); jump("plans"); }, text: "الباقات والأسعار" }) : null));
+
+    let shots;
+    if (a.shots && a.shots.length) {
+      shots = h("div", { class: "shots" + (a.shots.length > 1 ? " many" : ""), role: "list", "aria-label": "صور من البرنامج" },
+        a.shots.map((s, i) => h("button", { type: "button", role: "listitem", "aria-label": `كبّر صورة ${i + 1} من ${a.name}`, onclick: () => openShot(s) },
+          h("img", { src: asset(s), alt: `${a.name}، صورة ${i + 1}`, loading: i ? "lazy" : "eager" }))));
+    } else {
+      shots = h("div", { class: "noshot" }, h("img", { src: asset(a.icon), alt: "" }));
+    }
+
+    const main = h("div", { class: "app-main" });
+    const aboutId = nid();
+    main.append(h("section", { class: "block", "aria-labelledby": aboutId },
+      h("h2", { id: aboutId, text: "بيعمل إيه" }),
+      a.about ? h("p", { class: "about", text: a.about }) : null,
+      h("ul", { class: "features" }, (a.features || []).map((f) => h("li", {}, icon("check", 20, 2.4), h("span", { text: f }))))));
+    if (!native) {
+      main.append(plansBlock(plans));
+      main.append(howBlock(a, plans));
+    }
+    const order = state.os === "windows" ? [winSteps, macSteps] : [macSteps, winSteps];
+    order.forEach((f) => { const b = f(a); if (b) main.append(b); });
+
+    const side = h("aside", { class: "app-side", "aria-label": "التحميل والمعلومات" }, getPanel(a), infoPanel(a));
+    return [h("a", { class: "back", href: "#/" }, icon("back", 16, 2.2), "اكتشف"), head, shots, h("div", { class: "app-grid" }, main, side)];
+  }
+
+  function jump(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    const f = el.querySelector("a, button");
+    if (f) f.focus({ preventScroll: true });
+  }
+
+  function plansBlock(plans) {
+    const id = nid();
+    const box = h("section", { class: "block", id: "plans", "aria-labelledby": id }, h("h2", { id, text: "الباقات" }));
+    if (!plans.length) {
+      box.append(h("p", { class: "hint", text: "الأسعار لسه ما اتحطتش للبرنامج ده." }),
+        h("a", { href: waLink("أهلاً، عايز أعرف سعر البرنامج"), target: "_blank", rel: "noopener", text: "اسأل عن السعر" }));
+      return box;
+    }
+    const month = plans.find((p) => p.id === "month");
+    const monthN = month ? singlePrice(month.price) : null;
+    box.append(h("div", { class: "plans" }, plans.map((p) => {
+      const n = singlePrice(p.price);
+      // "الأوفر" only when it is true: a year that costs less than twelve months.
+      const best = p.id === "year" && n && monthN && n < monthN * 12;
+      const tiers = String(p.price).split(/\s*·\s*/).filter(Boolean);
+      let sub = "";
+      if (p.id === "year" && n) sub = `يعني حوالي ${egp(n / 12)} في الشهر`;
+      else if (p.id === "lifetime") sub = "تدفع مرة واحدة، والتحديثات ببلاش";
+      else if (p.id === "month") sub = "بتجدّد كل شهر";
+      const student = String(p.price).match(/\(([^)]*)\)/);
+      return h("div", { class: "plan" + (best ? " best" : "") },
+        h("div", { class: "plan-top" }, h("span", { class: "plan-name", text: p.name }), best ? h("span", { class: "plan-flag", text: "الأوفر" }) : null),
+        tiers.length > 1
+          ? h("ul", { class: "plan-tiers" }, tiers.map((t) => {
+            const m = t.match(/^(.*?)\s*(\d[\d,]*\s*ج.*)$/);
+            return h("li", {}, h("span", { text: m ? m[1] : t }), m ? h("b", { text: m[2] }) : null);
+          }))
+          : h("span", { class: "plan-price", text: String(p.price).replace(/\s*\([^)]*\)/, "") }),
+        student ? h("span", { class: "plan-sub", text: student[1] }) : null,
+        sub && tiers.length < 2 ? h("span", { class: "plan-sub", text: sub }) : null);
+    })));
+    return box;
+  }
+
+  function howBlock(a, plans) {
+    const id = nid();
+    const pays = (state.shop && Array.isArray(state.shop.payments)) ? state.shop.payments.filter((x) => x && x.value) : [];
+    const inside = a.activation === "control";
+    const steps = h("ol", {},
+      h("li", {}, h("div", {}, h("b", { text: "نزّل البرنامج وافتحه" }),
+        h("span", { text: inside ? "هيفتح على شاشة التفعيل، وفيها كود جهازك." : "ثبّته على موبايلك من الزرار اللي في «نزّل»." }))),
+      h("li", {}, h("div", {}, h("b", { text: plans.length ? "حوّل تمن الباقة" : "حوّل التمن" }),
+        pays.length ? h("div", { class: "pays" }, pays.map((x) => h("div", { class: "pay" },
+          h("span", { class: "pay-n" }, h("b", { text: x.name }), x.note ? x.note : null),
+          h("span", { class: "pay-v", text: x.value }), copyBtn(x.value, x.name))))
+          : h("span", { text: "طرق الدفع بتظهر هنا أول ما تتحط." }))),
+      h("li", {}, h("div", {}, h("b", { text: inside ? "اطلب التفعيل من جوّه البرنامج" : "ابعت صورة التحويل" }),
+        inside ? h("span", { text: "اكتب اسمك ورقمك، واختار الباقة، وابعت الطلب ومعاه صورة التحويل. البرنامج بيفتح لوحده أول ما يتفعّل." })
+          : h("span", {}, "ابعتها ", h("a", { href: waLink(`أهلاً، حوّلت تمن ${a.name}`), target: "_blank", rel: "noopener", text: "على واتساب" }), "، وهيوصلك التفعيل."))));
+    const note = state.shop && typeof state.shop.note === "string" && state.shop.note.trim() ? state.shop.note : null;
+    return h("section", { class: "block how", "aria-labelledby": id }, h("h2", { id, text: "إزاي تشترك" }), steps,
+      note ? h("p", { class: "foot-note", text: note }) : null);
+  }
+
+  function macSteps(a) {
+    if (!a.platforms.mac || native) return null;
+    const id = nid();
+    return h("section", { class: "block", "aria-labelledby": id }, h("h2", { id, text: "التثبيت على الماك" }),
+      h("ol", { class: "install" },
+        h("li", {}, h("span", {}, h("b", { text: "الأسهل: من AS Store للماك. " }), "بيختار النسخة المناسبة لجهازك ويثبّتها ويحدّثها لوحده.")),
+        h("li", {}, h("span", {}, h("b", { text: "أو نزّل الملف وافتحه، " }), "واسحب البرنامج لفولدر Applications.")),
+        h("li", {}, h("span", {}, h("b", { text: "أول مرة: " }), "لو الماك قال إنه مش عارف المطوّر، افتح الإعدادات ← الخصوصية والأمان ← «افتح على أي حال».")),
+        h("li", {}, h("span", {}, h("b", { text: "فعّل: " }), "اكتب اسمك ورقمك جوّه البرنامج ودوس «اطلب التفعيل على واتساب». أول ما يتفعّل بيفتح لوحده."))));
+  }
+
+  function winSteps(a) {
+    const w = winBuild(a);
+    if (!w) return null;
+    const id = nid();
+    const steps = native ? [
+      h("li", {}, h("span", {}, h("b", { text: "ثبّته من هنا: " }), "دوس «تثبيت» فوق، وهيتعمل له اختصار في قايمة Start وعلى سطح المكتب.")),
+    ] : [
+      h("li", {}, h("span", {}, h("b", { text: "الأسهل: من AS Store للويندوز. " }), "بيثبّت البرنامج ويعمل له اختصار في قايمة Start وعلى سطح المكتب، ويحدّثه لوحده.")),
+      h("li", {}, h("span", {}, h("b", { text: "أو نزّل الملف " }), "وفك الضغط (كليك يمين ← Extract All)، وافتح ", h("span", { class: "ltr", text: w.exe }), " من الفولدر.")),
+      h("li", {}, h("span", {}, h("b", { text: "أول مرة: " }), "لو ظهرت رسالة Windows protected your PC، دوس More info ← Run anyway.")),
+    ];
+    steps.push(h("li", {}, h("span", {}, h("b", { text: "فعّل: " }), "اكتب اسمك ورقمك جوّه البرنامج ودوس «اطلب التفعيل على واتساب». أول ما يتفعّل بيفتح لوحده.")));
+    return h("section", { class: "block", "aria-labelledby": id }, h("h2", { id, text: "التثبيت على الويندوز" }), h("ol", { class: "install" }, steps));
+  }
+
+  function dlButton(href, title, small, primary, img) {
+    return h("a", { class: "btn " + (primary ? "btn-primary" : "btn-plain"), href },
+      img ? h("img", { src: img, alt: "" }) : null,
+      h("span", { class: "st" }, h("span", { text: title }), small ? h("small", { text: small }) : null));
+  }
+
+  function getPanel(a) {
+    const p = h("section", { class: "panel", id: "get", "aria-label": "نزّل" }, h("h2", { text: native ? "على الجهاز ده" : "نزّل" }));
+    if (native) {
+      p.append(actionButton(a));
+      if (!winBuild(a)) p.append(h("p", { class: "hint", text: a.platforms.windows ? "نسخة الويندوز جاية قريب." : "البرنامج ده مش للويندوز." }));
+      return p;
+    }
+    const mac = a.platforms.mac;
+    const macPart = () => {
+      if (!mac) return;
+      const arch = state.arch;
+      const sorted = [...mac.downloads].sort((x, y) => (y.arch === arch) - (x.arch === arch));
+      if (state.os === "mac") p.append(dlButton("asstore://app/" + a.id, "افتح في AS Store", "لو AS Store متثبّت عندك", true, "icons/as-store.png"));
+      sorted.forEach((d, i) => p.append(dlButton(d.url, "ماك، " + d.label, (i === 0 && arch && d.arch === arch) ? "مناسبة لجهازك" : d.file, false)));
+      p.append(h("p", { class: "hint", text: "مش عارف نوع جهازك؟ من قايمة التفاحة ← About This Mac: لو مكتوب Chip يبقى Apple Silicon، ولو Processor يبقى Intel." }));
+    };
+    const winPart = () => {
+      const w = winBuild(a);
+      if (!w) {
+        if (a.platforms.windows) p.append(h("p", { class: "hint soon", text: "نسخة الويندوز جاية قريب." }));
+        return;
+      }
+      if (state.os === "windows" && winStore()) p.append(dlButton(winStore().downloads[0].url, "نزّل AS Store للويندوز", "بيثبّت البرنامج ويحدّثه لوحده", true, "icons/as-store.png"));
+      w.downloads.forEach((d) => p.append(dlButton(d.url, "ويندوز 10 و11، 64 بت", (state.os === "windows" ? "مناسبة لجهازك، " : "") + d.file, false)));
+    };
+    (state.os === "windows" ? [winPart, macPart] : [macPart, winPart]).forEach((f) => f());
+    const web = a.platforms.web;
+    if (web && web.url) p.append(h("a", { class: "btn btn-primary", href: web.url, target: "_blank", rel: "noopener" },
+      h("span", { class: "st" }, h("span", { text: "افتح على الموبايل" }), h("small", { text: "من المتصفح، وضيفه للشاشة الرئيسية" }))));
+    for (const k of ["android", "ios"]) {
+      const v = a.platforms[k];
+      if (!v) continue;
+      if (v.url) p.append(dlButton(v.url, "نزّل لـ" + PLAT[k], null, false));
+      else if (v.status === "ask") p.append(h("a", { class: "btn btn-plain", href: waLink(`عايز ${a.name} على ${PLAT[k]}`), target: "_blank", rel: "noopener" },
+        h("span", { class: "st" }, h("span", { text: PLAT[k] }), h("small", { text: "بيتبعت لك على واتساب" }))));
+    }
+    return p;
+  }
+
+  function infoPanel(a) {
+    const rows = [];
+    const w = winBuild(a), m = a.platforms.mac;
+    const main = state.os === "windows" && w ? w : m || w;
+    if (main && main.version) rows.push(["الإصدار", main.version]);
+    const dl = main && main.downloads && (main.downloads.find((d) => d.arch === state.arch) || main.downloads[0]);
+    if (dl && dl.size) rows.push(["الحجم", Math.max(1, Math.round(dl.size / 1048576)) + " ميجا"]);
+    const runs = [];
+    if (m) runs.push("macOS " + String(m.minOS || "").replace(/\.0$/, "") + " أو أحدث");
+    if (w) runs.push("ويندوز 10 و11");
+    for (const k of ["web", "android", "ios"]) if (a.platforms[k]) runs.push(PLAT[k]);
+    if (runs.length) rows.push(["بيشتغل على", runs]);
+    rows.push(["القسم", catName(a.category)]);
+    rows.push(["المطوّر", "م. أحمد سعد"]);
+    return h("section", { class: "panel", "aria-label": "معلومات" },
+      h("dl", { class: "info" }, rows.map(([k, v]) => h("div", {}, h("dt", { text: k }),
+        h("dd", {}, (Array.isArray(v) ? v : [v]).map((line) => h("span", { text: line })))))));
+  }
+
+  function copyBtn(v, name) {
+    const b = h("button", { type: "button", class: "copy", "aria-label": "انسخ رقم " + name }, icon("copy", 16));
+    b.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(v);
+        b.dataset.done = "1"; b.setAttribute("aria-label", "اتنسخ"); b.replaceChildren(icon("check", 16, 2.4));
+      } catch (_) { b.setAttribute("aria-label", "انسخ الرقم يدوي"); }
+      setTimeout(() => { delete b.dataset.done; b.setAttribute("aria-label", "انسخ رقم " + name); b.replaceChildren(icon("copy", 16)); }, 1800);
+    });
+    return b;
+  }
+
+  function openShot(src) {
+    const d = $("#lightbox");
+    $("img", d).src = asset(src);
+    if (d.showModal) d.showModal();
   }
 
   // ---- Installing (Windows app only)
@@ -148,6 +481,8 @@
     for (let i = 0; i < Math.max(a.length, b.length); i++) { const d = (a[i] || 0) - (b[i] || 0); if (d) return d > 0; }
     return false;
   };
+  const pendingUpdates = () => state.catalog.apps.filter((a) => winBuild(a) && state.installed[a.id] && newer(winBuild(a).version, state.installed[a.id].version));
+  const updateAll = () => pendingUpdates().reduce((p, a) => p.then(() => install(a)), Promise.resolve());
 
   function actionButton(a) {
     const box = h("span", { class: "act", "data-act": a.id });
@@ -158,17 +493,16 @@
   function fillAction(box, a) {
     box.textContent = "";
     const ph = state.phase[a.id];
-    const stop = (fn) => (e) => { e.preventDefault(); e.stopPropagation(); fn(); };
-    if (ph && ph.kind === "downloading") { box.append(h("progress", { max: 1, value: ph.p || 0, "aria-label": "بيتحمّل" })); return; }
+    if (ph && ph.kind === "downloading") { box.append(h("progress", { max: 1, value: ph.p || 0, "aria-label": "بيتحمّل " + a.name })); return; }
     if (ph && ph.kind === "installing") { box.append(h("span", { class: "chip", text: "بيتثبّت…" })); return; }
     const b = winBuild(a), have = state.installed[a.id];
     if (b && have) {
-      if (newer(b.version, have.version)) box.append(h("button", { type: "button", class: "pill on", text: "تحديث", onclick: stop(() => install(a)) }));
-      else box.append(h("button", { type: "button", class: "pill", text: "فتح", onclick: stop(() => native.open(a.id)) }));
+      if (newer(b.version, have.version)) box.append(h("button", { type: "button", class: "pill on", text: "تحديث", "aria-label": "حدّث " + a.name, onclick: () => install(a) }));
+      else box.append(h("button", { type: "button", class: "pill", text: "فتح", "aria-label": "افتح " + a.name, onclick: () => native.open(a.id) }));
     } else if (b) {
-      box.append(h("button", { type: "button", class: "pill on", text: ph && ph.kind === "failed" ? "جرّب تاني" : "تثبيت", onclick: stop(() => install(a)) }));
+      box.append(h("button", { type: "button", class: "pill on", text: ph && ph.kind === "failed" ? "جرّب تاني" : "تثبيت", "aria-label": "ثبّت " + a.name, onclick: () => install(a) }));
     } else if (a.platforms.windows) {
-      box.append(h("span", { class: "chip", text: "قريب" }));
+      box.append(h("span", { class: "chip soon", text: "قريب" }));
     } else {
       box.append(h("span", { class: "chip", text: a.platforms.mac ? "للماك" : "للموبايل" }));
     }
@@ -187,162 +521,88 @@
     state.phase[a.id] = r && r.ok ? undefined : { kind: "failed", message: (r && r.message) || "التثبيت ما نجحش." };
     state.installed = await native.installed();
     refreshAction(a.id);
+    renderNav(currentRoute());
   }
 
-  // ---- Program page
+  // ---- Sidebar
 
-  function renderApp(id) {
-    const a = state.catalog.apps.find((x) => x.id === id);
-    const view = $("#view-app");
-    view.textContent = "";
-    if (!a) { location.hash = "#/"; return; }
-    document.title = a.name + " — AS Store";
-
-    const head = h("div", { class: "app-head" },
-      h("img", { src: asset(a.icon), alt: "", width: 120, height: 120 }),
-      h("div", {}, h("h1", { text: a.name }), h("p", { text: a.tagline }), chips(a), native ? actionButton(a) : null));
-
-    const main = h("div", {});
-    if (a.shots && a.shots.length) {
-      const strip = h("div", { class: "shots" + (a.shots.length === 1 ? " single" : ""), role: "list" });
-      a.shots.forEach((s, i) => strip.append(h("button", { type: "button", role: "listitem", "aria-label": `صورة ${i + 1} من ${a.name}`, onclick: () => openShot(s) },
-        h("img", { src: asset(s), alt: `${a.name} — صورة ${i + 1}`, loading: "lazy" }))));
-      main.append(strip);
-    } else {
-      main.append(h("div", { class: "noshot" }, h("img", { src: asset(a.icon), alt: "" })));
+  function renderNav(r) {
+    const nav = $("#nav");
+    const item = (href, ic, label, on, badge) => h("a", { class: "nav-i", href, "aria-current": on ? "page" : null },
+      icon(ic), h("span", { class: "nav-t", text: label }), badge ? h("span", { class: "badge", text: String(badge) }) : null);
+    const kids = [item("#/", "discover", "اكتشف", r.view === "discover")];
+    for (const c of state.catalog.categories) kids.push(item("#/c/" + c.id, ICONS[c.id] ? c.id : "grid", c.name, r.view === "cat" && r.id === c.id));
+    if (native) {
+      const n = pendingUpdates().length;
+      kids.push(h("div", { class: "nav-sep", role: "presentation" }),
+        item("#/mine", "grid", "برامجي", r.view === "mine"),
+        item("#/updates", "updates", "التحديثات", r.view === "updates", n));
     }
-    main.append(h("p", { class: "about", text: a.about }));
-    main.append(h("h2", { class: "sec", text: "بيعمل إيه" }));
-    main.append(h("ul", { class: "features" }, a.features.map((f) => h("li", { text: f }))));
-    const macSteps = () => {
-      if (!a.platforms.mac || native) return;
-      main.append(h("h2", { class: "sec", text: "التثبيت على الماك" }));
-      main.append(h("ol", { class: "install" },
-        h("li", {}, h("span", {}, h("b", { text: "الأسهل: من AS Store. " }), "بيختار النسخة المناسبة لجهازك ويثبّتها ويحدّثها لوحده، من غير رسايل تحذير.")),
-        h("li", {}, h("span", {}, h("b", { text: "أو نزّل الملف وافتحه. " }), "هيطلع البرنامج، اسحبه لفولدر Applications.")),
-        h("li", {}, h("span", {}, h("b", { text: "أول مرة: " }), "لو الماك قال إنه مش عارف المطوّر، افتح الإعدادات ← الخصوصية والأمان ← «افتح على أي حال».")),
-        h("li", {}, h("span", {}, h("b", { text: "فعّل: " }), "اكتب اسمك ورقمك جوّه البرنامج ودوس «اطلب التفعيل على واتساب». أول ما يتفعّل بيفتح لوحده."))));
-    };
-    const winSteps = () => {
-      const w = winBuild(a);
-      if (!w) return;
-      main.append(h("h2", { class: "sec", text: "التثبيت على الويندوز" }));
-      main.append(h("ol", { class: "install" }, native ? [
-        h("li", {}, h("span", {}, h("b", { text: "ثبّته من هنا: " }), "دوس «تثبيت» فوق، وهيتعمل له اختصار في قايمة Start وعلى سطح المكتب.")),
-      ] : [
-        h("li", {}, h("span", {}, h("b", { text: "الأسهل: من AS Store للويندوز. " }), "بيثبّت البرنامج ويعمل له اختصار في قايمة Start وعلى سطح المكتب، ويحدّثه لوحده.")),
-        h("li", {}, h("span", {}, h("b", { text: "أو نزّل الملف " }), "وفك الضغط (كليك يمين ← Extract All)، وافتح " + w.exe + " من الفولدر.")),
-        h("li", {}, h("span", {}, h("b", { text: "أول مرة: " }), "لو ظهرت رسالة Windows protected your PC، دوس More info ← Run anyway.")),
-      ], h("li", {}, h("span", {}, h("b", { text: "فعّل: " }), "اكتب اسمك ورقمك جوّه البرنامج ودوس «اطلب التفعيل على واتساب». أول ما يتفعّل بيفتح لوحده."))));
-    };
-    (state.os === "windows" ? [winSteps, macSteps] : [macSteps, winSteps]).forEach((f) => f());
-
-    const side = h("aside", {}, getPanel(a), pricePanel(a));
-    view.append(h("a", { class: "back", href: "#/" }, "كل البرامج"), head, h("div", { class: "app-grid" }, main, side));
+    nav.replaceChildren(...kids);
   }
 
-  function getPanel(a) {
-    const p = h("div", { class: "panel" }, h("h2", { text: "نزّل" }));
-    const mac = a.platforms.mac;
-    const macPart = () => {
-      if (!mac) return;
-      const arch = state.arch;
-      const sorted = [...mac.downloads].sort((x, y) => (y.arch === arch) - (x.arch === arch));
-      if (state.os === "mac") {
-        p.append(h("a", { class: "btn btn-primary", href: "asstore://app/" + a.id },
-          h("img", { src: "icons/as-store.png", alt: "" }),
-          h("span", { class: "stack" }, "افتح في AS Store", h("small", { text: "لو AS Store متثبّت عندك" }))));
-      }
-      sorted.forEach((d, i) => p.append(h("a", { class: "btn btn-plain", href: d.url },
-        h("span", { class: "stack" }, "ماك — " + d.label, h("small", { text: (i === 0 && arch && d.arch === arch) ? "مناسبة لجهازك" : d.file })))));
-      p.append(h("p", { class: "hint", text: "مش عارف نوع جهازك؟ من قايمة التفاحة ← About This Mac: لو مكتوب Chip يبقى Apple Silicon، ولو Processor يبقى Intel. الماك الإصدار " + mac.minOS + " أو أحدث." }));
-    };
-    const winPart = () => {
-      const w = winBuild(a);
-      if (!w) {
-        if (a.platforms.windows) p.append(h("p", { class: "hint soon", text: "نسخة الويندوز جاية قريب." }));
-        return;
-      }
-      if (native) return;
-      if (state.os === "windows" && winStore()) {
-        p.append(h("a", { class: "btn btn-primary", href: winStore().downloads[0].url },
-          h("img", { src: "icons/as-store.png", alt: "" }),
-          h("span", { class: "stack" }, "نزّل AS Store للويندوز", h("small", { text: "بيثبّت البرنامج ويحدّثه لوحده" }))));
-      }
-      w.downloads.forEach((d) => p.append(h("a", { class: "btn btn-plain", href: d.url },
-        h("span", { class: "stack" }, "ويندوز 10 / 11 — 64 بت", h("small", { text: (state.os === "windows" ? "مناسبة لجهازك — " : "") + d.file })))));
-    };
-    (state.os === "windows" ? [winPart, macPart] : [macPart, winPart]).forEach((f) => f());
-    const web = a.platforms.web;
-    if (web && web.url) p.append(h("a", { class: "btn btn-primary", href: web.url, target: "_blank", rel: "noopener" },
-      h("span", { class: "stack" }, "افتح على الموبايل", h("small", { text: "من المتصفح، وضيفه للشاشة الرئيسية" }))));
-    for (const k of ["android", "ios"]) {
-      const v = a.platforms[k];
-      if (!v) continue;
-      if (v.url) p.append(h("a", { class: "btn btn-plain", href: v.url, text: "نزّل لـ" + PLAT[k] }));
-      else if (v.status === "ask") p.append(h("a", { class: "btn btn-plain", href: waLink(`عايز ${a.name} على ${PLAT[k]}`), target: "_blank", rel: "noopener",
-        text: `${PLAT[k]}: اطلبه على واتساب` }));
+  function renderSideCard() {
+    const box = $("#side-card");
+    box.replaceChildren();
+    box.hidden = true;
+    const store = state.catalog.store || {};
+    if (native) return;
+    const mac = state.os === "mac" && store.mac && store.mac.downloads && store.mac.downloads[0];
+    const win = state.os === "windows" && winStore() && winStore().downloads[0];
+    const d = mac || win;
+    if (!d) return;
+    box.append(h("b", { text: mac ? "AS Store للماك" : "AS Store للويندوز" }),
+      h("p", { text: "ثبّت كل البرامج وحدّثها من مكان واحد، من غير ملفات ولا رسايل تحذير." }),
+      h("a", { class: "btn btn-primary", href: d.url, text: "نزّل المتجر" }));
+    box.hidden = false;
+  }
+
+  // ---- Routing
+
+  function currentRoute() {
+    const hash = location.hash;
+    let m;
+    if ((m = hash.match(/^#\/app\/([a-z0-9-]+)$/)) && safeId(m[1])) return { view: "app", id: m[1] };
+    if ((m = hash.match(/^#\/c\/([a-z0-9-]+)$/)) && safeId(m[1])) return { view: "cat", id: m[1] };
+    if ((m = hash.match(/^#\/search\/(.+)$/))) {
+      let q = "";
+      try { q = decodeURIComponent(m[1]); } catch (_) { q = ""; }
+      q = q.replace(/[\u0000-\u001f\u007f]/g, "").slice(0, 60).trim();
+      if (q) return { view: "search", q };
     }
-    return p;
+    if (native && hash === "#/mine") return { view: "mine" };
+    if (native && hash === "#/updates") return { view: "updates" };
+    return { view: "discover" };
   }
 
-  function pricePanel(a) {
-    const plans = plansFor(a.id), pays = (state.shop && state.shop.payments) || [];
-    const p = h("div", { class: "panel" }, h("h2", { text: "السعر والتفعيل" }));
-    if (plans.length) p.append(h("div", { class: "plans" }, plans.map((x) => h("div", { class: "plan" }, h("b", { text: x.name }), h("span", { text: x.price })))));
-    else p.append(h("p", { class: "hint", text: "اسأل على واتساب عن السعر والمدد المتاحة." }));
-    if (pays.length) {
-      p.append(h("ul", { class: "pays" }, pays.map((x) => h("li", {},
-        h("div", {}, h("b", { text: x.name }), x.note ? h("div", { class: "hint", text: x.note }) : null),
-        h("span", { class: "pv", text: x.value }), copyBtn(x.value)))));
-    }
-    if (state.shop && state.shop.note) p.append(h("p", { class: "hint", text: state.shop.note }));
-    p.append(h("a", { class: "btn btn-wa", href: waLink(`أهلاً، عايز أسأل عن ${a.name}`), target: "_blank", rel: "noopener", style: "margin-top:14px" }, "اسأل على واتساب"));
-    p.append(h("p", { class: "hint", text: a.activation === "control"
-      ? "طلب التفعيل بيتبعت من جوّه البرنامج نفسه عشان ياخد كود جهازك لوحده."
-      : "التفعيل بيتم بعد ما تبعتلي على واتساب." }));
-    return p;
+  function render(focus) {
+    const r = currentRoute();
+    renderNav(r);
+    let nodes;
+    if (r.view === "app") nodes = viewApp(r.id);
+    else if (r.view === "cat") nodes = viewCategory(r.id);
+    else if (r.view === "search") nodes = viewSearch(r.q);
+    else if (r.view === "mine" || r.view === "updates") nodes = viewMine(r.view === "updates");
+    else nodes = viewDiscover();
+    $("#view").replaceChildren(...nodes);
+    if (r.view !== "search" && $("#q").value) $("#q").value = "";
+    if (focus) { window.scrollTo(0, 0); $("#main").focus({ preventScroll: true }); }
   }
 
-  function copyBtn(v) {
-    const b = h("button", { type: "button", class: "copy", text: "انسخ" });
-    b.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(v); b.textContent = "اتنسخ"; b.dataset.done = "1"; } catch (_) { b.textContent = "انسخ يدوي"; }
-      setTimeout(() => { b.textContent = "انسخ"; delete b.dataset.done; }, 1800);
-    });
-    return b;
-  }
-
-  function openShot(src) {
-    const d = $("#lightbox");
-    $("img", d).src = asset(src);
-    if (d.showModal) d.showModal();
-  }
-
-  // ---- Routing and filters
-
-  function route() {
-    const m = location.hash.match(/^#\/app\/([a-z0-9-]+)$/);
-    const home = $("#view-home"), app = $("#view-app");
-    if (m && safeId(m[1])) {
-      home.hidden = true; app.hidden = false;
-      renderApp(m[1]);
-      window.scrollTo(0, 0);
-      $("#main").focus({ preventScroll: true });
-    } else {
-      document.title = "AS Store — برامج م. أحمد سعد";
-      app.hidden = true; home.hidden = false;
-      if (location.hash === "#catalog") $("#catalog").scrollIntoView();
-    }
-  }
-
-  document.querySelectorAll(".filters button").forEach((b) => b.addEventListener("click", () => {
-    state.platform = b.dataset.platform;
-    document.querySelectorAll(".filters button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    if ($("#view-home").hidden) location.hash = "#/";
-    renderCatalog();
-    $("#catalog").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  }));
+  let typing = null;
+  $("#q").addEventListener("input", (e) => {
+    clearTimeout(typing);
+    typing = setTimeout(() => {
+      const q = e.target.value.trim().slice(0, 60);
+      if (!q) { if (currentRoute().view === "search") location.hash = "#/"; return; }
+      const next = "#/search/" + encodeURIComponent(q);
+      if (currentRoute().view === "search") { history.replaceState(null, "", next); render(false); }
+      else location.hash = next;
+    }, 160);
+  });
+  $("#q").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { const first = document.querySelector("#view .card-name"); if (first) first.focus(); }
+  });
 
   async function getJSON(url) {
     const r = await fetch(url, { cache: "no-cache" });
@@ -355,7 +615,7 @@
     try {
       state.catalog = await getJSON(SITE + "catalog.json");
     } catch (e) {
-      $("#catalog").append(h("p", { class: "empty-filter", text: "القايمة ما حمّلتش. اعمل تحديث للصفحة، أو كلّمني على واتساب 01019752501." }));
+      $("#view").replaceChildren(h("p", { class: "empty", text: "قايمة البرامج ما حمّلتش. اتأكد إن النت شغال واعمل تحديث للصفحة." }));
       return;
     }
     try { state.shop = await getJSON(SITE + "shop.json"); } catch (_) { state.shop = null; }
@@ -365,12 +625,11 @@
         if (kind === "downloading" || kind === "installing") { state.phase[id] = { kind, p }; refreshAction(id); }
       });
     }
-    if (state.os === "android" || state.os === "ios") {
-      state.platform = "phone";
-      document.querySelectorAll(".filters button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.platform === "phone")));
-    }
-    renderHero(); renderWall(); renderCatalog(); route();
-    window.addEventListener("hashchange", route);
+    if (state.os === "android" || state.os === "ios") state.platform = "phone";
+    if (location.hash === "#catalog") history.replaceState(null, "", "#/");
+    renderSideCard();
+    render(false);
+    window.addEventListener("hashchange", () => render(true));
   }
   start();
 })();
