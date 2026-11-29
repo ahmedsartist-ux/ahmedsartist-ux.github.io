@@ -1,0 +1,659 @@
+{
+ "v": 1,
+ "updated": "2026-11-29T05:52:11Z",
+ "seller": {
+  "nameAr": "م. أحمد سعد",
+  "nameEn": "Eng. Ahmed Saad",
+  "phone": "01019752501",
+  "whatsapp": "201019752501"
+ },
+ "store": {
+  "mac": {
+   "bundle": "com.ahmedsaad.asstore",
+   "app": "AS Store.app",
+   "version": "1.0.0",
+   "minOS": "13.0",
+   "downloads": [
+    {
+     "arch": "universal",
+     "label": "أي ماك (Apple Silicon و Intel)",
+     "file": "AS-Store-mac.zip",
+     "url": "https://github.com/ahmedsartist-ux/AS-Store/releases/latest/download/AS-Store-mac.zip"
+    }
+   ]
+  }
+ },
+ "categories": [
+  {
+   "id": "design",
+   "name": "تصميم وطباعة"
+  },
+  {
+   "id": "engineering",
+   "name": "هندسة ومقاولات"
+  },
+  {
+   "id": "mac",
+   "name": "أدوات للماك"
+  },
+  {
+   "id": "media",
+   "name": "فرجة وصوت"
+  },
+  {
+   "id": "phone",
+   "name": "للموبايل"
+  }
+ ],
+ "apps": [
+  {
+   "id": "as-fonts",
+   "name": "AS Fonts",
+   "category": "design",
+   "repo": "AS-Fonts",
+   "tagline": "كل خطوطك وخطوط النت في مكان واحد، بتكتب كلمتك وتشوفها بكل خط.",
+   "about": "مكتبة خطوط للمصممين: بتقرأ الخطوط المتثبتة على جهازك وبتجيبلك آلاف الخطوط المجانية من جوجل وFontshare وغيرهم، وتكتب الكلمة بتاعتك وتقارن بينها بسرعة.",
+   "features": [
+    "اكتب أي كلمة وشوفها بكل الخطوط مرة واحدة، عربي وإنجليزي",
+    "خطوطك + أكتر من ٢٤٠٠ خط مجاني من النت تنزّله بضغطة",
+    "اعرف الخط من صورة: ارفع لوجو أو سكرين شوت ويقولك أقرب الخطوط",
+    "فلاتر: كوفي، رقعة، نسخ، ثلث، ديواني، Sans، Serif وأكتر",
+    "مفضلة ومقارنة بين الخطوط جنب بعض"
+   ],
+   "shots": [
+    "shots/as-fonts-1.jpg"
+   ],
+   "activation": "control",
+   "platforms": {
+    "mac": {
+     "bundle": "com.ahmedsaad.asfonts",
+     "app": "AS Fonts.app",
+     "version": "1.1.0",
+     "minOS": "12.0",
+     "downloads": [
+      {
+       "arch": "arm64",
+       "label": "Apple Silicon (M1 – M4)",
+       "file": "AS-Fonts-mac-AppleSilicon.zip",
+       "url": "https://github.com/ahmedsartist-ux/AS-Fonts/releases/latest/download/AS-Fonts-mac-AppleSilicon.zip"
+      },
+      {
+       "arch": "x86_64",
+       "label": "Intel",
+       "file": "AS-Fonts-mac-Intel.zip",
+       "url": "https://github.com/ahmedsartist-ux/AS-Fonts/releases/latest/download/AS-Fonts-mac-Intel.zip"
+      }
+     ]
+    },
+    "windows": {
+     "status": "soon"
+    }
+   },
+   "icon": "icons/as-fonts.png"
+  },
+  {
+   "id": "as-vector",
+   "name": "AS Vector",
+   "category": "design",
+   "repo": "AS-Vector",
+   "tagline": "حوّل أي صورة لفيكتور نضيف يفتح في Illustrator بلايرات مرتبة.",
+   "about": "زي Vector Magic: بيفهم الصورة مهما كانت جودتها، يحسّنها، ويحوّلها لفيكتور بخطوط نضيفة ودواير مظبوطة، وكل جزء في لاير لوحده.",
+   "features": [
+    "أي صورة: PNG وJPG وHEIC وPSD وPDF وAI",
+    "عدد الألوان بيتحدد لوحده، وتزوّد أو تقلّل وتشيل لون معيّن",
+    "معاينة قبل التصدير",
+    "تصدير SVG وPDF وAI بلايرات مفصولة",
+    "تحويل مجموعة صور مرة واحدة"
+   ],
+   "shots": [
+    "shots/as-vector-1.jpg"
+   ],
+   "activation": "control",
+   "platforms": {
+    "mac": {
+     "bundle": "com.ahmedsaad.asvector",
+     "app": "AS Vector.app",
+     "version": "1.0.0",
+     "minOS": "12.0",
+     "downloads": [
+      {
+       "arch": "arm64",
+       "label": "Apple Silicon (M1 – M4)",
+       "file": "AS-Vector-mac-AppleSilicon.zip",
+       "url": "https://github.com/ahmedsartist-ux/AS-Vector/releases/latest/download/AS-Vector-mac-AppleSilicon.zip"
+      },
+      {
+       "arch": "x86_64",
+       "label": "Intel",
+       "file": "AS-Vector-mac-Intel.zip",
+       "url": "https://github.com/ahmedsartist-ux/AS-Vector/releases/latest/download/AS-Vector-mac-Intel.zip"
+      }
+     ]
+    }
+   },
+   "icon": "icons/as-vector.png"
+  },
+  {
+   "id": "as-barcode",
+   "name": "AS Barcode",
+   "category": "design",
+   "repo": "AS-Barcode",
+   "tagline": "باركود وQR بكل الأنواع، بجودة طباعة وخلفية شفافة.",
+   "about": "اكتب الرقم أو النص والبرنامج يختار أنسب نوع باركود لوحده، وتقدر تغيّره. تصدير PDF وSVG وPNG من غير خلفية لأي مطبعة.",
+   "features": [
+    "كل أنواع الباركود، والنوع الأنسب بيتختار لوحده",
+    "QR متصمّم بلوجو وألوان وأشكال",
+    "ملصقات طبية وصناعية GS1 / UDI",
+    "إنتاج بالجملة من Excel وشيتات استيكر A4",
+    "قارئ باركود، وسجل لكل اللي عملته"
+   ],
+   "shots": [
+    "shots/as-barcode-1.jpg",
+    "shots/as-barcode-2.jpg"
+   ],
+   "activation": "control",
+   "platforms": {
+    "mac": {
+     "bundle": "com.ahmedsaad.asbarcode",
+     "app": "AS Barcode.app",
+     "version": "1.0.0",
+     "minOS": "12.0",
+     "downloads": [
+      {
+       "arch": "arm64",
+       "label": "Apple Silicon (M1 – M4)",
+       "file": "AS-Barcode-mac-AppleSilicon.zip",
+       "url": "https://github.com/ahmedsartist-ux/AS-Barcode/releases/latest/download/AS-Barcode-mac-AppleSilicon.zip"
+      },
+      {
+       "arch": "x86_64",
+       "label": "Intel",
+       "file": "AS-Barcode-mac-Intel.zip",
+       "url": "https://github.com/ahmedsartist-ux/AS-Barcode/releases/latest/download/AS-Barcode-mac-Intel.zip"
+      }
+     ]
+    },
+    "windows": {
+     "status": "soon"
+    }
+   },
+   "icon": "icons/as-barcode.png"
+  },
+  {
+   "id": "as-convert",
+   "name": "AS Convert",
+   "category": "design",
+   "repo": "AS-Convert",
+   "tagline": "٤٠ أداة PDF على جهازك: دمج وتحويل وضغط بأعلى جودة للطباعة.",
+   "about": "كل أدوات iLovePDF وأكتر، شغالة على جهازك من غير ما ملفاتك تطلع برّه. الدمج بيحافظ على الجودة الأصلية وبيرتّب الملفات بالأرقام لوحده.",
+   "features": [
+    "دمج وتقسيم وترتيب وتدوير الصفحات",
+    "تحويل من وإلى Word وExcel وPowerPoint والصور",
+    "ضغط وتحسين وحماية بباسورد",
+    "طباعة احترافية ومقارنة ملفين",
+    "عربي وإنجليزي"
+   ],
+   "shots": [
+    "shots/as-convert-1.jpg"
+   ],
+   "activation": "control",
+   "platforms": {
+    "mac": {
+     "bundle": "com.ahmedsaad.asconvert",
+     "app": "AS Convert.app",
+     "version": "1.0.0",
+     "minOS": "11.0",
+     "downloads": [
+      {
+       "arch": "arm64",
+       "label": "Apple Silicon (M1 – M4) بس",
+       "file": "AS-Convert-mac.zip",
+       "url": "https://github.com/ahmedsartist-ux/AS-Convert/releases/latest/download/AS-Convert-mac.zip"
+      }
+     ]
+    }
+   },
+   "icon": "icons/as-convert.png"
+  },
+  {
+   "id": "as-struct",
+   "name": "AS Struct",
+   "category": "engineering",
+   "repo": "AS-Struct",
+   "tagline": "تحليل إنشائي على الماك بنفس شكل وأوامر SAP2000.",
+   "about": "برنامج تحليل إنشائي للماك بنفس الواجهة والقوايم وأماكن الأوامر اللي متعوّد عليها في SAP2000، عشان أي كورس SAP ينفع عليه على طول.",
+   "features": [
+    "نفس القوايم والأيقونات وترتيب الأوامر",
+    "نماذج ثلاثية الأبعاد ومساقط",
+    "تشغيل التحليل وعرض النتايج",
+    "حفظ تلقائي واسترجاع الشغل",
+    "سريع على الماك M1 وIntel"
+   ],
+   "shots": [],
+   "activation": "control",
+   "platforms": {
+    "mac": {
+     "bundle": "com.ahmedsaad.asstruct",
+     "app": "AS Struct.app",
+     "version": "1.0.0",
+     "minOS": "13.0",
+     "downloads": [
+      {
+       "arch": "arm64",
+       "label": "Apple Silicon (M1 – M4)",
+       "file": "AS-Struct-mac-AppleSilicon.zip",
+       "url": "https://github.com/ahmedsartist-ux/AS-Struct/releases/latest/download/AS-Struct-mac-AppleSilicon.zip"
+      },
+      {
+       "arch": "x86_64",
+       "label": "Intel",
+       "file": "AS-Struct-mac-Intel.zip",
+       "url": "https://github.com/ahmedsartist-ux/AS-Struct/releases/latest/download/AS-Struct-mac-Intel.zip"
+      }
+     ]
+    }
+   },
+   "icon": "icons/as-struct.png"
+  },
+  {
+   "id": "civilcad",
+   "name": "CivilCAD",
+   "category": "engineering",
+   "repo": "CivilCAD",
+   "tagline": "طرق ومساحة وتصميم مدني بنفس أسلوب Civil 3D، على الماك.",
+   "about": "برنامج تصميم مدني بنفس شكل وأوامر واختصارات Civil 3D، أسرع، ومعاه مساعد ذكاء اصطناعي.",
+   "features": [
+    "نفس الأوامر والاختصارات وصيغ التصدير",
+    "رسم بيظهر فورًا وإنت شغال",
+    "مساعد ذكاء اصطناعي جوّه البرنامج",
+    "ماك Apple Silicon وIntel"
+   ],
+   "shots": [],
+   "activation": "control",
+   "platforms": {
+    "mac": {
+     "bundle": "com.ahmedsaad.civilcad",
+     "app": "CivilCAD.app",
+     "version": "2.2.0",
+     "minOS": "13.0",
+     "downloads": [
+      {
+       "arch": "arm64",
+       "label": "Apple Silicon (M1 – M4)",
+       "file": "CivilCAD-mac-AppleSilicon.zip",
+       "url": "https://github.com/ahmedsartist-ux/CivilCAD/releases/latest/download/CivilCAD-mac-AppleSilicon.zip"
+      },
+      {
+       "arch": "x86_64",
+       "label": "Intel",
+       "file": "CivilCAD-mac-Intel.zip",
+       "url": "https://github.com/ahmedsartist-ux/CivilCAD/releases/latest/download/CivilCAD-mac-Intel.zip"
+      }
+     ]
+    }
+   },
+   "icon": "icons/civilcad.png"
+  },
+  {
+   "id": "prim-as",
+   "name": "Prim AS",
+   "category": "engineering",
+   "repo": "Prim-AS",
+   "tagline": "تخطيط وجدولة مشاريع بنفس شكل Primavera P6، وبيفتح ملفات XER.",
+   "about": "برنامج تخطيط مشاريع للماك بنفس واجهة وترتيب Primavera P6، يفتح ملفات XER ويكمّل عليها، ومعاه ChatGPT وClaude.",
+   "features": [
+    "يفتح ملفات XER من P6 ويكمّل عليها",
+    "جدولة CPM والمسار الحرج",
+    "نفس القوايم والأيقونات وترتيبها",
+    "مساعد ذكاء اصطناعي"
+   ],
+   "shots": [],
+   "activation": "control",
+   "platforms": {
+    "mac": {
+     "bundle": "com.ahmedsaad.primas",
+     "app": "Prim AS.app",
+     "version": "1.1.0",
+     "minOS": "13.0",
+     "downloads": [
+      {
+       "arch": "arm64",
+       "label": "Apple Silicon (M1 – M4)",
+       "file": "Prim-AS-mac-AppleSilicon.zip",
+       "url": "https://github.com/ahmedsartist-ux/Prim-AS/releases/latest/download/Prim-AS-mac-AppleSilicon.zip"
+      },
+      {
+       "arch": "x86_64",
+       "label": "Intel",
+       "file": "Prim-AS-mac-Intel.zip",
+       "url": "https://github.com/ahmedsartist-ux/Prim-AS/releases/latest/download/Prim-AS-mac-Intel.zip"
+      }
+     ]
+    },
+    "windows": {
+     "status": "soon"
+    }
+   },
+   "icon": "icons/prim-as.png"
+  },
+  {
+   "id": "as-hasr",
+   "name": "AS Hasr",
+   "category": "engineering",
+   "repo": "AS-Hasr",
+   "tagline": "حصر كميات وتسعير وعروض أسعار وفواتير للمهندسين والمقاولين.",
+   "about": "اوصف المشروع أو اقرأ طلب PDF، والبرنامج يحصر الخامات ويسعّرها من قايمة أسعارك ويطلّع عرض سعر وفاتورة بتصميم محترم.",
+   "features": [
+    "حصر خامات الإنشاء والتشطيبات والكهرباء والطرق",
+    "قراءة طلب ورقي أو PDF وتسعيره",
+    "طلب أسعار من الموردين على واتساب",
+    "عرض سعر وفاتورة جاهزين للطباعة"
+   ],
+   "shots": [],
+   "activation": "control",
+   "platforms": {
+    "mac": {
+     "bundle": "com.ahmedsaad.ashasr",
+     "app": "AS Hasr.app",
+     "version": "1.0.0",
+     "minOS": "13.0",
+     "downloads": [
+      {
+       "arch": "arm64",
+       "label": "Apple Silicon (M1 – M4) بس",
+       "file": "AS-Hasr-mac.zip",
+       "url": "https://github.com/ahmedsartist-ux/AS-Hasr/releases/latest/download/AS-Hasr-mac.zip"
+      }
+     ]
+    }
+   },
+   "icon": "icons/as-hasr.png"
+  },
+  {
+   "id": "as-island",
+   "name": "AS Island",
+   "category": "mac",
+   "repo": "AS-Island",
+   "tagline": "جزيرة فوق النوتش: حافظة نسخ ولصق كاملة، راديو، ويوتيوب.",
+   "about": "جزيرة صغيرة حوالين النوتش بتفتح بسرعة: كل حاجة نسختها محفوظة وتلصقها تاني، وراديو، وفيديو يوتيوب شغال قدامك.",
+   "features": [
+    "سجل لكل اللي نسخته، زي Win+V في الويندوز",
+    "اختصار كيبورد يفتح الحافظة على طول",
+    "راديو أونلاين",
+    "يوتيوب بسرعات من ١.٢ لحد ٢"
+   ],
+   "shots": [],
+   "activation": "control",
+   "platforms": {
+    "mac": {
+     "bundle": "com.ahmedsaad.asisland",
+     "app": "AS Island.app",
+     "version": "1.3.0",
+     "minOS": "13.0",
+     "downloads": [
+      {
+       "arch": "arm64",
+       "label": "Apple Silicon (M1 – M4)",
+       "file": "AS-Island-mac-AppleSilicon.zip",
+       "url": "https://github.com/ahmedsartist-ux/AS-Island/releases/latest/download/AS-Island-mac-AppleSilicon.zip"
+      },
+      {
+       "arch": "x86_64",
+       "label": "Intel",
+       "file": "AS-Island-mac-Intel.zip",
+       "url": "https://github.com/ahmedsartist-ux/AS-Island/releases/latest/download/AS-Island-mac-Intel.zip"
+      }
+     ]
+    }
+   },
+   "icon": "icons/as-island.png"
+  },
+  {
+   "id": "as-archive",
+   "name": "AS Archive",
+   "category": "mac",
+   "repo": "AS-Archive",
+   "tagline": "ضغط وفك كل أنواع الملفات المضغوطة، زي WinRAR وأسرع.",
+   "about": "اسحب أي ملف: لو مضغوط يتفك، ولو مش مضغوط يتضغط. بيفتح RAR و7Z وZIP وISO وأكتر من ٥٠ نوع.",
+   "features": [
+    "يفتح RAR و7Z وZIP وTAR وISO وDMG وأكتر من ٥٠ نوع",
+    "ضغط بباسورد، وحفظ الباسوردات",
+    "اختبار وإصلاح الملفات البايظة",
+    "بيتعامل مع آلاف الملفات من غير ما يهنّج"
+   ],
+   "shots": [
+    "shots/as-archive-1.jpg"
+   ],
+   "activation": "control",
+   "platforms": {
+    "mac": {
+     "bundle": "com.ahmedsaad.asarchive",
+     "app": "AS Archive.app",
+     "version": "1.0.0",
+     "minOS": "11.0",
+     "downloads": [
+      {
+       "arch": "universal",
+       "label": "أي ماك (Apple Silicon و Intel)",
+       "file": "AS-Archive-mac.zip",
+       "url": "https://github.com/ahmedsartist-ux/AS-Archive/releases/latest/download/AS-Archive-mac.zip"
+      }
+     ]
+    },
+    "windows": {
+     "status": "soon"
+    }
+   },
+   "icon": "icons/as-archive.png"
+  },
+  {
+   "id": "adm",
+   "name": "ADM",
+   "category": "mac",
+   "repo": "ADM",
+   "tagline": "مدير تحميل: فيديوهات وبلاي ليستات وصور من أي موقع بأعلى جودة.",
+   "about": "زي IDM وأكتر: زرار تحميل على أي فيديو أو صورة في المتصفح، تختار الجودة والتحميل يبدأ لوحده.",
+   "features": [
+    "تحميل من يوتيوب وفيسبوك وأي موقع",
+    "بلاي ليست كاملة بضغطة",
+    "كل الجودات لحد أعلاها، وصوت بس",
+    "إضافة للمتصفح بزرار تحميل على الفيديو والصور"
+   ],
+   "shots": [],
+   "activation": "control",
+   "platforms": {
+    "mac": {
+     "bundle": "com.ahmedsaad.adm",
+     "app": "ADM.app",
+     "version": "1.2.2",
+     "minOS": "10.15",
+     "downloads": [
+      {
+       "arch": "arm64",
+       "label": "Apple Silicon (M1 – M4) بس",
+       "file": "ADM-mac.zip",
+       "url": "https://github.com/ahmedsartist-ux/ADM/releases/latest/download/ADM-mac.zip"
+      }
+     ]
+    }
+   },
+   "icon": "icons/adm.png"
+  },
+  {
+   "id": "as-remote",
+   "name": "AS Remote",
+   "category": "mac",
+   "repo": "AS-Remote",
+   "tagline": "تحكّم في الماك بتاعك من الآيفون والآيباد من أي مكان.",
+   "about": "شاشة الماك على موبايلك، وماوس وكيبورد زي التراك باد، وتصحّي الماك أو تنيّمه من بعيد.",
+   "features": [
+    "تحكم كامل: ماوس، كيبورد، واختصارات",
+    "يشتغل من برّه البيت",
+    "يخلي الماك صاحي والغطا مقفول",
+    "زرار ينيّم الماك بجد"
+   ],
+   "shots": [],
+   "activation": "control",
+   "platforms": {
+    "mac": {
+     "bundle": "com.ahmedsaad.asremote",
+     "app": "AS Remote.app",
+     "version": "2.1.0",
+     "minOS": "13.0",
+     "downloads": [
+      {
+       "arch": "arm64",
+       "label": "Apple Silicon (M1 – M4) بس",
+       "file": "AS-Remote-mac.zip",
+       "url": "https://github.com/ahmedsartist-ux/AS-Remote/releases/latest/download/AS-Remote-mac.zip"
+      }
+     ]
+    }
+   },
+   "icon": "icons/as-remote.png"
+  },
+  {
+   "id": "astv",
+   "name": "AS TV",
+   "category": "media",
+   "repo": "AS-TV",
+   "tagline": "مشغّل IPTV للماك: قنوات، أفلام، مسلسلات، وتحميل بالجودة اللي تختارها.",
+   "about": "حط اشتراكك (Xtream أو M3U) وشغّل القنوات والأفلام والمسلسلات بشكل منظم، مع سنة كل فيلم وفلتر للغة، وتحميل مسلسل كامل بزرار.",
+   "features": [
+    "قنوات مباشرة وأفلام ومسلسلات ودليل برامج",
+    "اختار الجودة وإنت بتتفرج أو بتحمّل",
+    "تحميل مسلسل كامل بزرار، والتحميل شغال وإنت بتتفرج",
+    "فلتر لغة: عربي بس، إنجليزي بس، أو الكل",
+    "الاشتراك بتاعك إنت: البرنامج مافيهوش قنوات"
+   ],
+   "shots": [],
+   "activation": "control",
+   "platforms": {
+    "mac": {
+     "bundle": "com.ahmedsaad.astv",
+     "app": "AS TV.app",
+     "version": "1.4.1",
+     "minOS": "13.0",
+     "downloads": [
+      {
+       "arch": "universal",
+       "label": "أي ماك (Apple Silicon و Intel)",
+       "file": "AS-TV-mac.zip",
+       "url": "https://github.com/ahmedsartist-ux/AS-TV/releases/latest/download/AS-TV-mac.zip"
+      }
+     ]
+    }
+   },
+   "icon": "icons/astv.png"
+  },
+  {
+   "id": "as-player",
+   "name": "AS Player",
+   "category": "media",
+   "repo": "AS-Player-Mac",
+   "tagline": "يشغّل أي فيديو أو صوت، بسرعة من ٠.١ لحد ١٦ مرة.",
+   "about": "مشغّل فيديو زي PotPlayer: أي صيغة، وتكمّل من مكان ما وقفت، والسرعة بزراير C وZ وX.",
+   "features": [
+    "أي صيغة فيديو أو صوت",
+    "سرعة من ٠.١× لحد ١٦×: C أسرع، Z أبطأ، X عادي",
+    "تكمّل من مكان ما وقفت",
+    "يفتح فولدر كامل أو لينك"
+   ],
+   "shots": [
+    "shots/as-player-1.jpg"
+   ],
+   "activation": "control",
+   "platforms": {
+    "mac": {
+     "bundle": "com.ahmedsaad.asPlayer",
+     "app": "AS Player.app",
+     "version": "1.0.0",
+     "minOS": "12.0",
+     "downloads": [
+      {
+       "arch": "universal",
+       "label": "أي ماك (Apple Silicon و Intel)",
+       "file": "AS-Player-mac.zip",
+       "url": "https://github.com/ahmedsartist-ux/AS-Player-Mac/releases/latest/download/AS-Player-mac.zip"
+      }
+     ]
+    },
+    "windows": {
+     "status": "soon"
+    }
+   },
+   "icon": "icons/as-player.png"
+  },
+  {
+   "id": "as-grab",
+   "name": "AS Grab",
+   "category": "phone",
+   "repo": "AS-Grab-Android",
+   "tagline": "نزّل فيديو أو أغنية من أي لينك على موبايلك، بالجودة اللي تختارها.",
+   "about": "الصق اللينك، اختار الجودة أو صوت بس، واحفظ في الصور أو مكتبة المزيكا. ومشغّل أغاني بالكلمات وهي ماشية مع الأغنية.",
+   "features": [
+    "تحميل من يوتيوب وفيسبوك وإنستجرام وتيك توك وأكتر",
+    "بلاي ليست أو قناة كاملة",
+    "قص جزء من الفيديو، وترجمة",
+    "مكتبة مزيكا بالكلمات، وخزنة بالبصمة"
+   ],
+   "shots": [],
+   "activation": "own",
+   "platforms": {
+    "android": {
+     "status": "ask"
+    },
+    "ios": {
+     "status": "ask"
+    }
+   },
+   "icon": "icons/as-grab.png"
+  },
+  {
+   "id": "as-shield",
+   "name": "AS Shield",
+   "category": "phone",
+   "repo": "as-shield",
+   "tagline": "امنع الإعلانات في كل الأبلكيشنات على الآيفون.",
+   "about": "حماية من الإعلانات والمواقع الضارة على مستوى الموبايل كله: المتصفح والأبلكيشنات، من غير ما تفتح البرنامج كل شوية.",
+   "features": [
+    "إعلانات أقل في كل الأبلكيشنات",
+    "يحجب المواقع الضارة",
+    "يشتغل في الخلفية لوحده"
+   ],
+   "shots": [],
+   "activation": "own",
+   "platforms": {
+    "ios": {
+     "status": "ask"
+    }
+   },
+   "icon": "icons/as-shield.png"
+  },
+  {
+   "id": "click-to-chat",
+   "name": "Click to chat",
+   "category": "phone",
+   "repo": "click-to-chat",
+   "tagline": "انسخ أي رسالة فيها رقم، وكلّمه واتساب أو اتصل أو احفظه على طول.",
+   "about": "بيطلّع الأرقام من أي نص نسخته، ويفتح واتساب على الرقم من غير ما تحفظه، أو يتصل أو يحفظه.",
+   "features": [
+    "يطلّع كل الأرقام من النص المنسوخ",
+    "واتساب من غير حفظ الرقم",
+    "اتصال وحفظ بضغطة",
+    "يشتغل على أي موبايل من المتصفح"
+   ],
+   "shots": [],
+   "activation": "own",
+   "platforms": {
+    "web": {
+     "url": "https://ahmedsartist-ux.github.io/click-to-chat/"
+    },
+    "ios": {
+     "status": "web"
+    }
+   },
+   "icon": "icons/click-to-chat.png"
+  }
+ ]
+}

@@ -1,2 +1,9 @@
-# ahmedsartist-ux.github.io
-AS Store — برامج م. أحمد سعد
+# AS Store — برامج م. أحمد سعد
+
+صفحة البرامج: https://ahmedsartist-ux.github.io
+
+- `catalog.json`: قايمة البرامج (بيقراها الموقع وبرنامج AS Store).
+- `shop.json`: الأسعار وطرق الدفع، بتتنشر من AS Control (زرار الأسعار).
+- `a/`: صفحة طلب التفعيل اللي بتفتح AS Control والبيانات متكتبة.
+
+م. أحمد سعد — واتساب 01019752501
