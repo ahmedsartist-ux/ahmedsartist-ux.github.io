@@ -292,7 +292,7 @@
       main.append(plansBlock(plans));
       main.append(howBlock(a, plans));
     }
-    const order = state.os === "windows" ? [winSteps, macSteps] : [macSteps, winSteps];
+    const order = state.os === "windows" ? [winSteps, macSteps, androidSteps] : state.os === "android" ? [androidSteps, macSteps, winSteps] : [macSteps, winSteps, androidSteps];
     order.forEach((f) => { const b = f(a); if (b) main.append(b); });
 
     const side = h("aside", { class: "app-side", "aria-label": "التحميل والمعلومات" }, getPanel(a), infoPanel(a));
@@ -372,6 +372,19 @@
         h("li", {}, h("span", {}, h("b", { text: "فعّل: " }), "اكتب اسمك ورقمك جوّه البرنامج ودوس «اطلب التفعيل على واتساب». أول ما يتفعّل بيفتح لوحده."))));
   }
 
+  const androidBuild = (a) => (a.platforms.android && Array.isArray(a.platforms.android.downloads) && a.platforms.android.downloads.length ? a.platforms.android : null);
+
+  function androidSteps(a) {
+    if (!androidBuild(a) || native) return null;
+    const id = nid();
+    return h("section", { class: "block", "aria-labelledby": id }, h("h2", { id, text: "التثبيت على الأندرويد" }),
+      h("ol", { class: "install" },
+        h("li", {}, h("span", {}, h("b", { text: "نزّل الملف من الموبايل " }), "من زرار «نزّل» وافتحه.")),
+        h("li", {}, h("span", {}, h("b", { text: "لو قالك التثبيت مش مسموح: " }), "اضغط الإعدادات ← فعّل «السماح من هذا المصدر» ← ارجع.")),
+        h("li", {}, h("span", {}, h("b", { text: "اضغط تثبيت. " }), "ولو Google Play Protect قال «تطبيق غير معروف»: مزيد من التفاصيل ← التثبيت على أي حال.")),
+        h("li", {}, h("span", {}, h("b", { text: "فعّل: " }), "افتح الأبلكيشن، هتلاقي كود جهازك. اضغط «اطلب التفعيل على واتساب» والرسالة بتتكتب لوحدها. أول ما يتفعّل اضغط «اتحقق تاني»."))));
+  }
+
   function winSteps(a) {
     const w = winBuild(a);
     if (!w) return null;
@@ -422,27 +435,33 @@
     const web = a.platforms.web;
     if (web && web.url) p.append(h("a", { class: "btn btn-primary", href: web.url, target: "_blank", rel: "noopener" },
       h("span", { class: "st" }, h("span", { text: "افتح على الموبايل" }), h("small", { text: "من المتصفح، وضيفه للشاشة الرئيسية" }))));
+    const phone = [];
     for (const k of ["android", "ios"]) {
       const v = a.platforms[k];
       if (!v) continue;
-      if (v.url) p.append(dlButton(v.url, "نزّل لـ" + PLAT[k], null, false));
-      else if (v.status === "ask") p.append(h("a", { class: "btn btn-plain", href: waLink(`عايز ${a.name} على ${PLAT[k]}`), target: "_blank", rel: "noopener" },
-        h("span", { class: "st" }, h("span", { text: PLAT[k] }), h("small", { text: "بيتبعت لك على واتساب" }))));
+      const d = v.downloads && v.downloads[0];
+      if (d) phone.push(dlButton(d.url, d.label || PLAT[k], (state.os === k ? "مناسبة لموبايلك، " : "") + d.file, state.os === k));
+      else if (v.url) phone.push(dlButton(v.url, "نزّل لـ" + PLAT[k], null, false));
+      else if (v.status === "soon") phone.push(h("p", { class: "hint soon", text: `نسخة ال${PLAT[k]} جاية قريب.` }));
     }
+    // On a phone, the phone download comes first.
+    if (state.os === "android" || state.os === "ios") p.insertBefore(h("div", { class: "phone-first" }, phone), p.children[1] || null);
+    else phone.forEach((x) => p.append(x));
     return p;
   }
 
   function infoPanel(a) {
     const rows = [];
-    const w = winBuild(a), m = a.platforms.mac;
-    const main = state.os === "windows" && w ? w : m || w;
+    const w = winBuild(a), m = a.platforms.mac, an = androidBuild(a);
+    const main = state.os === "windows" && w ? w : state.os === "android" && an ? an : m || w || an;
     if (main && main.version) rows.push(["الإصدار", main.version]);
     const dl = main && main.downloads && (main.downloads.find((d) => d.arch === state.arch) || main.downloads[0]);
     if (dl && dl.size) rows.push(["الحجم", Math.max(1, Math.round(dl.size / 1048576)) + " ميجا"]);
     const runs = [];
     if (m) runs.push("macOS " + String(m.minOS || "").replace(/\.0$/, "") + " أو أحدث");
     if (w) runs.push("ويندوز 10 و11");
-    for (const k of ["web", "android", "ios"]) if (a.platforms[k]) runs.push(PLAT[k]);
+    if (an) runs.push("أندرويد " + (an.minOS || "8") + " أو أحدث");
+    for (const k of ["web", "ios"]) if (a.platforms[k] && a.platforms[k].status !== "soon") runs.push(PLAT[k]);
     if (runs.length) rows.push(["بيشتغل على", runs]);
     rows.push(["القسم", catName(a.category)]);
     rows.push(["المطوّر", "م. أحمد سعد"]);

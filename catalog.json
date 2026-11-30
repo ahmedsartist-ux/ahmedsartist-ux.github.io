@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-11-29T17:49:18Z",
+ "updated": "2026-11-30T10:35:23Z",
  "seller": {
   "nameAr": "م. أحمد سعد",
   "nameEn": "Eng. Ahmed Saad",
@@ -602,7 +602,7 @@
     "mac": {
      "bundle": "com.ahmedsaad.asremote",
      "app": "AS Remote.app",
-     "version": "2.1.0",
+     "version": "2.2.0",
      "minOS": "13.0",
      "downloads": [
       {
@@ -610,8 +610,8 @@
        "label": "Apple Silicon (M1 – M4) بس",
        "file": "AS-Remote-mac.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Remote/releases/latest/download/AS-Remote-mac.zip",
-       "sha256": "709f0fe150a8bdeca77a179a29974ba1a3108dfa25651a88e844c8bf41dee246",
-       "size": 4004402
+       "sha256": "8ce3663a9da4dc75905325f71079c32c8a0bff357945e4b769e890129fe0af36",
+       "size": 4015581
       }
      ]
     }
@@ -698,7 +698,7 @@
    "id": "as-grab",
    "name": "AS Grab",
    "category": "phone",
-   "repo": "AS-Grab-Android",
+   "repo": "AS-Grab",
    "tagline": "نزّل فيديو أو أغنية من أي لينك على موبايلك، بالجودة اللي تختارها.",
    "about": "الصق اللينك، اختار الجودة أو صوت بس، واحفظ في الصور أو مكتبة المزيكا. ومشغّل أغاني بالكلمات وهي ماشية مع الأغنية.",
    "features": [
@@ -708,13 +708,35 @@
     "مكتبة مزيكا بالكلمات، وخزنة بالبصمة"
    ],
    "shots": [],
-   "activation": "own",
+   "activation": "control",
    "platforms": {
     "android": {
-     "status": "ask"
+     "version": "1.1.1",
+     "minOS": "8",
+     "downloads": [
+      {
+       "arch": "universal",
+       "label": "أندرويد 8 أو أحدث",
+       "file": "AS-Grab-android.apk",
+       "url": "https://github.com/ahmedsartist-ux/AS-Grab/releases/latest/download/AS-Grab-android.apk",
+       "sha256": "bb1cf00d881b4b884bda99cea03529af29f0d68ff114bb65f692ea366740d792",
+       "size": 96922468
+      }
+     ]
     },
     "ios": {
-     "status": "ask"
+     "version": "1.1.1",
+     "sideload": true,
+     "downloads": [
+      {
+       "arch": "universal",
+       "label": "آيفون، ملف IPA",
+       "file": "AS-Grab-iphone.ipa",
+       "url": "https://github.com/ahmedsartist-ux/AS-Grab/releases/latest/download/AS-Grab-iphone.ipa",
+       "sha256": "6f55bd3396b5c8178c6d9ae6bd1a3647e5ecf9dd9fdbf29a6b9592fba38867fd",
+       "size": 45344890
+      }
+     ]
     }
    },
    "icon": "icons/as-grab.png"
@@ -735,7 +757,18 @@
    "activation": "own",
    "platforms": {
     "ios": {
-     "status": "ask"
+     "version": "1.1.0",
+     "sideload": true,
+     "downloads": [
+      {
+       "arch": "universal",
+       "label": "آيفون، ملف IPA",
+       "file": "AS-Shield-iphone.ipa",
+       "url": "https://github.com/ahmedsartist-ux/as-shield/releases/latest/download/AS-Shield-iphone.ipa",
+       "sha256": "2e496f9fe4bb02c5f20d699a40e3b49763b8bd7859fea0bf05736149bf5c2419",
+       "size": 2125188
+      }
+     ]
     }
    },
    "icon": "icons/as-shield.png"

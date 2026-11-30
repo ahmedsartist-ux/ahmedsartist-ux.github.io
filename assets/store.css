@@ -252,6 +252,7 @@ main { flex: 1; outline: none; }
 .panel .btn .st { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
 .panel .btn small { font-weight: 400; font-size: 12px; opacity: .8; overflow-wrap: anywhere; }
 .hint { font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+.phone-first { display: flex; flex-direction: column; gap: 8px; }
 .hint.soon { color: var(--warn); }
 .info { display: flex; flex-direction: column; }
 .info div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line-2); font-size: 14px; }
