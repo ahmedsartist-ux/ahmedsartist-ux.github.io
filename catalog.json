@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-11-30T10:35:23Z",
+ "updated": "2026-12-03T20:06:13Z",
  "seller": {
   "nameAr": "م. أحمد سعد",
   "nameEn": "Eng. Ahmed Saad",
@@ -693,6 +693,43 @@
     }
    },
    "icon": "icons/as-player.png"
+  },
+  {
+   "id": "as-grab-mac",
+   "name": "AS Grab للماك",
+   "category": "media",
+   "repo": "AS-Grab-Mac",
+   "tagline": "نزّل فيديو أو أغنية أو صورة من أي لينك على الماك، بالجودة اللي تختارها.",
+   "about": "الصق اللينك أو اسحبه على البرنامج، واختار الجودة لحد 4K أو صوت بس. ومشغّل أغاني بالكلمات وهي ماشية مع الأغنية، وخزنة بـ Touch ID.",
+   "features": [
+    "يوتيوب وفيسبوك وإنستجرام وتيك توك وأكتر من ١٠٠٠ موقع",
+    "كل الجودات لحد 4K، أو صوت بس MP3 و M4A",
+    "بلاي ليست أو قناة كاملة، وقص جزء، وترجمة",
+    "مكتبة مزيكا بالكلمات، وخزنة بـ Touch ID"
+   ],
+   "shots": [
+    "shots/as-grab-mac-1.jpg"
+   ],
+   "activation": "control",
+   "platforms": {
+    "mac": {
+     "bundle": "com.ahmedsaad.asgrab",
+     "app": "AS Grab.app",
+     "version": "1.1.1",
+     "minOS": "14.0",
+     "downloads": [
+      {
+       "arch": "universal",
+       "label": "أي ماك (Apple Silicon و Intel)",
+       "file": "AS-Grab-mac.zip",
+       "url": "https://github.com/ahmedsartist-ux/AS-Grab-Mac/releases/latest/download/AS-Grab-mac.zip",
+       "sha256": "1462ed1165bf2fd4615cc079f88609a1a4531e18ae6d3e877401ac60ae3b8c93",
+       "size": 76131645
+      }
+     ]
+    }
+   },
+   "icon": "icons/as-grab-mac.png"
   },
   {
    "id": "as-grab",
