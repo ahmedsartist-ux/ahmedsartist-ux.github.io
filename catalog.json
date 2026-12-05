@@ -753,7 +753,7 @@
        "arch": "universal",
        "label": "آيفون، ملف IPA",
        "file": "AS-Grab-iphone.ipa",
-       "url": "https://github.com/ahmedsartist-ux/AS-Grab/releases/latest/download/AS-Grab-iphone.ipa",
+       "url": "https://github.com/ahmedsartist-ux/AS-Grab-Phone/releases/latest/download/AS-Grab-iphone.ipa",
        "sha256": "6f55bd3396b5c8178c6d9ae6bd1a3647e5ecf9dd9fdbf29a6b9592fba38867fd",
        "size": 45344890
       }
@@ -767,7 +767,7 @@
        "arch": "universal",
        "label": "أندرويد 8 أو أحدث",
        "file": "AS-Grab-android.apk",
-       "url": "https://github.com/ahmedsartist-ux/AS-Grab/releases/latest/download/AS-Grab-android.apk",
+       "url": "https://github.com/ahmedsartist-ux/AS-Grab-Phone/releases/latest/download/AS-Grab-android.apk",
        "sha256": "bb1cf00d881b4b884bda99cea03529af29f0d68ff114bb65f692ea366740d792",
        "size": 96922468
       }
