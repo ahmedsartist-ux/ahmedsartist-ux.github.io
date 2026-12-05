@@ -88,6 +88,18 @@
   const SECTION = { design: "للمصممين والمطابع", engineering: "للمهندسين والمكاتب", mac: "أدوات للماك", media: "فرجة وصوت", phone: "للموبايل" };
   const PHRASE = { all: "للماك والويندوز والموبايل", mac: "للماك", windows: "للويندوز", phone: "للموبايل" };
 
+  // ---- Programs with ready files for several devices (AS Grab: Windows, Mac, iPhone, Android): one card, and a
+  // tap opens "which device?" and downloads that file right away.
+  const ORDER = ["windows", "mac", "ios", "android"];
+  const FOR = { windows: "للويندوز", mac: "للماك", ios: "للآيفون", android: "للأندرويد" };
+  const dlsOf = (a, k) => {
+    const v = a.platforms && a.platforms[k];
+    return v && Array.isArray(v.downloads) ? v.downloads.filter((d) => d && /^https:\/\/github\.com\//.test(String(d.url))) : [];
+  };
+  const readyPlatforms = (a) => ORDER.filter((k) => dlsOf(a, k).length);
+  const multi = (a) => !native && readyPlatforms(a).length >= 2;
+  const forLine = (a) => (multi(a) ? readyPlatforms(a).map((k, i) => (i ? "و" : "") + FOR[k]).join(" ") : null);
+
   function plural(n) {
     if (n === 1) return "برنامج واحد";
     if (n === 2) return "برنامجين";
@@ -160,18 +172,22 @@
 
   function appCard(a) {
     const tag = native ? null : priceTag(a);
-    return h("li", { class: "card" },
+    const line = forLine(a);
+    return h("li", { class: "card" + (line ? " multi" : "") },
       h("img", { src: asset(a.icon), alt: "", width: 64, height: 64, loading: "lazy" }),
-      h("div", { class: "card-t" }, h("a", { class: "card-name", href: "#/app/" + a.id, text: a.name }), h("span", { text: a.tagline })),
+      h("div", { class: "card-t" }, h("a", { class: "card-name", href: "#/app/" + a.id, text: a.name, onclick: line ? (e) => { e.preventDefault(); chooser(a); } : null }),
+        line ? h("small", { class: "for", text: line }) : null, h("span", { text: a.tagline })),
       native ? actionButton(a) : tag ? h("span", { class: "price", text: tag }) : null);
   }
 
   function appTile(a) {
     const life = singlePrice((plansFor(a.id).find((p) => p.id === "lifetime") || {}).price);
     const tag = life ? egp(life) : priceTag(a);
+    const line = forLine(a);
     return h("li", { class: "tile" },
       h("img", { src: asset(a.icon), alt: "", width: 72, height: 72, loading: "lazy" }),
-      h("a", { class: "tile-name", href: "#/app/" + a.id, text: a.name }),
+      h("a", { class: "tile-name", href: "#/app/" + a.id, text: a.name, onclick: line ? (e) => { e.preventDefault(); chooser(a); } : null }),
+      line ? h("small", { class: "for", text: line }) : null,
       tag ? h("span", { class: "price", text: tag }) : null);
   }
 
@@ -266,10 +282,10 @@
     const plans = plansFor(a.id);
 
     const cta = native ? actionButton(a)
-      : h("a", { class: "btn btn-primary", href: "#get", onclick: (e) => { e.preventDefault(); jump("get"); } }, "نزّل");
+      : h("a", { class: "btn btn-primary", href: "#get", onclick: (e) => { e.preventDefault(); if (multi(a)) chooser(a); else jump("get"); } }, "نزّل");
     const head = h("header", { class: "app-head" },
       h("img", { src: asset(a.icon), alt: "", width: 128, height: 128 }),
-      h("div", { class: "app-head-t" }, h("h1", { text: a.name }), h("p", { text: a.tagline }), chips(a)),
+      h("div", { class: "app-head-t" }, h("h1", { text: a.name }), forLine(a) ? h("small", { class: "for", text: forLine(a) }) : null, h("p", { text: a.tagline }), chips(a)),
       h("div", { class: "app-head-cta" }, cta,
         !native && plans.length ? h("a", { href: "#plans", onclick: (e) => { e.preventDefault(); jump("plans"); }, text: "الباقات والأسعار" }) : null));
 
@@ -470,6 +486,66 @@
         h("dd", {}, (Array.isArray(v) ? v : [v]).map((line) => h("span", { text: line })))))));
   }
 
+  const PICK = {
+    windows: { name: "ويندوز", note: () => "ويندوز 10 و11، 64 بت", after: "فك الضغط (كليك يمين ← Extract All) وافتح AS Grab.exe. لو ظهرت Windows protected your PC دوس More info ← Run anyway." },
+    mac: { name: "ماك", note: (d) => d.label || "", after: "افتح الملف واسحب البرنامج لفولدر Applications. أول مرة لو الماك قال إنه مش عارف المطوّر: الإعدادات ← الخصوصية والأمان ← «افتح على أي حال»." },
+    ios: { name: "آيفون", note: () => "ملف IPA، بيتسطّب بـ Sideloadly من الكمبيوتر", after: "وصّل الآيفون بالكمبيوتر وافتح Sideloadly واسحب الملف عليه. بعد التثبيت: الإعدادات ← عام ← VPN وإدارة الجهاز ← Trust." },
+    android: { name: "أندرويد", note: () => "أندرويد 8 أو أحدث", after: "افتح الملف من الإشعارات. لو قالك التثبيت مش مسموح: فعّل «السماح من هذا المصدر» وارجع اضغط تثبيت." },
+  };
+  const PICK_ICON = {
+    windows: [["rect", { x: 3, y: 3, width: 8, height: 8, rx: 1 }], ["rect", { x: 13, y: 3, width: 8, height: 8, rx: 1 }], ["rect", { x: 3, y: 13, width: 8, height: 8, rx: 1 }], ["rect", { x: 13, y: 13, width: 8, height: 8, rx: 1 }]],
+    mac: ICONS.mac, ios: ICONS.phone, android: [["rect", { x: 5, y: 7, width: 14, height: 12, rx: 3 }], ["path", { d: "M8 7a4 4 0 0 1 8 0" }], ["path", { d: "M9 3l1.5 2M15 3l-1.5 2" }]],
+  };
+
+  /** "Which device?": one button per ready file; a tap starts that download right away. */
+  function chooser(a) {
+    let d = $("#chooser");
+    if (!d) {
+      d = h("dialog", { id: "chooser", class: "chooser", "aria-labelledby": "chooser-t" });
+      d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+      document.body.append(d);
+    }
+    const mine = { windows: "windows", mac: "mac", ios: "ios", android: "android" }[state.os];
+    const order = readyPlatforms(a).sort((x, y) => (y === mine) - (x === mine));
+    const after = h("div", { class: "after", hidden: true });
+    const mb = (n) => (n ? " · " + Math.max(1, Math.round(n / 1048576)) + " ميجا" : "");
+    const picks = [];
+    for (const k of order) {
+      for (const dl of dlsOf(a, k)) {
+        const p = PICK[k];
+        const btn = h("a", { class: "pick" + (k === mine ? " mine" : ""), href: dl.url, rel: "noopener" },
+          h("span", { class: "pick-i" }, pickIcon(k)),
+          h("span", { class: "pick-t" }, h("b", { text: p.name + (k === mine ? " (جهازك)" : "") }), h("small", { text: p.note(dl) + mb(dl.size) })),
+          icon("updates", 18));
+        btn.addEventListener("click", () => {
+          after.hidden = false;
+          after.replaceChildren(h("b", { text: "التحميل بدأ ✓" }), h("p", { text: p.after }),
+            h("p", { text: a.activation === "control" ? "أول ما يفتح هتلاقي كود جهازك: اكتب اسمك ورقمك ودوس «اطلب التفعيل على واتساب»، والبرنامج بيفتح لوحده أول ما يتفعّل." : "" }));
+        });
+        picks.push(btn);
+      }
+    }
+    d.replaceChildren(
+      h("form", { method: "dialog" }, h("button", { class: "lb-close", "aria-label": "اقفل" }, "✕")),
+      h("div", { class: "chooser-head" }, h("img", { src: asset(a.icon), alt: "", width: 56, height: 56 }),
+        h("div", {}, h("h2", { id: "chooser-t", text: "نزّل " + a.name }), h("p", { text: "اختار جهازك والتحميل هيبدأ على طول" }))),
+      h("div", { class: "picks" }, picks), after,
+      h("a", { class: "more", href: "#/app/" + a.id, onclick: () => d.close(), text: "التفاصيل والأسعار وطريقة التفعيل" }));
+    if (d.showModal) d.showModal(); else location.hash = "#/app/" + a.id;
+  }
+
+  function pickIcon(k) {
+    const s = document.createElementNS(SVGNS, "svg");
+    for (const [kk, v] of Object.entries({ viewBox: "0 0 24 24", width: 26, height: 26, fill: "none", stroke: "currentColor", "stroke-width": 1.8,
+      "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true", focusable: "false" })) s.setAttribute(kk, String(v));
+    for (const [tag, at] of PICK_ICON[k] || SQUARES) {
+      const e = document.createElementNS(SVGNS, tag);
+      for (const [kk, v] of Object.entries(at)) e.setAttribute(kk, String(v));
+      s.append(e);
+    }
+    return s;
+  }
+
   function copyBtn(v, name) {
     const b = h("button", { type: "button", class: "copy", "aria-label": "انسخ رقم " + name }, icon("copy", 16));
     b.addEventListener("click", async () => {
@@ -578,11 +654,14 @@
 
   // ---- Routing
 
+  const MOVED = { "as-grab-mac": "as-grab" };   // AS Grab for Mac is now part of the one AS Grab page
+
   function currentRoute() {
     const hash = location.hash;
     let m;
-    if ((m = hash.match(/^#\/app\/([a-z0-9-]+)$/)) && safeId(m[1])) return { view: "app", id: m[1] };
+    if ((m = hash.match(/^#\/app\/([a-z0-9-]+)$/)) && safeId(m[1])) return { view: "app", id: MOVED[m[1]] || m[1] };
     if ((m = hash.match(/^#\/c\/([a-z0-9-]+)$/)) && safeId(m[1])) return { view: "cat", id: m[1] };
+    if ((m = hash.match(/^#\/get\/([a-z0-9-]+)$/)) && safeId(m[1])) return { view: "app", id: m[1], get: true };
     if ((m = hash.match(/^#\/search\/(.+)$/))) {
       let q = "";
       try { q = decodeURIComponent(m[1]); } catch (_) { q = ""; }
@@ -598,7 +677,11 @@
     const r = currentRoute();
     renderNav(r);
     let nodes;
-    if (r.view === "app") nodes = viewApp(r.id);
+    if (r.view === "app") {
+      nodes = viewApp(r.id);
+      const a = r.get && state.catalog.apps.find((x) => x.id === r.id);
+      if (a && multi(a)) setTimeout(() => chooser(a), 0);
+    }
     else if (r.view === "cat") nodes = viewCategory(r.id);
     else if (r.view === "search") nodes = viewSearch(r.q);
     else if (r.view === "mine" || r.view === "updates") nodes = viewMine(r.view === "updates");

@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-03T20:06:13Z",
+ "updated": "2026-12-05",
  "seller": {
   "nameAr": "م. أحمد سعد",
   "nameEn": "Eng. Ahmed Saad",
@@ -695,23 +695,40 @@
    "icon": "icons/as-player.png"
   },
   {
-   "id": "as-grab-mac",
-   "name": "AS Grab للماك",
+   "id": "as-grab",
+   "name": "AS Grab",
    "category": "media",
    "repo": "AS-Grab-Mac",
-   "tagline": "نزّل فيديو أو أغنية أو صورة من أي لينك على الماك، بالجودة اللي تختارها.",
-   "about": "الصق اللينك أو اسحبه على البرنامج، واختار الجودة لحد 4K أو صوت بس. ومشغّل أغاني بالكلمات وهي ماشية مع الأغنية، وخزنة بـ Touch ID.",
+   "tagline": "نزّل فيديو أو أغنية أو صورة من أي لينك، على الكمبيوتر والموبايل، بالجودة اللي تختارها.",
+   "about": "الصق اللينك أو اسحبه على البرنامج، واختار الجودة لحد 4K أو صوت بس. فيه متصفح بيلاقي الفيديوهات لوحده، ومشغّل أغاني بالكلمات وهي ماشية مع الأغنية، وخزنة متشفّرة.",
    "features": [
     "يوتيوب وفيسبوك وإنستجرام وتيك توك وأكتر من ١٠٠٠ موقع",
-    "كل الجودات لحد 4K، أو صوت بس MP3 و M4A",
-    "بلاي ليست أو قناة كاملة، وقص جزء، وترجمة",
-    "مكتبة مزيكا بالكلمات، وخزنة بـ Touch ID"
+    "كل الجودات لحد 4K، أو صوت بس MP3 وM4A وFLAC",
+    "بلاي ليست أو قناة كاملة، وقص جزء، وترجمة، وشيل الإعلانات",
+    "مكتبة مزيكا بالكلمات، وخزنة متشفّرة",
+    "ويندوز وماك وآيفون وأندرويد، بنفس الشكل والمميزات"
    ],
    "shots": [
+    "shots/as-grab-windows-1.jpg",
     "shots/as-grab-mac-1.jpg"
    ],
    "activation": "control",
    "platforms": {
+    "windows": {
+     "version": "1.1.1",
+     "exe": "AS Grab.exe",
+     "folder": "AS Grab",
+     "downloads": [
+      {
+       "arch": "x64",
+       "label": "Windows 64-bit",
+       "file": "AS-Grab-windows.zip",
+       "url": "https://github.com/ahmedsartist-ux/AS-Grab-Mac/releases/latest/download/AS-Grab-windows.zip",
+       "sha256": "ac1b1c00fa9cb4b75a7587d347553d0073fc230d6250727595887fcaa49c941b",
+       "size": 206714767
+      }
+     ]
+    },
     "mac": {
      "bundle": "com.ahmedsaad.asgrab",
      "app": "AS Grab.app",
@@ -727,39 +744,6 @@
        "size": 76131645
       }
      ]
-    }
-   },
-   "icon": "icons/as-grab-mac.png"
-  },
-  {
-   "id": "as-grab",
-   "name": "AS Grab",
-   "category": "phone",
-   "repo": "AS-Grab",
-   "tagline": "نزّل فيديو أو أغنية من أي لينك على موبايلك، بالجودة اللي تختارها.",
-   "about": "الصق اللينك، اختار الجودة أو صوت بس، واحفظ في الصور أو مكتبة المزيكا. ومشغّل أغاني بالكلمات وهي ماشية مع الأغنية.",
-   "features": [
-    "تحميل من يوتيوب وفيسبوك وإنستجرام وتيك توك وأكتر",
-    "بلاي ليست أو قناة كاملة",
-    "قص جزء من الفيديو، وترجمة",
-    "مكتبة مزيكا بالكلمات، وخزنة بالبصمة"
-   ],
-   "shots": [],
-   "activation": "control",
-   "platforms": {
-    "android": {
-     "version": "1.1.1",
-     "minOS": "8",
-     "downloads": [
-      {
-       "arch": "universal",
-       "label": "أندرويد 8 أو أحدث",
-       "file": "AS-Grab-android.apk",
-       "url": "https://github.com/ahmedsartist-ux/AS-Grab/releases/latest/download/AS-Grab-android.apk",
-       "sha256": "bb1cf00d881b4b884bda99cea03529af29f0d68ff114bb65f692ea366740d792",
-       "size": 96922468
-      }
-     ]
     },
     "ios": {
      "version": "1.1.1",
@@ -772,6 +756,20 @@
        "url": "https://github.com/ahmedsartist-ux/AS-Grab/releases/latest/download/AS-Grab-iphone.ipa",
        "sha256": "6f55bd3396b5c8178c6d9ae6bd1a3647e5ecf9dd9fdbf29a6b9592fba38867fd",
        "size": 45344890
+      }
+     ]
+    },
+    "android": {
+     "version": "1.1.1",
+     "minOS": "8",
+     "downloads": [
+      {
+       "arch": "universal",
+       "label": "أندرويد 8 أو أحدث",
+       "file": "AS-Grab-android.apk",
+       "url": "https://github.com/ahmedsartist-ux/AS-Grab/releases/latest/download/AS-Grab-android.apk",
+       "sha256": "bb1cf00d881b4b884bda99cea03529af29f0d68ff114bb65f692ea366740d792",
+       "size": 96922468
       }
      ]
     }

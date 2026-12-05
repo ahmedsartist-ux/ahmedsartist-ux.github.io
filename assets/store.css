@@ -320,3 +320,28 @@ main { flex: 1; outline: none; }
 @media (prefers-reduced-motion: reduce) {
   .card, .tile { transition: none; }
 }
+
+/* "Which device?" for programs with files for several devices (AS Grab) */
+.for { display: block; font-size: 11.5px; font-weight: 600; color: var(--link); line-height: 1.5; }
+.tile .for { text-align: center; }
+.app-head .for { font-size: 13px; margin-top: 2px; }
+.chooser { border: 0; border-radius: 22px; padding: 22px; width: min(480px, calc(100vw - 32px)); background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
+.chooser::backdrop { background: rgba(0, 0, 0, .45); backdrop-filter: blur(2px); }
+.chooser .lb-close { position: absolute; top: 12px; inset-inline-start: auto; inset-inline-end: 12px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); cursor: pointer; font-size: 15px; }
+.chooser-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.chooser-head img { border-radius: 22%; }
+.chooser-head h2 { margin: 0; font-size: 20px; }
+.chooser-head p { margin: 2px 0 0; color: var(--muted); font-size: 13.5px; }
+.picks { display: flex; flex-direction: column; gap: 8px; }
+.pick { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.pick:hover { border-color: var(--accent); background: var(--tint); text-decoration: none; }
+.pick.mine { border-color: var(--accent); }
+.pick-i { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--tint); color: var(--tint-ink); flex: none; }
+.pick-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pick-t b { font-size: 15px; }
+.pick-t small { color: var(--muted); font-size: 12.5px; }
+.pick > svg:last-child { color: var(--accent); flex: none; }
+.chooser .after { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--ok) 10%, transparent); font-size: 13.5px; line-height: 1.7; }
+.chooser .after p { margin: 4px 0 0; }
+.chooser .after p:empty { display: none; }
+.chooser .more { display: block; text-align: center; margin-top: 14px; font-size: 13.5px; }
