@@ -792,7 +792,7 @@
    "activation": "own",
    "platforms": {
     "ios": {
-     "version": "1.1.0",
+     "version": "1.2.0",
      "sideload": true,
      "downloads": [
       {
@@ -800,8 +800,8 @@
        "label": "آيفون، ملف IPA",
        "file": "AS-Shield-iphone.ipa",
        "url": "https://github.com/ahmedsartist-ux/as-shield/releases/latest/download/AS-Shield-iphone.ipa",
-       "sha256": "2e496f9fe4bb02c5f20d699a40e3b49763b8bd7859fea0bf05736149bf5c2419",
-       "size": 2125188
+       "sha256": "85e0e986cfa2a0db864aea25a6d5f3ba4c6c4a9a5f9dca84d7ca58a3eed4cf0d",
+       "size": 2206325
       }
      ]
     }
