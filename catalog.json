@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-06T11:44:19Z",
+ "updated": "2026-12-06T13:13:20Z",
  "seller": {
   "nameAr": "م. أحمد سعد",
   "nameEn": "Eng. Ahmed Saad",
@@ -104,12 +104,20 @@
        "sha256": "09ff65fcc9099352ff87b47881fddca0024cd13f423fbd1aa92584190d5fcea8",
        "size": 136539817
       }
+     ],
+     "rev": 3,
+     "news": [
+      "التحديثات بقت من جوه البرنامج: أول ما تنزل نسخة جديدة هيقولك «فيه تحديث جديد» ويحدّث نفسه بضغطة، والتفعيل زي ما هو"
      ]
     },
     "windows": {
      "version": "1.1.0",
      "exe": "AS Fonts.exe",
      "folder": "AS Fonts",
+     "rev": 1,
+     "news": [
+      "التحديثات بقت من جوه البرنامج: أول ما تنزل نسخة جديدة هيقولك «فيه تحديث جديد» ويحدّث نفسه بضغطة، والتفعيل زي ما هو"
+     ],
      "downloads": [
       {
        "arch": "x64",
@@ -154,17 +162,21 @@
        "label": "Apple Silicon (M1 – M4)",
        "file": "AS-Vector-mac-AppleSilicon.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Vector/releases/latest/download/AS-Vector-mac-AppleSilicon.zip",
-       "sha256": "c531c869f77cc66a7aa3ad575de5c6cf54b03fbe8aff843ba205eef9db4b4aa6",
-       "size": 174338888
+       "sha256": "2c5e5804b970f14dcd94b8be31675f2f6e9d6799a59fb942b9ab908b57e6e918",
+       "size": 174462405
       },
       {
        "arch": "x86_64",
        "label": "Intel",
        "file": "AS-Vector-mac-Intel.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Vector/releases/latest/download/AS-Vector-mac-Intel.zip",
-       "sha256": "f59f2b5d004d7c6f2ad4659c926bb6feb2e5e241718ae14b589fcf4e549f0257",
-       "size": 154912895
+       "sha256": "9c602b5a60ff7358e28662fe8e9e814cbaeff04ebeb328485f3bf88fe560d550",
+       "size": 155036421
       }
+     ],
+     "rev": 3,
+     "news": [
+      "التحديثات بقت من جوه البرنامج: أول ما تنزل نسخة جديدة هيقولك «فيه تحديث جديد» ويحدّث نفسه بضغطة، والتفعيل زي ما هو"
      ]
     }
    },
@@ -212,12 +224,20 @@
        "sha256": "2ca857f3f2cbb2717db832b60cda8f98300b8ea2a34ec7bea3c34c1b7680595f",
        "size": 128068101
       }
+     ],
+     "rev": 3,
+     "news": [
+      "التحديثات بقت من جوه البرنامج: أول ما تنزل نسخة جديدة هيقولك «فيه تحديث جديد» ويحدّث نفسه بضغطة، والتفعيل زي ما هو"
      ]
     },
     "windows": {
      "version": "1.0.0",
      "exe": "AS Barcode.exe",
      "folder": "AS Barcode",
+     "rev": 1,
+     "news": [
+      "التحديثات بقت من جوه البرنامج: أول ما تنزل نسخة جديدة هيقولك «فيه تحديث جديد» ويحدّث نفسه بضغطة، والتفعيل زي ما هو"
+     ],
      "downloads": [
       {
        "arch": "x64",
@@ -262,9 +282,13 @@
        "label": "Apple Silicon (M1 – M4) بس",
        "file": "AS-Convert-mac.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Convert/releases/latest/download/AS-Convert-mac.zip",
-       "sha256": "3269550afce3ebe371224eafc29a5026fa193192911379e28b7a48d5c52665a8",
-       "size": 201857827
+       "sha256": "59a8d7689dbe9fb348ce0b28e0ea86fe3a05c322f3efa2f5937ae0f1df6ad69d",
+       "size": 201981348
       }
+     ],
+     "rev": 3,
+     "news": [
+      "التحديثات بقت من جوه البرنامج: أول ما تنزل نسخة جديدة هيقولك «فيه تحديث جديد» ويحدّث نفسه بضغطة، والتفعيل زي ما هو"
      ]
     }
    },
@@ -298,17 +322,21 @@
        "label": "Apple Silicon (M1 – M4)",
        "file": "AS-Struct-mac-AppleSilicon.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Struct/releases/latest/download/AS-Struct-mac-AppleSilicon.zip",
-       "sha256": "b93ed673262911379a96caeb6548d19602e16abf03ebe2fd431a4f1a0c887244",
-       "size": 293300665
+       "sha256": "88771ae81ccec3b1888f9ae851319eeb82f2808bc2d32506221d78978203451e",
+       "size": 293424188
       },
       {
        "arch": "x86_64",
        "label": "Intel",
        "file": "AS-Struct-mac-Intel.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Struct/releases/latest/download/AS-Struct-mac-Intel.zip",
-       "sha256": "f0b8fa5abe406e69cc4def655a3110544cbc87544f86d63a41763a092b531c67",
-       "size": 299389177
+       "sha256": "4d4277395ecc3667a306828bfff3f461b43aaa35d74e2793af841616c6224ab4",
+       "size": 299512702
       }
+     ],
+     "rev": 3,
+     "news": [
+      "التحديثات بقت من جوه البرنامج: أول ما تنزل نسخة جديدة هيقولك «فيه تحديث جديد» ويحدّث نفسه بضغطة، والتفعيل زي ما هو"
      ]
     }
    },
@@ -341,17 +369,21 @@
        "label": "Apple Silicon (M1 – M4)",
        "file": "CivilCAD-mac-AppleSilicon.zip",
        "url": "https://github.com/ahmedsartist-ux/CivilCAD/releases/latest/download/CivilCAD-mac-AppleSilicon.zip",
-       "sha256": "047dcd294a522da0263f1f44a35dd4930fcf029033dc6c487a2ce4b204056a04",
-       "size": 295962457
+       "sha256": "f9541792eeb62a43a3bd7b459eeba28e3271a33b4494a02e65db77625241e8e0",
+       "size": 296085977
       },
       {
        "arch": "x86_64",
        "label": "Intel",
        "file": "CivilCAD-mac-Intel.zip",
        "url": "https://github.com/ahmedsartist-ux/CivilCAD/releases/latest/download/CivilCAD-mac-Intel.zip",
-       "sha256": "dc1dad784e9cc3a5dced7c84802d191dbcc0f10ded6a27a5775264091e9105d4",
-       "size": 303151028
+       "sha256": "0cbbac0ea497568fc1737d06bc2a33f0ee28088a094cca3a140e56585ddd647d",
+       "size": 303274550
       }
+     ],
+     "rev": 3,
+     "news": [
+      "التحديثات بقت من جوه البرنامج: أول ما تنزل نسخة جديدة هيقولك «فيه تحديث جديد» ويحدّث نفسه بضغطة، والتفعيل زي ما هو"
      ]
     }
    },
@@ -395,12 +427,20 @@
        "sha256": "c1e573825bf9297e21ee1ff497d34bfd679687231ab66e30533bbebfeec8d133",
        "size": 134662168
       }
+     ],
+     "rev": 3,
+     "news": [
+      "التحديثات بقت من جوه البرنامج: أول ما تنزل نسخة جديدة هيقولك «فيه تحديث جديد» ويحدّث نفسه بضغطة، والتفعيل زي ما هو"
      ]
     },
     "windows": {
      "version": "1.1.0",
      "exe": "Prim AS.exe",
      "folder": "Prim AS",
+     "rev": 1,
+     "news": [
+      "التحديثات بقت من جوه البرنامج: أول ما تنزل نسخة جديدة هيقولك «فيه تحديث جديد» ويحدّث نفسه بضغطة، والتفعيل زي ما هو"
+     ],
      "downloads": [
       {
        "arch": "x64",
@@ -445,12 +485,20 @@
        "sha256": "fef553562f1dba87874c6914e861df029e64b97c7bb8706480d21b41ceca9841",
        "size": 178631323
       }
+     ],
+     "rev": 1,
+     "news": [
+      "التحديثات بقت من جوه البرنامج: أول ما تنزل نسخة جديدة هيقولك «فيه تحديث جديد» ويحدّث نفسه بضغطة، والتفعيل زي ما هو"
      ]
     },
     "windows": {
      "version": "2.0.0",
      "exe": "AS Hasr.exe",
      "folder": "AS Hasr",
+     "rev": 1,
+     "news": [
+      "التحديثات بقت من جوه البرنامج: أول ما تنزل نسخة جديدة هيقولك «فيه تحديث جديد» ويحدّث نفسه بضغطة، والتفعيل زي ما هو"
+     ],
      "downloads": [
       {
        "arch": "x64",
@@ -492,17 +540,21 @@
        "label": "Apple Silicon (M1 – M4)",
        "file": "AS-Island-mac-AppleSilicon.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Island/releases/latest/download/AS-Island-mac-AppleSilicon.zip",
-       "sha256": "6ec1453da5f1e88c636c8300b988d791b2f29cbee4705bd53a1d2ec74def5c9f",
-       "size": 119873251
+       "sha256": "977229704f581b94432dc081117f1b36536c254b135809da51927ada8c9186e0",
+       "size": 119996773
       },
       {
        "arch": "x86_64",
        "label": "Intel",
        "file": "AS-Island-mac-Intel.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Island/releases/latest/download/AS-Island-mac-Intel.zip",
-       "sha256": "d87b6689e2fb3c1a5f1fdc2e87101d6c96c6ba2a7c3a3c117b9d1f01e07832d5",
-       "size": 127061929
+       "sha256": "f92c235b11170317c811b2ca8374b7f4962666d351a1fc18b2865552ddc5086a",
+       "size": 127185458
       }
+     ],
+     "rev": 3,
+     "news": [
+      "التحديثات بقت من جوه البرنامج: أول ما تنزل نسخة جديدة هيقولك «فيه تحديث جديد» ويحدّث نفسه بضغطة، والتفعيل زي ما هو"
      ]
     }
    },
@@ -537,9 +589,13 @@
        "label": "أي ماك (Apple Silicon و Intel)",
        "file": "AS-Archive-mac.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Archive/releases/latest/download/AS-Archive-mac.zip",
-       "sha256": "631387b3e5d27dfdb8e453718a989ad293c506228eaf6d67133e6e8a032d2e1f",
-       "size": 12182642
+       "sha256": "60c46561ae1301cbd774c86e76ca0f5442969a4e8a80d4055d45dc39ac3c9652",
+       "size": 12306171
       }
+     ],
+     "rev": 3,
+     "news": [
+      "التحديثات بقت من جوه البرنامج: أول ما تنزل نسخة جديدة هيقولك «فيه تحديث جديد» ويحدّث نفسه بضغطة، والتفعيل زي ما هو"
      ]
     },
     "windows": {
@@ -575,9 +631,13 @@
        "label": "Apple Silicon (M1 – M4) بس",
        "file": "ADM-mac.zip",
        "url": "https://github.com/ahmedsartist-ux/ADM/releases/latest/download/ADM-mac.zip",
-       "sha256": "4f92392178c6ae80d9608c1743984a0dde0ae9cedf303bb873f724f688b366a9",
-       "size": 5811390
+       "sha256": "356c69ede893393e0b3b5106d359add1d0408336dd3ce4e851b3ceecb2142e5b",
+       "size": 5934910
       }
+     ],
+     "rev": 3,
+     "news": [
+      "التحديثات بقت من جوه البرنامج: أول ما تنزل نسخة جديدة هيقولك «فيه تحديث جديد» ويحدّث نفسه بضغطة، والتفعيل زي ما هو"
      ]
     }
    },
@@ -610,9 +670,13 @@
        "label": "Apple Silicon (M1 – M4) بس",
        "file": "AS-Remote-mac.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Remote/releases/latest/download/AS-Remote-mac.zip",
-       "sha256": "8ce3663a9da4dc75905325f71079c32c8a0bff357945e4b769e890129fe0af36",
-       "size": 4015581
+       "sha256": "21ebec94b36d978fa4cfd89be5341cf3870a9dff6df6cd8aaffa3b61492ab2fd",
+       "size": 4137958
       }
+     ],
+     "rev": 1,
+     "news": [
+      "التحديثات بقت من جوه البرنامج: أول ما تنزل نسخة جديدة هيقولك «فيه تحديث جديد» ويحدّث نفسه بضغطة، والتفعيل زي ما هو"
      ]
     }
    },
@@ -690,9 +754,13 @@
        "label": "أي ماك (Apple Silicon و Intel)",
        "file": "AS-Player-mac.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Player-Mac/releases/latest/download/AS-Player-mac.zip",
-       "sha256": "864a22d61f408e3e8b8e591b56bd7ddf26c65530883794ce8e0b637449d36004",
-       "size": 37960386
+       "sha256": "e7babb966b0308a698410d048d2632abceafac46b4c585b6388ffa781251e7d0",
+       "size": 38083911
       }
+     ],
+     "rev": 3,
+     "news": [
+      "التحديثات بقت من جوه البرنامج: أول ما تنزل نسخة جديدة هيقولك «فيه تحديث جديد» ويحدّث نفسه بضغطة، والتفعيل زي ما هو"
      ]
     },
     "windows": {
@@ -725,6 +793,10 @@
      "version": "1.1.1",
      "exe": "AS Grab.exe",
      "folder": "AS Grab",
+     "rev": 1,
+     "news": [
+      "التحديثات بقت من جوه البرنامج: أول ما تنزل نسخة جديدة هيقولك «فيه تحديث جديد» ويحدّث نفسه بضغطة، والتفعيل زي ما هو"
+     ],
      "downloads": [
       {
        "arch": "x64",
@@ -750,33 +822,43 @@
        "sha256": "1462ed1165bf2fd4615cc079f88609a1a4531e18ae6d3e877401ac60ae3b8c93",
        "size": 76131645
       }
+     ],
+     "rev": 1,
+     "news": [
+      "التحديثات بقت من جوه البرنامج: أول ما تنزل نسخة جديدة هيقولك «فيه تحديث جديد» ويحدّث نفسه بضغطة، والتفعيل زي ما هو"
      ]
     },
     "ios": {
-     "version": "1.2.0",
+     "version": "1.2.1",
      "sideload": true,
+     "news": [
+      "الأبلكيشن بقى يقولك لوحده لما تنزل نسخة جديدة، ويفتحلك صفحة التحميل"
+     ],
      "downloads": [
       {
        "arch": "universal",
        "label": "آيفون، ملف IPA",
        "file": "AS-Grab-iphone.ipa",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Phone/releases/latest/download/AS-Grab-iphone.ipa",
-       "sha256": "1393d1d9e4f34d6147b977e4031af86a6f14de3b5b8608efdf6aaa9f07d52012",
-       "size": 45444332
+       "sha256": "3e34aa68a9b85cff4bea531f775973a95f63d6ad22cc2d14feca3d1a057388b1",
+       "size": 45460308
       }
      ]
     },
     "android": {
-     "version": "1.2.0",
+     "version": "1.2.1",
      "minOS": "8",
+     "news": [
+      "التحديثات بقت من جوه الأبلكيشن: أول ما تنزل نسخة جديدة هيقولك ويحمّلها، وإنت تدوس «تثبيت» بس"
+     ],
      "downloads": [
       {
        "arch": "universal",
        "label": "أندرويد 8 أو أحدث",
        "file": "AS-Grab-android.apk",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Phone/releases/latest/download/AS-Grab-android.apk",
-       "sha256": "518ba07cc379edb2bd433ee4ad4146fc40b6f687d42ab27167dec783290ce3b1",
-       "size": 96988906
+       "sha256": "b2865ffbdd6d46a6d3a724af059bddb07433fa2af0a8f42cf124c6ad2c905a2b",
+       "size": 96999434
       }
      ]
     }
@@ -799,16 +881,19 @@
    "activation": "own",
    "platforms": {
     "ios": {
-     "version": "1.2.0",
+     "version": "1.2.1",
      "sideload": true,
+     "news": [
+      "الأبلكيشن بقى يقولك لوحده لما تنزل نسخة جديدة، ويفتحلك صفحة التحميل"
+     ],
      "downloads": [
       {
        "arch": "universal",
        "label": "آيفون، ملف IPA",
        "file": "AS-Shield-iphone.ipa",
        "url": "https://github.com/ahmedsartist-ux/as-shield/releases/latest/download/AS-Shield-iphone.ipa",
-       "sha256": "85e0e986cfa2a0db864aea25a6d5f3ba4c6c4a9a5f9dca84d7ca58a3eed4cf0d",
-       "size": 2206325
+       "sha256": "dddc7c5d8c2bb731d6361f1a70768ce3c949dcd2dd7caf9a828812eba46c4d8e",
+       "size": 2218711
       }
      ]
     }
