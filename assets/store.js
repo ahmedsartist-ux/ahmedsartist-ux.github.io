@@ -308,7 +308,10 @@
       main.append(plansBlock(plans));
       main.append(howBlock(a, plans));
     }
-    const order = state.os === "windows" ? [winSteps, macSteps, androidSteps] : state.os === "android" ? [androidSteps, macSteps, winSteps] : [macSteps, winSteps, androidSteps];
+    const order = state.os === "windows" ? [winSteps, macSteps, androidSteps, iosSteps]
+      : state.os === "android" ? [androidSteps, iosSteps, macSteps, winSteps]
+      : state.os === "ios" ? [iosSteps, androidSteps, macSteps, winSteps]
+      : [macSteps, winSteps, androidSteps, iosSteps];
     order.forEach((f) => { const b = f(a); if (b) main.append(b); });
 
     const side = h("aside", { class: "app-side", "aria-label": "التحميل والمعلومات" }, getPanel(a), infoPanel(a));
@@ -398,7 +401,32 @@
         h("li", {}, h("span", {}, h("b", { text: "نزّل الملف من الموبايل " }), "من زرار «نزّل» وافتحه.")),
         h("li", {}, h("span", {}, h("b", { text: "لو قالك التثبيت مش مسموح: " }), "اضغط الإعدادات ← فعّل «السماح من هذا المصدر» ← ارجع.")),
         h("li", {}, h("span", {}, h("b", { text: "اضغط تثبيت. " }), "ولو Google Play Protect قال «تطبيق غير معروف»: مزيد من التفاصيل ← التثبيت على أي حال.")),
-        h("li", {}, h("span", {}, h("b", { text: "فعّل: " }), "افتح الأبلكيشن، هتلاقي كود جهازك. اضغط «اطلب التفعيل على واتساب» والرسالة بتتكتب لوحدها. أول ما يتفعّل اضغط «اتحقق تاني»."))));
+        h("li", {}, h("span", {}, h("b", { text: "فعّل: " }), "افتح الأبلكيشن، هتلاقي كود جهازك. اضغط «اطلب التفعيل على واتساب» والرسالة بتتكتب لوحدها. أول ما يتفعّل اضغط «اتحقق تاني».")),
+        androidBuild(a).tv ? h("li", {}, h("span", {}, h("b", { text: "على شاشة أو بوكس أندرويد TV: " }),
+          "نزّل أبلكيشن Downloader من Google Play على الشاشة، وافتحه واكتب فيه ", h("span", { class: "ltr", text: "ahmedsartist-ux.github.io" }),
+          "، وادخل على البرنامج ودوس «نزّل أندرويد». أول مرة هيطلب تسمح لـ Downloader بتثبيت التطبيقات: اسمح وارجع. والريموت شغّال في كل حاجة.")) : null));
+  }
+
+  const iosBuild = (a) => (a.platforms.ios && Array.isArray(a.platforms.ios.downloads) && a.platforms.ios.downloads.length ? a.platforms.ios : null);
+
+  /** iPhone without the App Store: the IPA goes on through Sideloadly with the customer's own (free) Apple ID. */
+  function iosSteps(a) {
+    if (!iosBuild(a) || native) return null;
+    const id = nid();
+    const li = (b, ...rest) => h("li", {}, h("span", {}, h("b", { text: b }), ...rest));
+    return h("section", { class: "block", "aria-labelledby": id }, h("h2", { id, text: "التثبيت على الآيفون" }),
+      h("p", { class: "about", text: "البرنامج مش على App Store، فبيتسطّب من الكمبيوتر (ويندوز أو ماك) ببرنامج مجاني اسمه Sideloadly، بالـ Apple ID بتاعك. بياخد 5 دقايق أول مرة." }),
+      h("ol", { class: "install" },
+        li("على الآيفون، شغّل وضع المطوّر: ", "الإعدادات ← الخصوصية والأمان ← Developer Mode ← شغّله، والآيفون هيعيد التشغيل ويسألك تأكّد."),
+        li("على الكمبيوتر: ", "نزّل Sideloadly من ", h("a", { href: "https://sideloadly.io", target: "_blank", rel: "noopener", text: "sideloadly.io" }),
+          ". لو ويندوز: نزّل كمان iTunes و iCloud من موقع Apple نفسه (مش من Microsoft Store)."),
+        li("نزّل ملف الآيفون ", "(IPA) من زرار «نزّل» في الصفحة دي على الكمبيوتر."),
+        li("وصّل الآيفون بالكابل ", "وافتح القفل، ولو سألك «Trust This Computer» دوس Trust واكتب رمز الآيفون."),
+        li("افتح Sideloadly: ", "اسحب ملف الـIPA جوّه، واكتب إيميل الـ Apple ID بتاعك، ودوس Start، وبعدين اكتب باسورد الـ Apple ID لما يطلبه (بيروح لـ Apple بس)."),
+        li("على الآيفون: ", "الإعدادات ← عام ← VPN وإدارة الجهاز ← اختار الـ Apple ID بتاعك ← Trust."),
+        li("افتح البرنامج وفعّله: ", "هتلاقي كود جهازك. اكتب اسمك ورقمك ودوس «اطلب التفعيل على واتساب»، والبرنامج بيفتح لوحده أول ما يتفعّل."),
+        li("كل 7 أيام: ", "الـ Apple ID المجاني بيخلّي البرنامج يشتغل 7 أيام. وصّل الآيفون وكرّر خطوة Sideloadly بنفس الملف ونفس الـ Apple ID: اشتراكاتك وتفعيلك ومكان وقوفك بيفضلوا زي ما هم. متمسحش البرنامج، ومتغيّرش الـ Apple ID.")),
+      h("p", { class: "foot-note", text: "الـ Apple ID المجاني بيسمح بـ 3 برامج من بره App Store في نفس الوقت. ولما ينزل تحديث، البرنامج هيقولك، ونفس الخطوات بتحدّثه." }));
   }
 
   function winSteps(a) {
@@ -487,9 +515,9 @@
   }
 
   const PICK = {
-    windows: { name: "ويندوز", note: () => "ويندوز 10 و11، 64 بت", after: "فك الضغط (كليك يمين ← Extract All) وافتح AS Grab.exe. لو ظهرت Windows protected your PC دوس More info ← Run anyway." },
+    windows: { name: "ويندوز", note: () => "ويندوز 10 و11، 64 بت", after: (a) => `فك الضغط (كليك يمين ← Extract All) وافتح ${(winBuild(a) && winBuild(a).exe) || a.name + ".exe"}. لو ظهرت Windows protected your PC دوس More info ← Run anyway.` },
     mac: { name: "ماك", note: (d) => d.label || "", after: "افتح الملف واسحب البرنامج لفولدر Applications. أول مرة لو الماك قال إنه مش عارف المطوّر: الإعدادات ← الخصوصية والأمان ← «افتح على أي حال»." },
-    ios: { name: "آيفون", note: () => "ملف IPA، بيتسطّب بـ Sideloadly من الكمبيوتر", after: "وصّل الآيفون بالكمبيوتر وافتح Sideloadly واسحب الملف عليه. بعد التثبيت: الإعدادات ← عام ← VPN وإدارة الجهاز ← Trust." },
+    ios: { name: "آيفون", note: () => "ملف IPA، بيتسطّب بـ Sideloadly من الكمبيوتر", after: "شغّل Developer Mode على الآيفون، ووصّله بالكمبيوتر وافتح Sideloadly واسحب الملف عليه واكتب الـ Apple ID بتاعك. بعد التثبيت: الإعدادات ← عام ← VPN وإدارة الجهاز ← Trust. الخطوات كاملة في صفحة البرنامج." },
     android: { name: "أندرويد", note: () => "أندرويد 8 أو أحدث", after: "افتح الملف من الإشعارات. لو قالك التثبيت مش مسموح: فعّل «السماح من هذا المصدر» وارجع اضغط تثبيت." },
   };
   const PICK_ICON = {
@@ -519,7 +547,7 @@
           icon("updates", 18));
         btn.addEventListener("click", () => {
           after.hidden = false;
-          after.replaceChildren(h("b", { text: "التحميل بدأ ✓" }), h("p", { text: p.after }),
+          after.replaceChildren(h("b", { text: "التحميل بدأ ✓" }), h("p", { text: typeof p.after === "function" ? p.after(a) : p.after }),
             h("p", { text: a.activation === "control" ? "أول ما يفتح هتلاقي كود جهازك: اكتب اسمك ورقمك ودوس «اطلب التفعيل على واتساب»، والبرنامج بيفتح لوحده أول ما يتفعّل." : "" }));
         });
         picks.push(btn);
