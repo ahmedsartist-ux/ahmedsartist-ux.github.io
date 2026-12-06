@@ -497,14 +497,15 @@
   function infoPanel(a) {
     const rows = [];
     const w = winBuild(a), m = a.platforms.mac, an = androidBuild(a);
-    const main = state.os === "windows" && w ? w : state.os === "android" && an ? an : m || w || an;
+    const io = iosBuild(a);
+    const main = state.os === "windows" && w ? w : state.os === "android" && an ? an : state.os === "ios" && io ? io : m || w || an || io;
     if (main && main.version) rows.push(["الإصدار", main.version]);
     const dl = main && main.downloads && (main.downloads.find((d) => d.arch === state.arch) || main.downloads[0]);
     if (dl && dl.size) rows.push(["الحجم", Math.max(1, Math.round(dl.size / 1048576)) + " ميجا"]);
     const runs = [];
     if (m) runs.push("macOS " + String(m.minOS || "").replace(/\.0$/, "") + " أو أحدث");
     if (w) runs.push("ويندوز 10 و11");
-    if (an) runs.push("أندرويد " + (an.minOS || "8") + " أو أحدث");
+    if (an) runs.push("أندرويد " + (an.minOS || "8") + " أو أحدث" + (an.tv ? " وأندرويد TV" : ""));
     for (const k of ["web", "ios"]) if (a.platforms[k] && a.platforms[k].status !== "soon") runs.push(PLAT[k]);
     if (runs.length) rows.push(["بيشتغل على", runs]);
     rows.push(["القسم", catName(a.category)]);
