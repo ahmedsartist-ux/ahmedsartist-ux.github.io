@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-05",
+ "updated": "2026-12-06T11:44:19Z",
  "seller": {
   "nameAr": "م. أحمد سعد",
   "nameEn": "Eng. Ahmed Saad",
@@ -638,7 +638,7 @@
     "mac": {
      "bundle": "com.ahmedsaad.astv",
      "app": "AS TV.app",
-     "version": "1.4.1",
+     "version": "1.5.0",
      "minOS": "13.0",
      "downloads": [
       {
@@ -646,9 +646,16 @@
        "label": "أي ماك (Apple Silicon و Intel)",
        "file": "AS-TV-mac.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-TV/releases/latest/download/AS-TV-mac.zip",
-       "sha256": "48d53e89f4f2388417aa922c0479329accde7203792ebd4d92a34ceef2f76be8",
-       "size": 38506707
+       "sha256": "5e20665bea991781f1bc397a63ce5774c494739c0ed56c5646abaac1ed1bbeee",
+       "size": 38783286
       }
+     ],
+     "news": [
+      "ملء الشاشة في شاشة لوحده، وشباك البرنامج يفضل للتقليب",
+      "الفيديو بيكمّل من نفس الثانية بعد الإيقاف الطويل أو لو النت فصل",
+      "زرار «الحلقات» جوه المشغّل، وتصغير أي فيديو في ركن الشاشة",
+      "«تخطّي المقدمة» بيتعلّم مكانها، و«كمّل المشاهدة» أول حاجة في الرئيسية",
+      "الماوس بيختفي وانت بتتفرج، وتحديثات من جوه البرنامج"
      ]
     }
    },
