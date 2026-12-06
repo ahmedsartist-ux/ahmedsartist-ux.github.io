@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-06T13:13:20Z",
+ "updated": "2026-12-06T14:13:30Z",
  "seller": {
   "nameAr": "م. أحمد سعد",
   "nameEn": "Eng. Ahmed Saad",
@@ -93,16 +93,16 @@
        "label": "Apple Silicon (M1 – M4)",
        "file": "AS-Fonts-mac-AppleSilicon.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Fonts/releases/latest/download/AS-Fonts-mac-AppleSilicon.zip",
-       "sha256": "9fa81926f59ef94733e11b16b241d57a0771838758c3c4fe040c45f4ff6aa80d",
-       "size": 130571572
+       "sha256": "e4fca4891d132e3b07d90b0f05db1f644d84a313ac97a840c9258875dbb561b9",
+       "size": 130695092
       },
       {
        "arch": "x86_64",
        "label": "Intel",
        "file": "AS-Fonts-mac-Intel.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Fonts/releases/latest/download/AS-Fonts-mac-Intel.zip",
-       "sha256": "09ff65fcc9099352ff87b47881fddca0024cd13f423fbd1aa92584190d5fcea8",
-       "size": 136539817
+       "sha256": "ad27a87a44f0eb186a987a43b2480398d160cf9d8daf83f2c3b8c1855232abb2",
+       "size": 136663339
       }
      ],
      "rev": 3,
@@ -124,8 +124,8 @@
        "label": "Windows 64-bit",
        "file": "AS-Fonts-windows.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Fonts/releases/latest/download/AS-Fonts-windows.zip",
-       "sha256": "9ac2d7d75351990ebd4bcc602c76fdb519da401a2a81e1ea1fa3d5f6fd49e930",
-       "size": 168569321
+       "sha256": "2977eab0c6d8e27f9acd9efe599fce18a525acb67d5fe82dff7fd83312d5a405",
+       "size": 168587031
       }
      ]
     }
@@ -213,16 +213,16 @@
        "label": "Apple Silicon (M1 – M4)",
        "file": "AS-Barcode-mac-AppleSilicon.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Barcode/releases/latest/download/AS-Barcode-mac-AppleSilicon.zip",
-       "sha256": "6e580b51fd973adf9639fb61bc7f6f3f719dcf0338318527cc4be596f7fb734a",
-       "size": 122199388
+       "sha256": "9de70c032436fbf0cb2b2b9ae04a9a143ba2865785d2b29d4f22da9473f2bae5",
+       "size": 122322907
       },
       {
        "arch": "x86_64",
        "label": "Intel",
        "file": "AS-Barcode-mac-Intel.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Barcode/releases/latest/download/AS-Barcode-mac-Intel.zip",
-       "sha256": "2ca857f3f2cbb2717db832b60cda8f98300b8ea2a34ec7bea3c34c1b7680595f",
-       "size": 128068101
+       "sha256": "94fcfc447457ec03715ebbf5e1684ab635835f98538534e279144e2fd4722f57",
+       "size": 128191630
       }
      ],
      "rev": 3,
@@ -244,8 +244,8 @@
        "label": "Windows 64-bit",
        "file": "AS-Barcode-windows.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Barcode/releases/latest/download/AS-Barcode-windows.zip",
-       "sha256": "7f48bc40e9ac0edafcca08d426a0ae796fb8a3d5b3e5465a5873a27530e4617c",
-       "size": 159965104
+       "sha256": "4aaf2078fcf285897135f187b55f70c081d2c2fcd3bf3f302f2e93ed4002c891",
+       "size": 159983081
       }
      ]
     }
@@ -416,16 +416,16 @@
        "label": "Apple Silicon (M1 – M4)",
        "file": "Prim-AS-mac-AppleSilicon.zip",
        "url": "https://github.com/ahmedsartist-ux/Prim-AS/releases/latest/download/Prim-AS-mac-AppleSilicon.zip",
-       "sha256": "a7afbc42ca1729aff5b7eca1a19058866e9a01cd0500dfaa64dd54993c0a11c8",
-       "size": 128942406
+       "sha256": "3a5a5784288481294d19d93d58b2c58cda9e8b936205f25fd92bf93642898203",
+       "size": 129065931
       },
       {
        "arch": "x86_64",
        "label": "Intel",
        "file": "Prim-AS-mac-Intel.zip",
        "url": "https://github.com/ahmedsartist-ux/Prim-AS/releases/latest/download/Prim-AS-mac-Intel.zip",
-       "sha256": "c1e573825bf9297e21ee1ff497d34bfd679687231ab66e30533bbebfeec8d133",
-       "size": 134662168
+       "sha256": "11e70e8d762929470a92bc600df483ec8fabefa067b2c9dbb0bab191f5856551",
+       "size": 134785687
       }
      ],
      "rev": 3,
@@ -447,8 +447,8 @@
        "label": "Windows 64-bit",
        "file": "Prim-AS-windows.zip",
        "url": "https://github.com/ahmedsartist-ux/Prim-AS/releases/latest/download/Prim-AS-windows.zip",
-       "sha256": "576f529087d34f0b3cec652f28247462cda49be79e4d2a0310824ab4057a1864",
-       "size": 158950727
+       "sha256": "9493f7ec28329f77f87018b567e90badbd4928481895c9659f96dce5f18dfbe1",
+       "size": 158969125
       }
      ]
     }
@@ -482,8 +482,8 @@
        "label": "Apple Silicon (M1 – M4) بس",
        "file": "AS-Hasr-mac.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Hasr/releases/latest/download/AS-Hasr-mac.zip",
-       "sha256": "fef553562f1dba87874c6914e861df029e64b97c7bb8706480d21b41ceca9841",
-       "size": 178631323
+       "sha256": "295a5bb650ce5701c1095a3a03b4ed825701b362f6d2a9a46b1eb5302147c88e",
+       "size": 178753701
       }
      ],
      "rev": 1,
@@ -505,8 +505,8 @@
        "label": "Windows 64-bit",
        "file": "AS-Hasr-windows.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Hasr/releases/latest/download/AS-Hasr-windows.zip",
-       "sha256": "bb857711189a9b2280f2aa4905c2293bc1a7b4308be2bd7e209e8b80b8089139",
-       "size": 216313065
+       "sha256": "f73ab55644ee4653dec91e24b6dbee224dc08e66580f029071d015245f9fd975",
+       "size": 216331752
       }
      ]
     }
@@ -803,8 +803,8 @@
        "label": "Windows 64-bit",
        "file": "AS-Grab-windows.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Mac/releases/latest/download/AS-Grab-windows.zip",
-       "sha256": "ac1b1c00fa9cb4b75a7587d347553d0073fc230d6250727595887fcaa49c941b",
-       "size": 206714767
+       "sha256": "1233a17bdf3deb8c9accaaaef93481c1b397538a81ea95dbf4b8bedaf276b4d0",
+       "size": 206733095
       }
      ]
     },
@@ -819,8 +819,8 @@
        "label": "أي ماك (Apple Silicon و Intel)",
        "file": "AS-Grab-mac.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Mac/releases/latest/download/AS-Grab-mac.zip",
-       "sha256": "1462ed1165bf2fd4615cc079f88609a1a4531e18ae6d3e877401ac60ae3b8c93",
-       "size": 76131645
+       "sha256": "fe436aa3ada93be420e75b7321fbae93a2ef22a656bb92bc2a6217153e9e4812",
+       "size": 76211779
       }
      ],
      "rev": 1,
