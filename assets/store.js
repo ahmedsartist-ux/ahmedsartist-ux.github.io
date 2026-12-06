@@ -519,7 +519,7 @@
     windows: { name: "ويندوز", note: () => "ويندوز 10 و11، 64 بت", after: (a) => `فك الضغط (كليك يمين ← Extract All) وافتح ${(winBuild(a) && winBuild(a).exe) || a.name + ".exe"}. لو ظهرت Windows protected your PC دوس More info ← Run anyway.` },
     mac: { name: "ماك", note: (d) => d.label || "", after: "افتح الملف واسحب البرنامج لفولدر Applications. أول مرة لو الماك قال إنه مش عارف المطوّر: الإعدادات ← الخصوصية والأمان ← «افتح على أي حال»." },
     ios: { name: "آيفون", note: () => "ملف IPA، بيتسطّب بـ Sideloadly من الكمبيوتر", after: "شغّل Developer Mode على الآيفون، ووصّله بالكمبيوتر وافتح Sideloadly واسحب الملف عليه واكتب الـ Apple ID بتاعك. بعد التثبيت: الإعدادات ← عام ← VPN وإدارة الجهاز ← Trust. الخطوات كاملة في صفحة البرنامج." },
-    android: { name: "أندرويد", note: () => "أندرويد 8 أو أحدث", after: "افتح الملف من الإشعارات. لو قالك التثبيت مش مسموح: فعّل «السماح من هذا المصدر» وارجع اضغط تثبيت." },
+    android: { name: "أندرويد", note: (d) => d.label || "أندرويد 8 أو أحدث", after: "افتح الملف من الإشعارات. لو قالك التثبيت مش مسموح: فعّل «السماح من هذا المصدر» وارجع اضغط تثبيت." },
   };
   const PICK_ICON = {
     windows: [["rect", { x: 3, y: 3, width: 8, height: 8, rx: 1 }], ["rect", { x: 13, y: 3, width: 8, height: 8, rx: 1 }], ["rect", { x: 3, y: 13, width: 8, height: 8, rx: 1 }], ["rect", { x: 13, y: 13, width: 8, height: 8, rx: 1 }]],
