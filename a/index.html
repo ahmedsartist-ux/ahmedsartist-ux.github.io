@@ -52,8 +52,11 @@
   const req = {
     p: clean(q.get("p"), 40), d: clean(q.get("d"), 24).toUpperCase(), n: clean(q.get("n"), 60),
     m: clean(q.get("m"), 20).replace(/\D/g, ""), t: clean(q.get("t"), 40), k: q.get("k") === "renew" ? "renew" : "",
-    r: /^[a-z0-9-]{1,20}$/.test(q.get("r") || "") ? q.get("r") : ""
+    r: /^[a-z0-9-]{1,20}$/.test(q.get("r") || "") ? q.get("r") : "",
+    o: ({ android: 1, ios: 1, mac: 1, windows: 1 })[q.get("o")] ? q.get("o") : "",
+    dm: clean(q.get("dm"), 60)
   };
+  const deviceTitle = { android: "أندرويد", ios: "آيفون", mac: "ماك", windows: "ويندوز" };
   const card = document.getElementById("card"), foot = document.getElementById("foot");
   const h = (tag, attrs, ...kids) => {
     const el = document.createElement(tag);
@@ -66,9 +69,10 @@
     card.append(h("p", { class: "bad", text: "اللينك ده ناقص. اطلب من العميل يبعت الطلب تاني من جوّه البرنامج." }));
     return;
   }
-  const params = new URLSearchParams();
-  for (const k of ["p", "d", "n", "m", "t", "k", "r"]) if (req[k]) params.set(k, req[k]);
-  const appURL = "ascontrol://req?" + params.toString();
+  // encodeURIComponent writes a space as %20: URLSearchParams writes "+", which older copies of AS Control kept in
+  // the buyer's name ("مصطفي+فتحي").
+  const appURL = "ascontrol://req?" + ["p", "d", "n", "m", "t", "k", "r", "o", "dm"]
+    .filter((k) => req[k]).map((k) => k + "=" + encodeURIComponent(req[k])).join("&");
 
   const copyBtn = (v) => {
     const b = h("button", { type: "button", text: "انسخ" });
@@ -85,7 +89,7 @@
   if (req.k) title.append(h("span", { class: "renew", text: "عميل قديم" }));
   card.append(
     h("header", {}, h("img", { src: "../icons/as-control.png", alt: "" }), h("div", {}, title, h("p", { text: "افتحه في AS Control والبيانات هتبقى متكتبة" }))),
-    h("dl", {}, row("البرنامج", req.p, "code"), row("الاسم", req.n), row("الموبايل", req.m, "code"), row("كود الجهاز", req.d, "code"), req.t ? row("المدة المطلوبة", req.t) : null, req.r ? row("الباقة المطلوبة", ({ basic: "أساسي", office: "مكاتب", business: "شركات" })[req.r] || req.r) : null),
+    h("dl", {}, row("البرنامج", req.p, "code"), row("الاسم", req.n), row("الموبايل", req.m, "code"), req.o ? row("الجهاز", deviceTitle[req.o] + (req.dm ? " — " + req.dm : "")) : null, row("كود الجهاز", req.d, "code"), req.t ? row("المدة المطلوبة", req.t) : null, req.r ? row("الباقة المطلوبة", ({ basic: "أساسي", office: "مكاتب", business: "شركات" })[req.r] || req.r) : null),
     h("a", { class: "open", href: appURL, text: "افتح في AS Control" })
   );
   const mobile = /android|iphone|ipad|ipod/i.test(navigator.userAgent);
