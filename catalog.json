@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-15T13:23:41Z",
+ "updated": "2026-12-15T14:12:08Z",
  "seller": {
   "nameAr": "م. أحمد سعد",
   "nameEn": "Eng. Ahmed Saad",
@@ -705,7 +705,7 @@
     "mac": {
      "bundle": "com.ahmedsaad.astv",
      "app": "AS TV.app",
-     "version": "1.6.1",
+     "version": "1.6.2",
      "minOS": "13.0",
      "downloads": [
       {
@@ -713,15 +713,15 @@
        "label": "أي ماك (Apple Silicon و Intel)",
        "file": "AS-TV-mac.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-TV/releases/latest/download/AS-TV-mac.zip",
-       "sha256": "c46dbdb536100e1a836350fc573ded23512d2f45f3ce0900b0b2c0a57d3cab75",
-       "size": 39262514
+       "sha256": "6de47114b66e4c8ba948fea22ac26dad7c746016a5c49ed7bebb26f334e7c1ef",
+       "size": 39291906
       }
      ],
      "news": [
       "تقييم IMDb وسنة الإنتاج على كل الأفلام والمسلسلات اللي في اشتراكك، مرة واحدة وفي ثواني",
+      "بيستخدم كمان الاسم الأصلي ورقم TMDB اللي السيرفر باعتهم، عشان الأفلام المدبلجة والعربي",
       "الأسامي العربي بيدوّر عليها في Wikidata في الخلفية لحد ما يخلّص الكل",
-      "سنة الفيلم تحت كل بوستر، حتى لو السيرفر مش كاتبها",
-      "«مقترح ليك» بقى أدق: بيعرف نوع كل فيلم (أكشن، رعب، رومانسي…) من IMDb"
+      "التقييمات بتتحدّث لوحدها كل أسبوع، حتى لو البرنامج فاضل مفتوح أيام"
      ]
     },
     "windows": {
