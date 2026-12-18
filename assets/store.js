@@ -745,6 +745,8 @@
     if (state.os === "mac") state.arch = macArch();
     try {
       state.catalog = await getJSON(SITE + "catalog.json");
+      // Alias entries exist only for the programs' own update check (same program under its lock id): never shown.
+      if (state.catalog && Array.isArray(state.catalog.apps)) state.catalog.apps = state.catalog.apps.filter((x) => x && !x.alias && x.category !== "_alias");
     } catch (e) {
       $("#view").replaceChildren(h("p", { class: "empty", text: "قايمة البرامج ما حمّلتش. اتأكد إن النت شغال واعمل تحديث للصفحة." }));
       return;

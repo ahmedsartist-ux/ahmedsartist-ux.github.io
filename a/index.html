@@ -99,9 +99,11 @@
   if (!mobile) setTimeout(() => { location.href = appURL; }, 350);
   // Show the program's name instead of its id when the list is reachable.
   fetch("../catalog.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((c) => {
-    const a = c && Array.isArray(c.apps) ? c.apps.find((x) => x.id === req.p) : null;
+    const list = c && Array.isArray(c.apps) ? c.apps : [];
+    let a = list.find((x) => x && x.id === req.p) || null;
+    if (a && a.alias) a = list.find((x) => x && x.id === a.alias) || null;  // the lock id of a program listed once
     const dd = card.querySelector("dd");
-    if (a && dd) { dd.textContent = a.name; dd.nextElementSibling && dd.parentElement.replaceChild(copyBtn(a.name), dd.nextElementSibling); }
+    if (a && typeof a.name === "string" && dd) { dd.textContent = a.name; dd.nextElementSibling && dd.parentElement.replaceChild(copyBtn(a.name), dd.nextElementSibling); }
   }).catch(() => { /* the id stays: still enough to find the program */ });
 })();
 </script>
