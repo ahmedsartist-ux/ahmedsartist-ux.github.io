@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-22T11:08:51Z",
+ "updated": "2026-12-22T21:13:00Z",
  "seller": {
   "nameAr": "م. أحمد سعد",
   "nameEn": "Eng. Ahmed Saad",
@@ -923,15 +923,22 @@
    "activation": "control",
    "platforms": {
     "windows": {
-     "version": "1.8.0",
+     "version": "1.9.0",
      "exe": "AS Grab.exe",
      "installer": true,
      "news": [
-      "سجّل بجوجل، ومكتبتك تبقى زي ما هي على كل أجهزتك وترجع لو مسحت البرنامج. اللي عندك دلوقتي مش هيضيع",
-      "البرنامج بيفتح على آخر أغنية من نفس الثانية، حتى لو كنت بتسمعها على جهاز تاني",
-      "«على جهازك» في المكتبة: أغاني الكمبيوتر بفولدراتها",
-      "بودكاست لوحده في الرئيسية: «الكل» أو «مزيكا» أو «بودكاست»",
-      "«مرشّح ليك» بقى بيتعلم من اللي بتسمعه"
+      "البرنامج بقى بالإنجليزي كمان: تختاره من الإعدادات",
+      "«على جهازك» بيدوّر في كل فولدرات الكمبيوتر ويعرض الأغاني بفولدراتها، وفيه بحث",
+      "أسماء أغاني الكمبيوتر وصورها ومدتها بقت بتظهر صح",
+      "شاشة الأغنية بقت زي الموبايل: «التالي»، واختيار السماعة، والوقت الباقي",
+      "الأيقونة الجديدة واضحة في كل مكان، والنسخة القديمة بتتشال لوحدها"
+     ],
+     "news_en": [
+      "Dandana now speaks English: pick it in Settings",
+      "On this device now looks in every folder of the computer, keeps songs in their folders, and has search",
+      "Names, covers and lengths of the songs on your computer now show correctly",
+      "The player now matches the phone: what plays next, speaker choice and time left",
+      "A sharp new icon everywhere, and the old copy is put away by itself"
      ],
      "downloads": [
       {
@@ -939,15 +946,15 @@
        "label": "Windows 64-bit",
        "file": "Dandana-Setup.exe",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Mac/releases/latest/download/Dandana-Setup.exe",
-       "sha256": "56107f30a0b27893f61bf16b196ebfcfc41443c13ff24f8bc4ed0f66a01b45ed",
-       "size": 148679772
+       "sha256": "f635f65c599338a1adb9094525f52d2515af343eb38f1c2e16390595e578e786",
+       "size": 148970352
       }
      ]
     },
     "mac": {
      "bundle": "com.ahmedsaad.asgrab",
      "app": "Dandana.app",
-     "version": "1.8.0",
+     "version": "1.9.0",
      "minOS": "14.0",
      "downloads": [
       {
@@ -955,27 +962,33 @@
        "label": "أي ماك (Apple Silicon و Intel)",
        "file": "Dandana-mac.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Mac/releases/latest/download/Dandana-mac.zip",
-       "sha256": "a564831dac2350453a2c7accdec81d63ac36ebc01b894977949155edf19f315e",
-       "size": 77666998
+       "sha256": "9a1a80a7d853430d6758da0f5bd91f49b6a466a7fb4fa13fe77311b2a81000b7",
+       "size": 77859824
       }
      ],
      "news": [
-      "سجّل بجوجل، ومكتبتك تبقى زي ما هي على كل أجهزتك وترجع لو مسحت البرنامج. اللي عندك دلوقتي مش هيضيع",
-      "البرنامج بيفتح على آخر أغنية من نفس الثانية، حتى لو كنت بتسمعها على جهاز تاني",
-      "«على جهازك» في المكتبة: أغاني الكمبيوتر بفولدراتها",
-      "بودكاست لوحده في الرئيسية: «الكل» أو «مزيكا» أو «بودكاست»",
-      "«مرشّح ليك» بقى بيتعلم من اللي بتسمعه"
+      "البرنامج بقى بالإنجليزي كمان: تختاره من الإعدادات",
+      "«على جهازك» فيه بحث، وتقدر تخليه يدوّر في الكمبيوتر كله",
+      "أسهم الرجوع والفتح بقت في الاتجاه الصح"
+     ],
+     "news_en": [
+      "Dandana now speaks English: pick it in Settings",
+      "On this device has search, and can look through the whole computer",
+      "Back and open arrows now point the right way"
      ]
     },
     "ios": {
-     "version": "1.8.0",
+     "version": "1.9.0",
      "sideload": true,
      "news": [
-      "سجّل بجوجل، ومكتبتك تبقى زي ما هي على كل أجهزتك وترجع لو مسحت البرنامج. اللي عندك دلوقتي مش هيضيع",
-      "البرنامج بيفتح على آخر أغنية من نفس الثانية، حتى لو كنت بتسمعها على جهاز تاني",
-      "«على جهازك» في المكتبة: اختار فولدر أغانيك من الملفات، وتلاقيه بتقسيمته",
-      "بودكاست لوحده في الرئيسية: «الكل» أو «مزيكا» أو «بودكاست»",
-      "«مرشّح ليك» بقى بيتعلم من اللي بتسمعه"
+      "البرنامج بقى بالإنجليزي كمان: تختاره من الإعدادات",
+      "«على جهازك» بقى فيه بحث",
+      "أسهم الرجوع والفتح بقت في الاتجاه الصح"
+     ],
+     "news_en": [
+      "Dandana now speaks English: pick it in Settings",
+      "On this device now has search",
+      "Back and open arrows now point the right way"
      ],
      "downloads": [
       {
@@ -983,20 +996,23 @@
        "label": "آيفون، ملف IPA",
        "file": "Dandana-iphone.ipa",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Phone/releases/latest/download/Dandana-iphone.ipa",
-       "sha256": "b0c3ea73abccf65031f23e4276e40aa7df239d0c0191defe28f25d1e174e01bf",
-       "size": 46788191
+       "sha256": "f438c77ad21f14db8dd8de4005d756399d9ac318cee00b550b47829c8c985948",
+       "size": 46936942
       }
      ]
     },
     "android": {
-     "version": "1.8.0",
+     "version": "1.9.0",
      "minOS": "8",
      "news": [
-      "سجّل بجوجل، ومكتبتك تبقى زي ما هي على كل أجهزتك وترجع لو مسحت البرنامج. اللي عندك دلوقتي مش هيضيع",
-      "البرنامج بيفتح على آخر أغنية من نفس الثانية، حتى لو كنت بتسمعها على جهاز تاني",
-      "«على جهازك» في المكتبة: الأغاني اللي على موبايلك أصلاً، بفولدراتها",
-      "بودكاست لوحده في الرئيسية: «الكل» أو «مزيكا» أو «بودكاست»",
-      "«مرشّح ليك» بقى بيتعلم من اللي بتسمعه"
+      "البرنامج بقى بالإنجليزي كمان: تختاره من الإعدادات",
+      "«على جهازك» بقى فيه بحث",
+      "أسهم الرجوع والفتح بقت في الاتجاه الصح"
+     ],
+     "news_en": [
+      "Dandana now speaks English: pick it in Settings",
+      "On this device now has search",
+      "Back and open arrows now point the right way"
      ],
      "downloads": [
       {
@@ -1004,8 +1020,8 @@
        "label": "أندرويد 8 أو أحدث",
        "file": "Dandana-android.apk",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Phone/releases/latest/download/Dandana-android.apk",
-       "sha256": "15cd1e09679302ce27d4a0ecd0b9f67278ad039c1dadeda7bd98f87fe9a2eaf8",
-       "size": 97276017
+       "sha256": "a9051eb7c0afbcf0532b9f078bb8e6cfeb2b0b2bb83da40750dffd643bd2d0b9",
+       "size": 97300801
       }
      ]
     }
@@ -1086,7 +1102,7 @@
     "mac": {
      "bundle": "com.ahmedsaad.asgrab.alias",
      "app": "Dandana.app",
-     "version": "1.8.0",
+     "version": "1.9.0",
      "minOS": "14.0",
      "downloads": [
       {
@@ -1094,28 +1110,38 @@
        "label": "أي ماك (Apple Silicon و Intel)",
        "file": "Dandana-mac.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Mac/releases/latest/download/Dandana-mac.zip",
-       "sha256": "a564831dac2350453a2c7accdec81d63ac36ebc01b894977949155edf19f315e",
-       "size": 77666998
+       "sha256": "9a1a80a7d853430d6758da0f5bd91f49b6a466a7fb4fa13fe77311b2a81000b7",
+       "size": 77859824
       }
      ],
      "news": [
-      "سجّل بجوجل، ومكتبتك تبقى زي ما هي على كل أجهزتك وترجع لو مسحت البرنامج. اللي عندك دلوقتي مش هيضيع",
-      "البرنامج بيفتح على آخر أغنية من نفس الثانية، حتى لو كنت بتسمعها على جهاز تاني",
-      "«على جهازك» في المكتبة: أغاني الكمبيوتر بفولدراتها",
-      "بودكاست لوحده في الرئيسية: «الكل» أو «مزيكا» أو «بودكاست»",
-      "«مرشّح ليك» بقى بيتعلم من اللي بتسمعه"
+      "البرنامج بقى بالإنجليزي كمان: تختاره من الإعدادات",
+      "«على جهازك» فيه بحث، وتقدر تخليه يدوّر في الكمبيوتر كله",
+      "أسهم الرجوع والفتح بقت في الاتجاه الصح"
+     ],
+     "news_en": [
+      "Dandana now speaks English: pick it in Settings",
+      "On this device has search, and can look through the whole computer",
+      "Back and open arrows now point the right way"
      ]
     },
     "windows": {
-     "version": "1.8.0",
+     "version": "1.9.0",
      "exe": "AS Grab.exe",
      "installer": true,
      "news": [
-      "سجّل بجوجل، ومكتبتك تبقى زي ما هي على كل أجهزتك وترجع لو مسحت البرنامج. اللي عندك دلوقتي مش هيضيع",
-      "البرنامج بيفتح على آخر أغنية من نفس الثانية، حتى لو كنت بتسمعها على جهاز تاني",
-      "«على جهازك» في المكتبة: أغاني الكمبيوتر بفولدراتها",
-      "بودكاست لوحده في الرئيسية: «الكل» أو «مزيكا» أو «بودكاست»",
-      "«مرشّح ليك» بقى بيتعلم من اللي بتسمعه"
+      "البرنامج بقى بالإنجليزي كمان: تختاره من الإعدادات",
+      "«على جهازك» بيدوّر في كل فولدرات الكمبيوتر ويعرض الأغاني بفولدراتها، وفيه بحث",
+      "أسماء أغاني الكمبيوتر وصورها ومدتها بقت بتظهر صح",
+      "شاشة الأغنية بقت زي الموبايل: «التالي»، واختيار السماعة، والوقت الباقي",
+      "الأيقونة الجديدة واضحة في كل مكان، والنسخة القديمة بتتشال لوحدها"
+     ],
+     "news_en": [
+      "Dandana now speaks English: pick it in Settings",
+      "On this device now looks in every folder of the computer, keeps songs in their folders, and has search",
+      "Names, covers and lengths of the songs on your computer now show correctly",
+      "The player now matches the phone: what plays next, speaker choice and time left",
+      "A sharp new icon everywhere, and the old copy is put away by itself"
      ],
      "downloads": [
       {
@@ -1123,8 +1149,8 @@
        "label": "Windows 64-bit",
        "file": "Dandana-Setup.exe",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Mac/releases/latest/download/Dandana-Setup.exe",
-       "sha256": "56107f30a0b27893f61bf16b196ebfcfc41443c13ff24f8bc4ed0f66a01b45ed",
-       "size": 148679772
+       "sha256": "f635f65c599338a1adb9094525f52d2515af343eb38f1c2e16390595e578e786",
+       "size": 148970352
       }
      ]
     }
