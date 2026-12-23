@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-23T01:18:32Z",
+ "updated": "2026-12-23T05:47:17Z",
  "seller": {
   "nameAr": "م. أحمد سعد",
   "nameEn": "Eng. Ahmed Saad",
@@ -922,19 +922,26 @@
      "version": "1.9.0",
      "exe": "AS Grab.exe",
      "installer": true,
+     "rev": 1,
      "news": [
+      "إصلاح مهم: الأغاني كانت ساعات مابتشتغلش خالص، واتحلّت",
+      "الأغاني الطويلة والبودكاست: بتنقل لأي دقيقة وتكمّل على طول",
+      "لو أغنية مافتحتش، البرنامج بيعدّي للي بعدها لوحده",
+      "التحميل من يوتيوب بقى يكمّل من غير ما يطلب تسجيل دخول",
+      "أغاني الويندوز القديمة (WMA) بقت بتشتغل",
       "البرنامج بقى بالإنجليزي كمان: تختاره من الإعدادات",
       "«على جهازك» بيدوّر في كل فولدرات الكمبيوتر ويعرض الأغاني بفولدراتها، وفيه بحث",
-      "أسماء أغاني الكمبيوتر وصورها ومدتها بقت بتظهر صح",
-      "شاشة الأغنية بقت زي الموبايل: «التالي»، واختيار السماعة، والوقت الباقي",
-      "الأيقونة الجديدة واضحة في كل مكان، والنسخة القديمة بتتشال لوحدها"
+      "أسماء أغاني الكمبيوتر وصورها ومدتها بقت بتظهر صح"
      ],
      "news_en": [
+      "Important fix: songs sometimes would not play at all",
+      "Long songs and podcasts: jump to any minute and it carries on at once",
+      "If a song won't open, the next one plays by itself",
+      "YouTube downloads carry on instead of asking for a sign-in",
+      "Windows Media songs (WMA) now play",
       "Dandana now speaks English: pick it in Settings",
       "On this device now looks in every folder of the computer, keeps songs in their folders, and has search",
-      "Names, covers and lengths of the songs on your computer now show correctly",
-      "The player now matches the phone: what plays next, speaker choice and time left",
-      "A sharp new icon everywhere, and the old copy is put away by itself"
+      "Names, covers and lengths of the songs on your computer now show correctly"
      ],
      "downloads": [
       {
@@ -942,8 +949,8 @@
        "label": "Windows 64-bit",
        "file": "Dandana-Setup.exe",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Mac/releases/latest/download/Dandana-Setup.exe",
-       "sha256": "f635f65c599338a1adb9094525f52d2515af343eb38f1c2e16390595e578e786",
-       "size": 148970352
+       "sha256": "c5fa8dc346989db303559e00ebbb9f68e68721cd175b52105c4de33ba5dfcf14",
+       "size": 149006684
       }
      ]
     },
@@ -1125,19 +1132,26 @@
      "version": "1.9.0",
      "exe": "AS Grab.exe",
      "installer": true,
+     "rev": 1,
      "news": [
+      "إصلاح مهم: الأغاني كانت ساعات مابتشتغلش خالص، واتحلّت",
+      "الأغاني الطويلة والبودكاست: بتنقل لأي دقيقة وتكمّل على طول",
+      "لو أغنية مافتحتش، البرنامج بيعدّي للي بعدها لوحده",
+      "التحميل من يوتيوب بقى يكمّل من غير ما يطلب تسجيل دخول",
+      "أغاني الويندوز القديمة (WMA) بقت بتشتغل",
       "البرنامج بقى بالإنجليزي كمان: تختاره من الإعدادات",
       "«على جهازك» بيدوّر في كل فولدرات الكمبيوتر ويعرض الأغاني بفولدراتها، وفيه بحث",
-      "أسماء أغاني الكمبيوتر وصورها ومدتها بقت بتظهر صح",
-      "شاشة الأغنية بقت زي الموبايل: «التالي»، واختيار السماعة، والوقت الباقي",
-      "الأيقونة الجديدة واضحة في كل مكان، والنسخة القديمة بتتشال لوحدها"
+      "أسماء أغاني الكمبيوتر وصورها ومدتها بقت بتظهر صح"
      ],
      "news_en": [
+      "Important fix: songs sometimes would not play at all",
+      "Long songs and podcasts: jump to any minute and it carries on at once",
+      "If a song won't open, the next one plays by itself",
+      "YouTube downloads carry on instead of asking for a sign-in",
+      "Windows Media songs (WMA) now play",
       "Dandana now speaks English: pick it in Settings",
       "On this device now looks in every folder of the computer, keeps songs in their folders, and has search",
-      "Names, covers and lengths of the songs on your computer now show correctly",
-      "The player now matches the phone: what plays next, speaker choice and time left",
-      "A sharp new icon everywhere, and the old copy is put away by itself"
+      "Names, covers and lengths of the songs on your computer now show correctly"
      ],
      "downloads": [
       {
@@ -1145,8 +1159,8 @@
        "label": "Windows 64-bit",
        "file": "Dandana-Setup.exe",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Mac/releases/latest/download/Dandana-Setup.exe",
-       "sha256": "f635f65c599338a1adb9094525f52d2515af343eb38f1c2e16390595e578e786",
-       "size": 148970352
+       "sha256": "c5fa8dc346989db303559e00ebbb9f68e68721cd175b52105c4de33ba5dfcf14",
+       "size": 149006684
       }
      ]
     }
