@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-23T06:43:55Z",
+ "updated": "2026-12-23T12:28:51Z",
  "seller": {
   "nameAr": "م. أحمد سعد",
   "nameEn": "Eng. Ahmed Saad",
@@ -714,8 +714,8 @@
        "label": "أي ماك (Apple Silicon و Intel)",
        "file": "AS-TV-mac.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-TV/releases/latest/download/AS-TV-mac.zip",
-       "sha256": "aaa63ee1efa77591489fbed9dba1ad3f8769fd7b526678027d65d26976f2761e",
-       "size": 39933314
+       "sha256": "9c729361c623d4be8ec09d97bef30c33b71233a7211e4443f3577d56b9d16166",
+       "size": 40023622
       }
      ],
      "news": [
@@ -919,29 +919,28 @@
    "activation": "control",
    "platforms": {
     "windows": {
-     "version": "1.9.0",
+     "version": "1.10.0",
      "exe": "AS Grab.exe",
      "installer": true,
-     "rev": 1,
      "news": [
+      "«دندنتك 2026»: سنتك كلها في المزيكا بأغانيك إنت، وبتطلعلك لوحدها آخر السنة",
+      "حمّل ملخص سنتك فيديو بمزيكته، أو ابعت أي مشهد منه لصحابك",
+      "الفيديو بالعرض للكمبيوتر، أو بالطول للموبايل والستوري",
+      "البرنامج بقى يحسب إنت سمعت قد إيه بجد، والحساب ده بيفضل على جهازك",
       "إصلاح مهم: الأغاني كانت ساعات مابتشتغلش خالص، واتحلّت",
       "الأغاني الطويلة والبودكاست: بتنقل لأي دقيقة وتكمّل على طول",
       "لو أغنية مافتحتش، البرنامج بيعدّي للي بعدها لوحده",
-      "التحميل من يوتيوب بقى يكمّل من غير ما يطلب تسجيل دخول",
-      "أغاني الويندوز القديمة (WMA) بقت بتشتغل",
-      "البرنامج بقى بالإنجليزي كمان: تختاره من الإعدادات",
-      "«على جهازك» بيدوّر في كل فولدرات الكمبيوتر ويعرض الأغاني بفولدراتها، وفيه بحث",
-      "أسماء أغاني الكمبيوتر وصورها ومدتها بقت بتظهر صح"
+      "التحميل من يوتيوب بقى يكمّل من غير ما يطلب تسجيل دخول"
      ],
      "news_en": [
+      "“Your Dandana 2026”: your whole year in music, with your own songs. It comes up by itself at the end of the year",
+      "Save your year as a video with its music, or send any scene of it to your friends",
+      "The video comes wide for a computer, or tall for a phone and stories",
+      "Dandana now keeps how long you really listened, and that stays on your device",
       "Important fix: songs sometimes would not play at all",
       "Long songs and podcasts: jump to any minute and it carries on at once",
       "If a song won't open, the next one plays by itself",
-      "YouTube downloads carry on instead of asking for a sign-in",
-      "Windows Media songs (WMA) now play",
-      "Dandana now speaks English: pick it in Settings",
-      "On this device now looks in every folder of the computer, keeps songs in their folders, and has search",
-      "Names, covers and lengths of the songs on your computer now show correctly"
+      "YouTube downloads carry on instead of asking for a sign-in"
      ],
      "downloads": [
       {
@@ -949,15 +948,15 @@
        "label": "Windows 64-bit",
        "file": "Dandana-Setup.exe",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Mac/releases/latest/download/Dandana-Setup.exe",
-       "sha256": "c5fa8dc346989db303559e00ebbb9f68e68721cd175b52105c4de33ba5dfcf14",
-       "size": 149006684
+       "sha256": "856c2360cdd95adc75153d094c36ab23542023e51705d4c3aa98df6b34ffe0dd",
+       "size": 149761418
       }
      ]
     },
     "mac": {
      "bundle": "com.ahmedsaad.asgrab",
      "app": "Dandana.app",
-     "version": "1.9.1",
+     "version": "1.10.0",
      "minOS": "14.0",
      "downloads": [
       {
@@ -965,45 +964,53 @@
        "label": "أي ماك (Apple Silicon و Intel)",
        "file": "Dandana-mac.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Mac/releases/latest/download/Dandana-mac.zip",
-       "sha256": "ceb82a0bf98cf264696c1c66fde64896942a8bbe3a60a2016ef4168c20202707",
-       "size": 77865567
+       "sha256": "867b80d89f7b92be897fb0a2c216ab7b3a9479908bd317a68e19b356bbee9962",
+       "size": 78914761
       }
      ],
      "news": [
+      "«دندنتك 2026»: سنتك كلها في المزيكا بأغانيك إنت، وبتطلعلك لوحدها آخر السنة",
+      "حمّل ملخص سنتك فيديو بمزيكته، أو ابعت أي مشهد منه لصحابك",
+      "الفيديو بالعرض للكمبيوتر، أو بالطول للموبايل والستوري",
+      "البرنامج بقى يحسب إنت سمعت قد إيه بجد، والحساب ده بيفضل على جهازك",
       "إصلاح مهم: الأغاني الأونلاين كانت ساعات مابتشتغلش لحد ما تقفل البرنامج وتفتحه، واتحلّت",
       "التحميل من يوتيوب بقى يكمّل من غير ما يطلب تسجيل دخول",
       "البحث بقى يسأل تاني لوحده لو الأغاني ماظهرتش من أول مرة",
-      "البرنامج بقى بالإنجليزي كمان: تختاره من الإعدادات",
-      "«على جهازك» فيه بحث، وتقدر تخليه يدوّر في الكمبيوتر كله",
-      "أسهم الرجوع والفتح بقت في الاتجاه الصح"
+      "البرنامج بقى بالإنجليزي كمان: تختاره من الإعدادات"
      ],
      "news_en": [
+      "“Your Dandana 2026”: your whole year in music, with your own songs. It comes up by itself at the end of the year",
+      "Save your year as a video with its music, or send any scene of it to your friends",
+      "The video comes wide for a computer, or tall for a phone and stories",
+      "Dandana now keeps how long you really listened, and that stays on your device",
       "Important fix: online songs sometimes would not play until the app was reopened",
       "YouTube downloads carry on instead of asking for a sign-in",
       "Search asks again by itself when songs don't show up the first time",
-      "Dandana now speaks English: pick it in Settings",
-      "On this device has search, and can look through the whole computer",
-      "Back and open arrows now point the right way"
+      "Dandana now speaks English: pick it in Settings"
      ]
     },
     "ios": {
-     "version": "1.9.1",
+     "version": "1.10.0",
      "sideload": true,
      "news": [
+      "«دندنتك 2026»: سنتك كلها في المزيكا بأغانيك إنت، وبتطلعلك لوحدها آخر السنة",
+      "حمّل ملخص سنتك فيديو بمزيكته، أو ابعت أي مشهد منه لصحابك",
+      "البرنامج بقى يحسب إنت سمعت قد إيه بجد، والحساب ده بيفضل على جهازك",
       "إصلاح مهم: الأغاني الأونلاين كانت ساعات مابتشتغلش لحد ما تقفل البرنامج وتفتحه، واتحلّت",
       "التحميل من يوتيوب بقى يكمّل من غير ما يطلب تسجيل دخول",
       "البحث بقى يسأل تاني لوحده لو الأغاني ماظهرتش من أول مرة",
       "البرنامج بقى بالإنجليزي كمان: تختاره من الإعدادات",
-      "«على جهازك» بقى فيه بحث",
-      "أسهم الرجوع والفتح بقت في الاتجاه الصح"
+      "«على جهازك» بقى فيه بحث"
      ],
      "news_en": [
+      "“Your Dandana 2026”: your whole year in music, with your own songs. It comes up by itself at the end of the year",
+      "Save your year as a video with its music, or send any scene of it to your friends",
+      "Dandana now keeps how long you really listened, and that stays on your device",
       "Important fix: online songs sometimes would not play until the app was reopened",
       "YouTube downloads carry on instead of asking for a sign-in",
       "Search asks again by itself when songs don't show up the first time",
       "Dandana now speaks English: pick it in Settings",
-      "On this device now has search",
-      "Back and open arrows now point the right way"
+      "On this device now has search"
      ],
      "downloads": [
       {
@@ -1011,31 +1018,33 @@
        "label": "آيفون، ملف IPA",
        "file": "Dandana-iphone.ipa",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Phone/releases/latest/download/Dandana-iphone.ipa",
-       "sha256": "13c2ca83b4a4f081b054f015ef8d78357cc53760562e01dae4a34fee6ab0bfd2",
-       "size": 46942806
+       "sha256": "9410442a73e02f5855fa4129e45788daf93e9d0c989b9ec2b34feb1c1a989cfd",
+       "size": 47843766
       }
      ]
     },
     "android": {
-     "version": "1.9.1",
+     "version": "1.10.0",
      "minOS": "8",
      "news": [
+      "«دندنتك 2026»: سنتك كلها في المزيكا بأغانيك إنت، وبتطلعلك لوحدها آخر السنة",
+      "حمّل ملخص سنتك فيديو بمزيكته، أو ابعت أي مشهد منه لصحابك",
+      "البرنامج بقى يحسب إنت سمعت قد إيه بجد، والحساب ده بيفضل على جهازك",
       "إصلاح مهم: الأغاني الأونلاين كانت ساعات مابتشتغلش لحد ما تقفل البرنامج وتفتحه، واتحلّت",
       "الأغاني الطويلة والبودكاست: بتنقل لأي دقيقة وتكمّل على طول",
       "التحميل من يوتيوب بقى يكمّل من غير ما يطلب تسجيل دخول",
       "البحث بقى يسأل تاني لوحده لو الأغاني ماظهرتش من أول مرة",
-      "البرنامج بقى بالإنجليزي كمان: تختاره من الإعدادات",
-      "«على جهازك» بقى فيه بحث",
-      "أسهم الرجوع والفتح بقت في الاتجاه الصح"
+      "البرنامج بقى بالإنجليزي كمان: تختاره من الإعدادات"
      ],
      "news_en": [
+      "“Your Dandana 2026”: your whole year in music, with your own songs. It comes up by itself at the end of the year",
+      "Save your year as a video with its music, or send any scene of it to your friends",
+      "Dandana now keeps how long you really listened, and that stays on your device",
       "Important fix: online songs sometimes would not play until the app was reopened",
       "Long songs and podcasts: jump to any minute and it carries on at once",
       "YouTube downloads carry on instead of asking for a sign-in",
       "Search asks again by itself when songs don't show up the first time",
-      "Dandana now speaks English: pick it in Settings",
-      "On this device now has search",
-      "Back and open arrows now point the right way"
+      "Dandana now speaks English: pick it in Settings"
      ],
      "downloads": [
       {
@@ -1043,8 +1052,8 @@
        "label": "أندرويد 8 أو أحدث",
        "file": "Dandana-android.apk",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Phone/releases/latest/download/Dandana-android.apk",
-       "sha256": "26561ffa31e46270848456dcb338168b53afd4511999a24a960a9eaa842876a6",
-       "size": 97306361
+       "sha256": "d348e1a8562d79840d644629c11f36e1172d0ded9871c2188118e04083e77715",
+       "size": 98096122
       }
      ]
     }
@@ -1125,7 +1134,7 @@
     "mac": {
      "bundle": "com.ahmedsaad.asgrab.alias",
      "app": "Dandana.app",
-     "version": "1.9.1",
+     "version": "1.10.0",
      "minOS": "14.0",
      "downloads": [
       {
@@ -1133,51 +1142,54 @@
        "label": "أي ماك (Apple Silicon و Intel)",
        "file": "Dandana-mac.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Mac/releases/latest/download/Dandana-mac.zip",
-       "sha256": "ceb82a0bf98cf264696c1c66fde64896942a8bbe3a60a2016ef4168c20202707",
-       "size": 77865567
+       "sha256": "867b80d89f7b92be897fb0a2c216ab7b3a9479908bd317a68e19b356bbee9962",
+       "size": 78914761
       }
      ],
      "news": [
+      "«دندنتك 2026»: سنتك كلها في المزيكا بأغانيك إنت، وبتطلعلك لوحدها آخر السنة",
+      "حمّل ملخص سنتك فيديو بمزيكته، أو ابعت أي مشهد منه لصحابك",
+      "الفيديو بالعرض للكمبيوتر، أو بالطول للموبايل والستوري",
+      "البرنامج بقى يحسب إنت سمعت قد إيه بجد، والحساب ده بيفضل على جهازك",
       "إصلاح مهم: الأغاني الأونلاين كانت ساعات مابتشتغلش لحد ما تقفل البرنامج وتفتحه، واتحلّت",
       "التحميل من يوتيوب بقى يكمّل من غير ما يطلب تسجيل دخول",
       "البحث بقى يسأل تاني لوحده لو الأغاني ماظهرتش من أول مرة",
-      "البرنامج بقى بالإنجليزي كمان: تختاره من الإعدادات",
-      "«على جهازك» فيه بحث، وتقدر تخليه يدوّر في الكمبيوتر كله",
-      "أسهم الرجوع والفتح بقت في الاتجاه الصح"
+      "البرنامج بقى بالإنجليزي كمان: تختاره من الإعدادات"
      ],
      "news_en": [
+      "“Your Dandana 2026”: your whole year in music, with your own songs. It comes up by itself at the end of the year",
+      "Save your year as a video with its music, or send any scene of it to your friends",
+      "The video comes wide for a computer, or tall for a phone and stories",
+      "Dandana now keeps how long you really listened, and that stays on your device",
       "Important fix: online songs sometimes would not play until the app was reopened",
       "YouTube downloads carry on instead of asking for a sign-in",
       "Search asks again by itself when songs don't show up the first time",
-      "Dandana now speaks English: pick it in Settings",
-      "On this device has search, and can look through the whole computer",
-      "Back and open arrows now point the right way"
+      "Dandana now speaks English: pick it in Settings"
      ]
     },
     "windows": {
-     "version": "1.9.0",
+     "version": "1.10.0",
      "exe": "AS Grab.exe",
      "installer": true,
-     "rev": 1,
      "news": [
+      "«دندنتك 2026»: سنتك كلها في المزيكا بأغانيك إنت، وبتطلعلك لوحدها آخر السنة",
+      "حمّل ملخص سنتك فيديو بمزيكته، أو ابعت أي مشهد منه لصحابك",
+      "الفيديو بالعرض للكمبيوتر، أو بالطول للموبايل والستوري",
+      "البرنامج بقى يحسب إنت سمعت قد إيه بجد، والحساب ده بيفضل على جهازك",
       "إصلاح مهم: الأغاني كانت ساعات مابتشتغلش خالص، واتحلّت",
       "الأغاني الطويلة والبودكاست: بتنقل لأي دقيقة وتكمّل على طول",
       "لو أغنية مافتحتش، البرنامج بيعدّي للي بعدها لوحده",
-      "التحميل من يوتيوب بقى يكمّل من غير ما يطلب تسجيل دخول",
-      "أغاني الويندوز القديمة (WMA) بقت بتشتغل",
-      "البرنامج بقى بالإنجليزي كمان: تختاره من الإعدادات",
-      "«على جهازك» بيدوّر في كل فولدرات الكمبيوتر ويعرض الأغاني بفولدراتها، وفيه بحث",
-      "أسماء أغاني الكمبيوتر وصورها ومدتها بقت بتظهر صح"
+      "التحميل من يوتيوب بقى يكمّل من غير ما يطلب تسجيل دخول"
      ],
      "news_en": [
+      "“Your Dandana 2026”: your whole year in music, with your own songs. It comes up by itself at the end of the year",
+      "Save your year as a video with its music, or send any scene of it to your friends",
+      "The video comes wide for a computer, or tall for a phone and stories",
+      "Dandana now keeps how long you really listened, and that stays on your device",
       "Important fix: songs sometimes would not play at all",
       "Long songs and podcasts: jump to any minute and it carries on at once",
       "If a song won't open, the next one plays by itself",
-      "YouTube downloads carry on instead of asking for a sign-in",
-      "Windows Media songs (WMA) now play",
-      "Dandana now speaks English: pick it in Settings",
-      "On this device now looks in every folder of the computer, keeps songs in their folders, and has search",
-      "Names, covers and lengths of the songs on your computer now show correctly"
+      "YouTube downloads carry on instead of asking for a sign-in"
      ],
      "downloads": [
       {
@@ -1185,8 +1197,8 @@
        "label": "Windows 64-bit",
        "file": "Dandana-Setup.exe",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Mac/releases/latest/download/Dandana-Setup.exe",
-       "sha256": "c5fa8dc346989db303559e00ebbb9f68e68721cd175b52105c4de33ba5dfcf14",
-       "size": 149006684
+       "sha256": "856c2360cdd95adc75153d094c36ab23542023e51705d4c3aa98df6b34ffe0dd",
+       "size": 149761418
       }
      ]
     }

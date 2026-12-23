@@ -1,0 +1,43 @@
+{
+  "name": "دندنة",
+  "identifier": "com.ahmedsaad.dandana.source",
+  "sourceURL": "https://ahmedsartist-ux.github.io/dandana/ios.json",
+  "subtitle": "دندنة على الآيفون",
+  "website": "https://ahmedsartist-ux.github.io/dandana/iphone/",
+  "iconURL": "https://ahmedsartist-ux.github.io/icons/as-grab.png",
+  "tintColor": "#0E7A50",
+  "apps": [
+    {
+      "name": "دندنة",
+      "bundleIdentifier": "com.ahmedsaad.asgrab",
+      "developerName": "Ahmed Saad",
+      "subtitle": "اسمع وحمّل أي أغنية",
+      "localizedDescription": "دندنة",
+      "iconURL": "https://ahmedsartist-ux.github.io/icons/as-grab.png",
+      "tintColor": "#0E7A50",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "1.10.0",
+          "date": "2026-12-23T11:52:08Z",
+          "localizedDescription": "• «دندنتك 2026»: سنتك كلها في المزيكا بأغانيك إنت، وبتطلعلك لوحدها آخر السنة\n• حمّل ملخص سنتك فيديو بمزيكته، أو ابعت أي مشهد منه لصحابك\n• البرنامج بقى يحسب إنت سمعت قد إيه بجد، والحساب ده بيفضل على جهازك\n• إصلاح مهم: الأغاني الأونلاين كانت ساعات مابتشتغلش لحد ما تقفل البرنامج وتفتحه، واتحلّت\n• التحميل من يوتيوب بقى يكمّل من غير ما يطلب تسجيل دخول\n• البحث بقى يسأل تاني لوحده لو الأغاني ماظهرتش من أول مرة\n• البرنامج بقى بالإنجليزي كمان: تختاره من الإعدادات\n• «على جهازك» بقى فيه بحث",
+          "downloadURL": "https://github.com/ahmedsartist-ux/AS-Grab-Phone/releases/latest/download/Dandana-iphone.ipa",
+          "size": 47843766,
+          "sha256": "9410442a73e02f5855fa4129e45788daf93e9d0c989b9ec2b34feb1c1a989cfd",
+          "minOSVersion": "17.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {
+          "NSPhotoLibraryAddUsageDescription": "دندنة بيحفظ الفيديوهات والصور اللي بتحمّلها في الصور.",
+          "NSPhotoLibraryUsageDescription": "دندنة بيحفظ الفيديوهات والصور اللي بتحمّلها في الصور.",
+          "NSFaceIDUsageDescription": "عشان تفتح الخزنة بوشّك ومحدش غيرك يشوف اللي فيها."
+        }
+      }
+    }
+  ],
+  "news": []
+}

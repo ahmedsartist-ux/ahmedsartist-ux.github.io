@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>دندنة على الآيفون</title>
+<meta name="description" content="تسطيب دندنة وتحديثها من الآيفون نفسه، من غير كمبيوتر.">
+<link rel="icon" href="../../icons/as-grab.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;display=swap">
+<style>
+  :root{--bg:#F6F1E7;--card:#FFFDF8;--ink:#1D1A15;--soft:#6A6255;--line:#E6DDCB;--brand:#0E7A50;color-scheme:light dark}
+  @media (prefers-color-scheme:dark){:root{--bg:#0F0F10;--card:#19191B;--ink:#F4F3EF;--soft:#A3A19B;--line:#2A2A2D;--brand:#3CE6A0}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.85 "IBM Plex Sans Arabic","Geeza Pro",Tahoma,system-ui,sans-serif}
+  main{max-width:640px;margin:0 auto;padding:36px 20px 72px}
+  header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  header img{width:58px;height:58px;border-radius:14px}
+  h1{font-size:27px;line-height:1.35;margin:0}
+  h2{font-size:20px;margin:38px 0 4px}
+  p{margin:8px 0}
+  a{color:var(--brand)}
+  a:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:4px}
+  .soft{color:var(--soft);font-size:15px}
+  .btn{display:block;text-align:center;background:var(--ink);color:var(--bg);border-radius:999px;padding:13px 24px;font-weight:700;text-decoration:none;margin:12px 0 4px}
+  .btn.second{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+  ol{list-style:none;margin:14px 0 0;padding:0;counter-reset:n}
+  ol>li{counter-increment:n;position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 62px 16px 18px;margin:10px 0}
+  ol>li::before{content:counter(n);position:absolute;right:16px;top:17px;width:30px;height:30px;border-radius:50%;background:var(--brand);color:var(--bg);font-weight:700;line-height:30px;text-align:center}
+  li b{display:block}
+  code{display:block;direction:ltr;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:10px 0 2px;font:500 13.5px/1.6 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+  bdi{unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<main>
+<header><img src="../../icons/as-grab.png" alt="" width="58" height="58"><h1>دندنة على الآيفون</h1></header>
+<p>مرة واحدة تجهّز الآيفون، وبعدها كل تحديث بيوصلك جوه دندنة: تدوس <b>حدّث دلوقتي</b> وتأكّد. مجاني، ومن غير كمبيوتر على <bdi>iOS 27</bdi> أو أحدث.</p>
+
+<h2>عندك <bdi>SideStore</bdi>؟</h2>
+<a class="btn" href="sidestore://install?url=https%3A%2F%2Fgithub.com%2Fahmedsartist-ux%2FAS-Grab-Phone%2Freleases%2Flatest%2Fdownload%2FDandana-iphone.ipa">نزّل دندنة أو حدّثها</a>
+<a class="btn second" href="sidestore://source?url=https%3A%2F%2Fahmedsartist-ux.github.io%2Fdandana%2Fios.json">ضيف دندنة لمصادر SideStore</a>
+<p class="soft">لو سألك عن اسم التطبيق (AppID) سيبه زي ما هو ودوس Confirm، عشان التحديث يركب فوق نسختك.</p>
+
+<h2>أول مرة، من الآيفون نفسه</h2>
+<p class="soft">محتاج <bdi>iOS 27</bdi> أو أحدث، وواي فاي، و<bdi>Apple ID</bdi> مجاني. بتتعمل مرة واحدة.</p>
+<ol>
+<li><b>نزّل برنامجين مجانيين من App Store</b><bdi>a-Shell mini</bdi> و<bdi>LocalDevVPN</bdi>. افتح <bdi>LocalDevVPN</bdi> ودوس Connect.</li>
+<li><b>شغّل وضع المطوّر</b>الإعدادات ← الخصوصية والأمان ← وضع المطوّر، والآيفون هيعمل ريستارت. لو مش ظاهر، كمّل الخطوة اللي بعدها وهيظهر.</li>
+<li><b>افتح <bdi>a-Shell mini</bdi> والصق السطر ده</b>ودوس Return، ولما يطلب الشبكة المحلية دوس سماح.<code>curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/main/ashell/install.sh | sh</code></li>
+<li><b>ثبّت <bdi>SideInstaller</bdi></b>اختاره من صفحة Install ودوس Install، وسجّل بالـ <bdi>Apple ID</bdi> لما يطلبه.</li>
+<li><b>من جوه <bdi>SideInstaller</bdi> دوس Install SideStore</b>وسجّل بنفس الـ <bdi>Apple ID</bdi>. لو البرنامج مش راضي يفتح: الإعدادات ← عام ← VPN وإدارة الأجهزة ← ثقة.</li>
+<li><b>ارجع هنا ودوس «نزّل دندنة»</b>من فوق، وفعّلها بالكود زي العادي.</li>
+</ol>
+<p class="soft">الخطوات الأصلية بالإنجليزي في <a href="https://sideinstaller.net" rel="noopener">sideinstaller.net</a>.</p>
+
+<h2>قبل ما تبدأ</h2>
+<p><b>لو دندنة عندك على الآيفون من قبل كده:</b> سجّل بنفس الـ <bdi>Apple ID</bdi> اللي متسطّبة بيه، وما تمسحش القديمة غير لما تتأكد إن الجديدة فيها كل حاجتك. ولو طلبت تفعيل، ابعتلنا.</p>
+<p><bdi>SideStore</bdi> و<bdi>SideInstaller</bdi> برامج مجانية مفتوحة المصدر من ناس تانية، مش بتاعتنا ولا بتاعة Apple، وبيستخدموا الـ <bdi>Apple ID</bdi> بتاعك عشان Apple تسمح بالتسطيب. لو أول مرة، الأحسن تعمل <bdi>Apple ID</bdi> تاني مخصوص للموضوع ده.</p>
+<p>Apple بتدّي النسخة 7 أيام في الحساب المجاني. <bdi>SideStore</bdi> بيجدّدها من على الآيفون: افتحه كل كام يوم و<bdi>LocalDevVPN</bdi> شغال. لو الأيام خلصت، دندنة مش هتفتح لحد ما تتجدّد، ومكتبتك مش بتتمسح.</p>
+
+<h2>الآيفون أقدم من <bdi>iOS 27</bdi>؟</h2>
+<p>محتاج كمبيوتر مرة واحدة. الخطوات في <a href="../../#/get/as-grab">صفحة التحميل</a>.</p>
+<p class="soft">وقفت في خطوة؟ ابعتلنا على واتساب <a href="https://wa.me/201019752501" dir="ltr">01019752501</a></p>
+</main>
+</body>
+</html>
