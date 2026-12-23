@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-23T05:47:17Z",
+ "updated": "2026-12-23T06:43:55Z",
  "seller": {
   "nameAr": "م. أحمد سعد",
   "nameEn": "Eng. Ahmed Saad",
@@ -957,7 +957,7 @@
     "mac": {
      "bundle": "com.ahmedsaad.asgrab",
      "app": "Dandana.app",
-     "version": "1.9.0",
+     "version": "1.9.1",
      "minOS": "14.0",
      "downloads": [
       {
@@ -965,30 +965,42 @@
        "label": "أي ماك (Apple Silicon و Intel)",
        "file": "Dandana-mac.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Mac/releases/latest/download/Dandana-mac.zip",
-       "sha256": "9a1a80a7d853430d6758da0f5bd91f49b6a466a7fb4fa13fe77311b2a81000b7",
-       "size": 77859824
+       "sha256": "ceb82a0bf98cf264696c1c66fde64896942a8bbe3a60a2016ef4168c20202707",
+       "size": 77865567
       }
      ],
      "news": [
+      "إصلاح مهم: الأغاني الأونلاين كانت ساعات مابتشتغلش لحد ما تقفل البرنامج وتفتحه، واتحلّت",
+      "التحميل من يوتيوب بقى يكمّل من غير ما يطلب تسجيل دخول",
+      "البحث بقى يسأل تاني لوحده لو الأغاني ماظهرتش من أول مرة",
       "البرنامج بقى بالإنجليزي كمان: تختاره من الإعدادات",
       "«على جهازك» فيه بحث، وتقدر تخليه يدوّر في الكمبيوتر كله",
       "أسهم الرجوع والفتح بقت في الاتجاه الصح"
      ],
      "news_en": [
+      "Important fix: online songs sometimes would not play until the app was reopened",
+      "YouTube downloads carry on instead of asking for a sign-in",
+      "Search asks again by itself when songs don't show up the first time",
       "Dandana now speaks English: pick it in Settings",
       "On this device has search, and can look through the whole computer",
       "Back and open arrows now point the right way"
      ]
     },
     "ios": {
-     "version": "1.9.0",
+     "version": "1.9.1",
      "sideload": true,
      "news": [
+      "إصلاح مهم: الأغاني الأونلاين كانت ساعات مابتشتغلش لحد ما تقفل البرنامج وتفتحه، واتحلّت",
+      "التحميل من يوتيوب بقى يكمّل من غير ما يطلب تسجيل دخول",
+      "البحث بقى يسأل تاني لوحده لو الأغاني ماظهرتش من أول مرة",
       "البرنامج بقى بالإنجليزي كمان: تختاره من الإعدادات",
       "«على جهازك» بقى فيه بحث",
       "أسهم الرجوع والفتح بقت في الاتجاه الصح"
      ],
      "news_en": [
+      "Important fix: online songs sometimes would not play until the app was reopened",
+      "YouTube downloads carry on instead of asking for a sign-in",
+      "Search asks again by itself when songs don't show up the first time",
       "Dandana now speaks English: pick it in Settings",
       "On this device now has search",
       "Back and open arrows now point the right way"
@@ -999,20 +1011,28 @@
        "label": "آيفون، ملف IPA",
        "file": "Dandana-iphone.ipa",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Phone/releases/latest/download/Dandana-iphone.ipa",
-       "sha256": "f438c77ad21f14db8dd8de4005d756399d9ac318cee00b550b47829c8c985948",
-       "size": 46936942
+       "sha256": "13c2ca83b4a4f081b054f015ef8d78357cc53760562e01dae4a34fee6ab0bfd2",
+       "size": 46942806
       }
      ]
     },
     "android": {
-     "version": "1.9.0",
+     "version": "1.9.1",
      "minOS": "8",
      "news": [
+      "إصلاح مهم: الأغاني الأونلاين كانت ساعات مابتشتغلش لحد ما تقفل البرنامج وتفتحه، واتحلّت",
+      "الأغاني الطويلة والبودكاست: بتنقل لأي دقيقة وتكمّل على طول",
+      "التحميل من يوتيوب بقى يكمّل من غير ما يطلب تسجيل دخول",
+      "البحث بقى يسأل تاني لوحده لو الأغاني ماظهرتش من أول مرة",
       "البرنامج بقى بالإنجليزي كمان: تختاره من الإعدادات",
       "«على جهازك» بقى فيه بحث",
       "أسهم الرجوع والفتح بقت في الاتجاه الصح"
      ],
      "news_en": [
+      "Important fix: online songs sometimes would not play until the app was reopened",
+      "Long songs and podcasts: jump to any minute and it carries on at once",
+      "YouTube downloads carry on instead of asking for a sign-in",
+      "Search asks again by itself when songs don't show up the first time",
       "Dandana now speaks English: pick it in Settings",
       "On this device now has search",
       "Back and open arrows now point the right way"
@@ -1023,8 +1043,8 @@
        "label": "أندرويد 8 أو أحدث",
        "file": "Dandana-android.apk",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Phone/releases/latest/download/Dandana-android.apk",
-       "sha256": "a9051eb7c0afbcf0532b9f078bb8e6cfeb2b0b2bb83da40750dffd643bd2d0b9",
-       "size": 97300801
+       "sha256": "26561ffa31e46270848456dcb338168b53afd4511999a24a960a9eaa842876a6",
+       "size": 97306361
       }
      ]
     }
@@ -1105,7 +1125,7 @@
     "mac": {
      "bundle": "com.ahmedsaad.asgrab.alias",
      "app": "Dandana.app",
-     "version": "1.9.0",
+     "version": "1.9.1",
      "minOS": "14.0",
      "downloads": [
       {
@@ -1113,16 +1133,22 @@
        "label": "أي ماك (Apple Silicon و Intel)",
        "file": "Dandana-mac.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Mac/releases/latest/download/Dandana-mac.zip",
-       "sha256": "9a1a80a7d853430d6758da0f5bd91f49b6a466a7fb4fa13fe77311b2a81000b7",
-       "size": 77859824
+       "sha256": "ceb82a0bf98cf264696c1c66fde64896942a8bbe3a60a2016ef4168c20202707",
+       "size": 77865567
       }
      ],
      "news": [
+      "إصلاح مهم: الأغاني الأونلاين كانت ساعات مابتشتغلش لحد ما تقفل البرنامج وتفتحه، واتحلّت",
+      "التحميل من يوتيوب بقى يكمّل من غير ما يطلب تسجيل دخول",
+      "البحث بقى يسأل تاني لوحده لو الأغاني ماظهرتش من أول مرة",
       "البرنامج بقى بالإنجليزي كمان: تختاره من الإعدادات",
       "«على جهازك» فيه بحث، وتقدر تخليه يدوّر في الكمبيوتر كله",
       "أسهم الرجوع والفتح بقت في الاتجاه الصح"
      ],
      "news_en": [
+      "Important fix: online songs sometimes would not play until the app was reopened",
+      "YouTube downloads carry on instead of asking for a sign-in",
+      "Search asks again by itself when songs don't show up the first time",
       "Dandana now speaks English: pick it in Settings",
       "On this device has search, and can look through the whole computer",
       "Back and open arrows now point the right way"
