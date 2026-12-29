@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-25T04:29:22Z",
+ "updated": "2026-12-29T20:56:33Z",
  "seller": {
   "nameAr": "م. أحمد سعد",
   "nameEn": "Eng. Ahmed Saad",
@@ -1057,6 +1057,145 @@
     }
    },
    "icon": "icons/as-grab.png"
+  },
+  {
+   "id": "as-grab-dl",
+   "name": "AS Grab",
+   "category": "media",
+   "repo": "AS-Grab-Downloader",
+   "tagline": "الصق أي لينك وحمّل: فيديو أو أغنية أو صورة، بالجودة اللي تختارها.",
+   "about": "برنامج تحميل بس، بسيط وسريع: الصق اللينك وهتلاقي كل الجودات والصيغ قدامك في ثانية. وكل اللي حمّلته في مكتبة جوه البرنامج بمشغّلها. لو عايز تسمع أغاني أونلاين من غير تحميل، ده برنامج تاني اسمه «دندنة».",
+   "features": [
+    "يوتيوب وفيسبوك وإنستجرام وتيك توك وأكتر من ١٠٠٠ موقع",
+    "كل الجودات لحد 4K، أو صوت بس MP3 وM4A وFLAC",
+    "بلاي ليست أو قناة كاملة، وقص جزء، وترجمة، وشيل الإعلانات",
+    "مكتبة لكل اللي حمّلته بمشغّلها، وبلاي ليستات، وكلمات الأغاني",
+    "متصفح من غير إعلانات بيلقط أي فيديو في الصفحة، وخزنة متشفّرة",
+    "عنابي أو كريمي، على الويندوز والماك والآيفون والأندرويد"
+   ],
+   "shots": [
+    "shots/as-grab-dl-1.jpg",
+    "shots/as-grab-dl-2.jpg"
+   ],
+   "activation": "control",
+   "platforms": {
+    "windows": {
+     "version": "2.0.0",
+     "exe": "ASGrab.exe",
+     "installer": true,
+     "news": [
+      "AS Grab رجع برنامج لوحده بشكله القديم: الصق اللينك واختار الجودة",
+      "التحميل من يوتيوب بقى أسرع ومن غير ما يطلب تسجيل دخول",
+      "في التحميلات: «وقّف الكل» و«كمّل الكل»، والمجدول تقدر تبدأه دلوقتي",
+      "المتصفح اللي جوه البرنامج بقى من غير إعلانات، والفيديو بيملا الشاشة",
+      "التحديثات بتجيلك جوه البرنامج نفسه، ولو «مش دلوقتي» تلاقيها في الإعدادات"
+     ],
+     "news_en": [
+      "AS Grab is a program of its own again, with its original look: paste a link, pick the quality",
+      "Downloads from YouTube are faster and don't ask you to sign in",
+      "In Downloads: pause all, resume all, and start a scheduled one now",
+      "The built-in browser has no ads, and videos fill the screen",
+      "Updates show inside the app itself; choose “Not now” and they wait in Settings"
+     ],
+     "downloads": [
+      {
+       "arch": "x64",
+       "label": "Windows 64-bit",
+       "file": "AS-Grab-Setup.exe",
+       "url": "https://github.com/ahmedsartist-ux/AS-Grab-Downloader/releases/latest/download/AS-Grab-Setup.exe",
+       "sha256": "d43d4c8974012df6434bf589af4fb21bbe0a5e4c837beeb601fade79c54a2163",
+       "size": 148349046
+      }
+     ]
+    },
+    "mac": {
+     "bundle": "com.ahmedsaad.asgrabdl",
+     "app": "AS Grab.app",
+     "version": "2.0.0",
+     "minOS": "14.0",
+     "downloads": [
+      {
+       "arch": "universal",
+       "label": "أي ماك (Apple Silicon و Intel)",
+       "file": "AS-Grab-mac.zip",
+       "url": "https://github.com/ahmedsartist-ux/AS-Grab-Downloader/releases/latest/download/AS-Grab-mac.zip",
+       "sha256": "509e3e7985affabd1dd215f1e6b14d0c9efb2a7942d0f09e68cc1f13b35ab45c",
+       "size": 75375764
+      }
+     ],
+     "news": [
+      "AS Grab رجع برنامج لوحده بشكله القديم: الصق اللينك واختار الجودة",
+      "التحميل من يوتيوب بقى أسرع ومن غير ما يطلب تسجيل دخول",
+      "في التحميلات: «وقّف الكل» و«كمّل الكل»، والمجدول تقدر تبدأه دلوقتي",
+      "المتصفح اللي جوه البرنامج بقى من غير إعلانات، والفيديو بيملا الشاشة",
+      "التحديثات بتجيلك جوه البرنامج نفسه، ولو «مش دلوقتي» تلاقيها في الإعدادات"
+     ],
+     "news_en": [
+      "AS Grab is a program of its own again, with its original look: paste a link, pick the quality",
+      "Downloads from YouTube are faster and don't ask you to sign in",
+      "In Downloads: pause all, resume all, and start a scheduled one now",
+      "The built-in browser has no ads, and videos fill the screen",
+      "Updates show inside the app itself; choose “Not now” and they wait in Settings"
+     ]
+    },
+    "ios": {
+     "version": "2.0.0",
+     "sideload": true,
+     "news": [
+      "AS Grab رجع برنامج لوحده بشكله القديم: الصق اللينك واختار الجودة",
+      "التحميل من يوتيوب بقى أسرع ومن غير ما يطلب تسجيل دخول",
+      "في التحميلات: «وقّف الكل» و«كمّل الكل»، والمجدول تقدر تبدأه دلوقتي",
+      "المتصفح اللي جوه البرنامج بقى من غير إعلانات، والفيديو بيملا الشاشة",
+      "التحديثات بتجيلك جوه البرنامج نفسه، ولو «مش دلوقتي» تلاقيها في الإعدادات"
+     ],
+     "news_en": [
+      "AS Grab is a program of its own again, with its original look: paste a link, pick the quality",
+      "Downloads from YouTube are faster and don't ask you to sign in",
+      "In Downloads: pause all, resume all, and start a scheduled one now",
+      "The built-in browser has no ads, and videos fill the screen",
+      "Updates show inside the app itself; choose “Not now” and they wait in Settings"
+     ],
+     "downloads": [
+      {
+       "arch": "universal",
+       "label": "آيفون، ملف IPA",
+       "file": "AS-Grab-iphone.ipa",
+       "url": "https://github.com/ahmedsartist-ux/AS-Grab-Downloader/releases/latest/download/AS-Grab-iphone.ipa",
+       "sha256": "225c99dc728f048f23179912cd790ab5c6c8d8b1d2d0f2e0862760a6d82f58d2",
+       "size": 45639556
+      }
+     ]
+    },
+    "android": {
+     "version": "2.0.0",
+     "minOS": "8",
+     "news": [
+      "AS Grab رجع برنامج لوحده بشكله القديم: الصق اللينك واختار الجودة",
+      "التحميل من يوتيوب بقى أسرع ومن غير ما يطلب تسجيل دخول",
+      "في التحميلات: «وقّف الكل» و«كمّل الكل»، والمجدول تقدر تبدأه دلوقتي",
+      "المتصفح اللي جوه البرنامج بقى من غير إعلانات، والفيديو بيملا الشاشة",
+      "التحديثات بتجيلك جوه البرنامج نفسه، ولو «مش دلوقتي» تلاقيها في الإعدادات"
+     ],
+     "news_en": [
+      "AS Grab is a program of its own again, with its original look: paste a link, pick the quality",
+      "Downloads from YouTube are faster and don't ask you to sign in",
+      "In Downloads: pause all, resume all, and start a scheduled one now",
+      "The built-in browser has no ads, and videos fill the screen",
+      "Updates show inside the app itself; choose “Not now” and they wait in Settings"
+     ],
+     "downloads": [
+      {
+       "arch": "universal",
+       "label": "أندرويد 8 أو أحدث",
+       "file": "AS-Grab-android.apk",
+       "url": "https://github.com/ahmedsartist-ux/AS-Grab-Downloader/releases/latest/download/AS-Grab-android.apk",
+       "sha256": "064b31838f95b380a8217c6cb60247922972e76566a2d4324b3c580c8d2c8119",
+       "size": 97047584
+      }
+     ]
+    }
+   },
+   "icon": "icons/as-grab-dl.png"
   },
   {
    "id": "as-shield",

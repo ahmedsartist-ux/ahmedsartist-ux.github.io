@@ -409,6 +409,9 @@
 
   const iosBuild = (a) => (a.platforms.ios && Array.isArray(a.platforms.ios.downloads) && a.platforms.ios.downloads.length ? a.platforms.ios : null);
 
+  /** Programs with a page of their own for iOS 27 and later: install and update from the phone itself, no computer. */
+  const PHONE_PAGE = { "as-grab": "./dandana/iphone/", "as-grab-dl": "./asgrab/iphone/" };
+
   /** iPhone without the App Store: the IPA goes on through Sideloadly with the customer's own (free) Apple ID. */
   function iosSteps(a) {
     if (!iosBuild(a) || native) return null;
@@ -416,6 +419,7 @@
     const li = (b, ...rest) => h("li", {}, h("span", {}, h("b", { text: b }), ...rest));
     return h("section", { class: "block", "aria-labelledby": id }, h("h2", { id, text: "التثبيت على الآيفون" }),
       h("p", { class: "about", text: "البرنامج مش على App Store، فبيتسطّب من الكمبيوتر (ويندوز أو ماك) ببرنامج مجاني اسمه Sideloadly، بالـ Apple ID بتاعك. بياخد 5 دقايق أول مرة." }),
+      PHONE_PAGE[a.id] ? h("p", { class: "about" }, "عندك iOS 27 أو أحدث؟ تقدر تسطّبه وتحدّثه من الآيفون نفسه من غير كمبيوتر: ", h("a", { href: PHONE_PAGE[a.id], text: "الخطوات هنا" }), ".") : null,
       h("ol", { class: "install" },
         li("على الآيفون، شغّل وضع المطوّر: ", "الإعدادات ← الخصوصية والأمان ← Developer Mode ← شغّله، والآيفون هيعيد التشغيل ويسألك تأكّد."),
         li("على الكمبيوتر: ", "نزّل Sideloadly من ", h("a", { href: "https://sideloadly.io", target: "_blank", rel: "noopener", text: "sideloadly.io" }),
@@ -436,8 +440,12 @@
     const steps = native ? [
       h("li", {}, h("span", {}, h("b", { text: "ثبّته من هنا: " }), "دوس «تثبيت» فوق، وهيتعمل له اختصار في قايمة Start وعلى سطح المكتب.")),
     ] : [
-      h("li", {}, h("span", {}, h("b", { text: "الأسهل: من AS Store للويندوز. " }), "بيثبّت البرنامج ويعمل له اختصار في قايمة Start وعلى سطح المكتب، ويحدّثه لوحده.")),
-      h("li", {}, h("span", {}, h("b", { text: "أو نزّل الملف " }), "وفك الضغط (كليك يمين ← Extract All)، وافتح ", h("span", { class: "ltr", text: w.exe }), " من الفولدر.")),
+      ...(w.installer === true ? [
+        h("li", {}, h("span", {}, h("b", { text: "نزّل الملف وافتحه: " }), "ده برنامج التسطيب. دوس «تنصيب»، وهتلاقي البرنامج في قايمة Start وعلى سطح المكتب.")),
+      ] : [
+        h("li", {}, h("span", {}, h("b", { text: "الأسهل: من AS Store للويندوز. " }), "بيثبّت البرنامج ويعمل له اختصار في قايمة Start وعلى سطح المكتب، ويحدّثه لوحده.")),
+        h("li", {}, h("span", {}, h("b", { text: "أو نزّل الملف " }), "وفك الضغط (كليك يمين ← Extract All)، وافتح ", h("span", { class: "ltr", text: w.exe }), " من الفولدر.")),
+      ]),
       h("li", {}, h("span", {}, h("b", { text: "أول مرة: " }), "لو ظهرت رسالة Windows protected your PC، دوس More info ← Run anyway.")),
     ];
     steps.push(h("li", {}, h("span", {}, h("b", { text: "فعّل: " }), "اكتب اسمك ورقمك جوّه البرنامج ودوس «اطلب التفعيل على واتساب». أول ما يتفعّل بيفتح لوحده.")));
@@ -516,7 +524,7 @@
   }
 
   const PICK = {
-    windows: { name: "ويندوز", note: () => "ويندوز 10 و11، 64 بت", after: (a) => `فك الضغط (كليك يمين ← Extract All) وافتح ${(winBuild(a) && winBuild(a).exe) || a.name + ".exe"}. لو ظهرت Windows protected your PC دوس More info ← Run anyway.` },
+    windows: { name: "ويندوز", note: () => "ويندوز 10 و11، 64 بت", after: (a) => (winBuild(a) && winBuild(a).installer === true ? "افتح الملف اللي نزل ودوس «تنصيب»، وهتلاقي البرنامج في قايمة Start وعلى سطح المكتب." : `فك الضغط (كليك يمين ← Extract All) وافتح ${(winBuild(a) && winBuild(a).exe) || a.name + ".exe"}.`) + " لو ظهرت Windows protected your PC دوس More info ← Run anyway." },
     mac: { name: "ماك", note: (d) => d.label || "", after: "افتح الملف واسحب البرنامج لفولدر Applications. أول مرة لو الماك قال إنه مش عارف المطوّر: الإعدادات ← الخصوصية والأمان ← «افتح على أي حال»." },
     ios: { name: "آيفون", note: () => "ملف IPA، بيتسطّب بـ Sideloadly من الكمبيوتر", after: "شغّل Developer Mode على الآيفون، ووصّله بالكمبيوتر وافتح Sideloadly واسحب الملف عليه واكتب الـ Apple ID بتاعك. بعد التثبيت: الإعدادات ← عام ← VPN وإدارة الجهاز ← Trust. الخطوات كاملة في صفحة البرنامج." },
     android: { name: "أندرويد", note: (d) => d.label || "أندرويد 8 أو أحدث", after: "افتح الملف من الإشعارات. لو قالك التثبيت مش مسموح: فعّل «السماح من هذا المصدر» وارجع اضغط تثبيت." },

@@ -1,0 +1,43 @@
+{
+  "name": "AS Grab",
+  "identifier": "com.ahmedsaad.asgrabdl.source",
+  "sourceURL": "https://ahmedsartist-ux.github.io/asgrab/ios.json",
+  "subtitle": "AS Grab على الآيفون",
+  "website": "https://ahmedsartist-ux.github.io/asgrab/iphone/",
+  "iconURL": "https://ahmedsartist-ux.github.io/icons/as-grab-dl.png",
+  "tintColor": "#6B0F1A",
+  "apps": [
+    {
+      "name": "AS Grab",
+      "bundleIdentifier": "com.ahmedsaad.asgrabdl",
+      "developerName": "Ahmed Saad",
+      "subtitle": "الصق أي لينك وحمّل",
+      "localizedDescription": "AS Grab",
+      "iconURL": "https://ahmedsartist-ux.github.io/icons/as-grab-dl.png",
+      "tintColor": "#6B0F1A",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-29T20:32:36Z",
+          "localizedDescription": "• AS Grab رجع برنامج لوحده بشكله القديم: الصق اللينك واختار الجودة\n• التحميل من يوتيوب بقى أسرع ومن غير ما يطلب تسجيل دخول\n• في التحميلات: «وقّف الكل» و«كمّل الكل»، والمجدول تقدر تبدأه دلوقتي\n• المتصفح اللي جوه البرنامج بقى من غير إعلانات، والفيديو بيملا الشاشة\n• التحديثات بتجيلك جوه البرنامج نفسه، ولو «مش دلوقتي» تلاقيها في الإعدادات",
+          "downloadURL": "https://github.com/ahmedsartist-ux/AS-Grab-Downloader/releases/latest/download/AS-Grab-iphone.ipa",
+          "size": 45639556,
+          "sha256": "225c99dc728f048f23179912cd790ab5c6c8d8b1d2d0f2e0862760a6d82f58d2",
+          "minOSVersion": "17.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {
+          "NSPhotoLibraryAddUsageDescription": "AS Grab بيحفظ الفيديوهات والصور اللي بتحمّلها في الصور.",
+          "NSPhotoLibraryUsageDescription": "AS Grab بيحفظ الفيديوهات والصور اللي بتحمّلها في الصور.",
+          "NSFaceIDUsageDescription": "عشان تفتح الخزنة بوشّك ومحدش غيرك يشوف اللي فيها."
+        }
+      }
+    }
+  ],
+  "news": []
+}
