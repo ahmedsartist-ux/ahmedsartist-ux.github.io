@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-31T01:28:13Z",
+ "updated": "2026-12-31T18:28:39Z",
  "seller": {
   "nameAr": "م. أحمد سعد",
   "nameEn": "Eng. Ahmed Saad",
@@ -986,28 +986,28 @@
    "activation": "control",
    "platforms": {
     "windows": {
-     "version": "1.11.0",
+     "version": "1.12.0",
      "exe": "AS Grab.exe",
      "installer": true,
      "news": [
-      "التحديث بقى يجيلك جوه البرنامج نفسه، ولو «مش دلوقتي» تلاقيه في الإعدادات",
-      "زرار «الصق اللينك وحمّل» رجع يقرا اللينك اللي نسخته على طول",
-      "البحث بقى فوق في الصفحة الرئيسية على طول",
-      "شغّل أي أغنية من مكتبتك بعد اللي شغالة، والـ⋯ بقت جنب الفيديوهات والصور كمان",
-      "في التحميلات: «وقّف الكل» و«كمّل الكل»، والمجدول تقدر تبدأه دلوقتي",
-      "لو اخترت الحفظ في «الخزنة» من غير رمز، بيخليك تعمله الأول",
-      "اللينك اللي نسخته بيظهر في صفحة «حمّل» بس، من غير ما يقطع عليك المزيكا",
-      "«دندنتك 2026»: سنتك كلها في المزيكا بأغانيك إنت، وبتطلعلك لوحدها آخر السنة"
+      "زرار «الفيديو» على الغلاف: فيديو الأغنية بيفتح مكان الصورة في لحظة والصوت ما بيقطعش، ودوسة تانية ترجّع الغلاف",
+      "الكلمات مع الفيديو: الفيديو شغال وكلمات الأغنية ماشية معاه بالظبط، جنبه أو تحته أو ملء الشاشة",
+      "بكرة الماوس فوق المشغّل بتعلّي الصوت وتوطّيه، وبيظهرلك الصوت بقى كام",
+      "Pin: ثبّت الفيديو في شباك صغير فوق أي برنامج تاني، كبّره وصغّره وحرّكه، وهو بيكمّل من أغنية للي بعدها",
+      "جودة الفيديو من 240p لحد أعلى جودة على يوتيوب، والسرعة من 0.5x لحد 2x",
+      "اختار فنانينك بصورهم، والترشيحات والأغاني اللي بتشتغل لوحدها هتبقى على ذوقك",
+      "اللي سمعته، والأكتر تكراراً، ودندنتك، وفنانينك بقوا زي بعض على كل أجهزتك بحساب جوجل",
+      "أي أغنية تدوس عليها ♡ بتلاقيها في «المفضلة»، متحمّلة أو لأ"
      ],
      "news_en": [
-      "Updates now show inside the app itself; choose “Not now” and it waits in Settings",
-      "“Paste the link and download” reads the link you copied again",
-      "Search is now right at the top of Home",
-      "Play any song from your library next, and videos and photos have the ⋯ menu too",
-      "In Downloads: pause all, resume all, and start a scheduled one now",
-      "Choosing the Vault without a PIN now lets you make one first",
-      "A copied link shows only on the Download page, never over your music",
-      "“Your Dandana 2026”: your whole year in music, with your own songs. It comes up by itself at the end of the year"
+      "The Video button on the cover: the song's video opens in its place in a moment without a break in the sound, and another tap brings the cover back",
+      "Words with the video: the song's words follow it exactly, beside it, under it or on the whole screen",
+      "The mouse wheel over the player turns the sound up and down, and shows how loud it is",
+      "Pin: the video in a small window on top of any other app. Move it, resize it, and it goes on from song to song",
+      "Video quality from 240p to the best YouTube has, and speed from 0.5x to 2x",
+      "Choose your artists by their faces: suggestions and what plays by itself follow your taste",
+      "What you heard, most replayed, your recap and your artists are now the same on all your devices with your Google account",
+      "Every song you ♡ is in Favorites, downloaded or not"
      ],
      "downloads": [
       {
@@ -1015,15 +1015,15 @@
        "label": "Windows 64-bit",
        "file": "Dandana-Setup.exe",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Mac/releases/latest/download/Dandana-Setup.exe",
-       "sha256": "a826b659bcce2f259957226f2a1639019d8214670c78fce5eb0a0171a2fcd1f0",
-       "size": 149661350
+       "sha256": "b9a83432c10bc03d3175929b89e76a5f8e6688ea5096209598e8e4297128be92",
+       "size": 149776911
       }
      ]
     },
     "mac": {
      "bundle": "com.ahmedsaad.asgrab",
      "app": "Dandana.app",
-     "version": "1.11.0",
+     "version": "1.12.0",
      "minOS": "14.0",
      "downloads": [
       {
@@ -1031,53 +1031,53 @@
        "label": "أي ماك (Apple Silicon و Intel)",
        "file": "Dandana-mac.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Mac/releases/latest/download/Dandana-mac.zip",
-       "sha256": "f631e7431946ce1c8105e45ee2abfac71d03c36e8a4b6230a2cd823c9d1a4ef2",
-       "size": 79269383
+       "sha256": "56f0b9e6e5273b1fe185d4281b8ef3356663e797e0c3cd38d9d4ca13728fc2a7",
+       "size": 80359343
       }
      ],
      "news": [
-      "التحديث بقى يجيلك جوه البرنامج نفسه، ولو «مش دلوقتي» تلاقيه في الإعدادات",
-      "البحث بقى فوق في الصفحة الرئيسية على طول",
-      "دوّر في مكتبتك، وغيّر اسم أي أغنية، وكل الاختيارات في الـ⋯ اللي جنبها",
-      "في التحميلات: «وقّف الكل» و«كمّل الكل»، والمجدول تقدر تبدأه دلوقتي",
-      "كل زرار وكل اختيار بقى يستجيب من أي مكان تدوس عليه فيه",
-      "اللينك اللي نسخته بيظهر في صفحة «حمّل» بس، من غير ما يقطع عليك المزيكا",
-      "قبل ما أي ملف يتمسح من مكتبتك بيسألك الأول",
-      "«دندنتك 2026»: سنتك كلها في المزيكا بأغانيك إنت، وبتطلعلك لوحدها آخر السنة"
+      "زرار «الفيديو» على الغلاف: فيديو الأغنية بيفتح مكان الصورة في لحظة والصوت ما بيقطعش، ودوسة تانية ترجّع الغلاف",
+      "الكلمات مع الفيديو: الفيديو شغال وكلمات الأغنية ماشية معاه بالظبط، جنبه أو تحته أو ملء الشاشة",
+      "بكرة الماوس فوق المشغّل بتعلّي الصوت وتوطّيه، وبيظهرلك الصوت بقى كام",
+      "Pin: ثبّت الفيديو في شباك صغير فوق أي برنامج تاني، كبّره وصغّره وحرّكه، وهو بيكمّل من أغنية للي بعدها",
+      "جودة الفيديو من 240p لحد أعلى جودة على يوتيوب، والسرعة من 0.5x لحد 2x",
+      "اختار فنانينك بصورهم، والترشيحات والأغاني اللي بتشتغل لوحدها هتبقى على ذوقك",
+      "اللي سمعته، والأكتر تكراراً، ودندنتك، وفنانينك بقوا زي بعض على كل أجهزتك بحساب جوجل",
+      "أي أغنية تدوس عليها ♡ بتلاقيها في «المفضلة»، متحمّلة أو لأ"
      ],
      "news_en": [
-      "Updates now show inside the app itself; choose “Not now” and it waits in Settings",
-      "Search is now right at the top of Home",
-      "Search your library, rename any song, and find every option in the ⋯ beside it",
-      "In Downloads: pause all, resume all, and start a scheduled one now",
-      "Every button and switch answers wherever you press it",
-      "A copied link shows only on the Download page, never over your music",
-      "You are asked before any file is deleted from your library",
-      "“Your Dandana 2026”: your whole year in music, with your own songs. It comes up by itself at the end of the year"
+      "The Video button on the cover: the song's video opens in its place in a moment without a break in the sound, and another tap brings the cover back",
+      "Words with the video: the song's words follow it exactly, beside it, under it or on the whole screen",
+      "The mouse wheel over the player turns the sound up and down, and shows how loud it is",
+      "Pin: the video in a small window on top of any other app. Move it, resize it, and it goes on from song to song",
+      "Video quality from 240p to the best YouTube has, and speed from 0.5x to 2x",
+      "Choose your artists by their faces: suggestions and what plays by itself follow your taste",
+      "What you heard, most replayed, your recap and your artists are now the same on all your devices with your Google account",
+      "Every song you ♡ is in Favorites, downloaded or not"
      ]
     },
     "ios": {
-     "version": "1.11.0",
+     "version": "1.12.0",
      "sideload": true,
      "news": [
-      "التحديث بقى يجيلك جوه البرنامج نفسه، ولو «مش دلوقتي» تلاقيه في الإعدادات",
-      "البحث بقى فوق في الصفحة الرئيسية على طول",
-      "دوّر في مكتبتك، وغيّر اسم أي أغنية، وكل الاختيارات في الـ⋯ اللي جنبها",
-      "في التحميلات: «وقّف الكل» و«كمّل الكل»، والمجدول تقدر تبدأه دلوقتي",
-      "كل زرار وكل اختيار بقى يستجيب من أي مكان تدوس عليه فيه",
-      "اللينك اللي نسخته بيظهر في صفحة «حمّل» بس، من غير ما يقطع عليك المزيكا",
-      "قبل ما أي ملف يتمسح من مكتبتك بيسألك الأول",
-      "«دندنتك 2026»: سنتك كلها في المزيكا بأغانيك إنت، وبتطلعلك لوحدها آخر السنة"
+      "زرار «الفيديو» على الغلاف: فيديو الأغنية بيفتح مكان الصورة في لحظة والصوت ما بيقطعش، ودوسة تانية ترجّع الغلاف",
+      "الكلمات مع الفيديو: الفيديو شغال وكلمات الأغنية ماشية معاه بالظبط، جنبه أو تحته أو ملء الشاشة",
+      "Pin: ثبّت الفيديو في شباك صغير فوق أي برنامج تاني، كبّره وصغّره وحرّكه، وهو بيكمّل من أغنية للي بعدها",
+      "جودة الفيديو من 240p لحد أعلى جودة على يوتيوب، والسرعة من 0.5x لحد 2x",
+      "اختار فنانينك بصورهم، والترشيحات والأغاني اللي بتشتغل لوحدها هتبقى على ذوقك",
+      "اللي سمعته، والأكتر تكراراً، ودندنتك، وفنانينك بقوا زي بعض على كل أجهزتك بحساب جوجل",
+      "أي أغنية تدوس عليها ♡ بتلاقيها في «المفضلة»، متحمّلة أو لأ",
+      "كل التحميلات بقت في صفحة «حمّل» نفسها"
      ],
      "news_en": [
-      "Updates now show inside the app itself; choose “Not now” and it waits in Settings",
-      "Search is now right at the top of Home",
-      "Search your library, rename any song, and find every option in the ⋯ beside it",
-      "In Downloads: pause all, resume all, and start a scheduled one now",
-      "Every button and switch answers wherever you press it",
-      "A copied link shows only on the Download page, never over your music",
-      "You are asked before any file is deleted from your library",
-      "“Your Dandana 2026”: your whole year in music, with your own songs. It comes up by itself at the end of the year"
+      "The Video button on the cover: the song's video opens in its place in a moment without a break in the sound, and another tap brings the cover back",
+      "Words with the video: the song's words follow it exactly, beside it, under it or on the whole screen",
+      "Pin: the video in a small window on top of any other app. Move it, resize it, and it goes on from song to song",
+      "Video quality from 240p to the best YouTube has, and speed from 0.5x to 2x",
+      "Choose your artists by their faces: suggestions and what plays by itself follow your taste",
+      "What you heard, most replayed, your recap and your artists are now the same on all your devices with your Google account",
+      "Every song you ♡ is in Favorites, downloaded or not",
+      "All downloads are on the Download page itself now"
      ],
      "downloads": [
       {
@@ -1085,33 +1085,33 @@
        "label": "آيفون، ملف IPA",
        "file": "Dandana-iphone.ipa",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Phone/releases/latest/download/Dandana-iphone.ipa",
-       "sha256": "f95c0b9dfcbed3c58aba3c3761b81b486808b688895f2fae23eb18b1f31471cf",
-       "size": 47985343
+       "sha256": "f1e6fa9d99d967644d942c0b81f76c081d345836d6436e96a211cd3c12a9d018",
+       "size": 48486857
       }
      ]
     },
     "android": {
-     "version": "1.11.0",
+     "version": "1.12.0",
      "minOS": "8",
      "news": [
-      "التحديث بقى يجيلك جوه البرنامج نفسه، ولو «مش دلوقتي» تلاقيه في الإعدادات",
-      "البحث بقى فوق في الصفحة الرئيسية على طول",
-      "دوّر في مكتبتك، وغيّر اسم أي أغنية، وكل الاختيارات في الـ⋯ اللي جنبها",
-      "في التحميلات: «وقّف الكل» و«كمّل الكل»، والمجدول تقدر تبدأه دلوقتي",
-      "اللينك اللي نسخته بيظهر في صفحة «حمّل» بس، من غير ما يقطع عليك المزيكا",
-      "قبل ما أي ملف يتمسح من مكتبتك بيسألك الأول",
-      "«دندنتك 2026»: سنتك كلها في المزيكا بأغانيك إنت، وبتطلعلك لوحدها آخر السنة",
-      "حمّل ملخص سنتك فيديو بمزيكته، أو ابعت أي مشهد منه لصحابك"
+      "زرار «الفيديو» على الغلاف: فيديو الأغنية بيفتح مكان الصورة في لحظة والصوت ما بيقطعش، ودوسة تانية ترجّع الغلاف",
+      "الكلمات مع الفيديو: الفيديو شغال وكلمات الأغنية ماشية معاه بالظبط، جنبه أو تحته أو ملء الشاشة",
+      "Pin: ثبّت الفيديو في شباك صغير فوق أي برنامج تاني، كبّره وصغّره وحرّكه، وهو بيكمّل من أغنية للي بعدها",
+      "جودة الفيديو من 240p لحد أعلى جودة على يوتيوب، والسرعة من 0.5x لحد 2x",
+      "اختار فنانينك بصورهم، والترشيحات والأغاني اللي بتشتغل لوحدها هتبقى على ذوقك",
+      "اللي سمعته، والأكتر تكراراً، ودندنتك، وفنانينك بقوا زي بعض على كل أجهزتك بحساب جوجل",
+      "أي أغنية تدوس عليها ♡ بتلاقيها في «المفضلة»، متحمّلة أو لأ",
+      "كل التحميلات بقت في صفحة «حمّل» نفسها"
      ],
      "news_en": [
-      "Updates now show inside the app itself; choose “Not now” and it waits in Settings",
-      "Search is now right at the top of Home",
-      "Search your library, rename any song, and find every option in the ⋯ beside it",
-      "In Downloads: pause all, resume all, and start a scheduled one now",
-      "A copied link shows only on the Download page, never over your music",
-      "You are asked before any file is deleted from your library",
-      "“Your Dandana 2026”: your whole year in music, with your own songs. It comes up by itself at the end of the year",
-      "Save your year as a video with its music, or send any scene of it to your friends"
+      "The Video button on the cover: the song's video opens in its place in a moment without a break in the sound, and another tap brings the cover back",
+      "Words with the video: the song's words follow it exactly, beside it, under it or on the whole screen",
+      "Pin: the video in a small window on top of any other app. Move it, resize it, and it goes on from song to song",
+      "Video quality from 240p to the best YouTube has, and speed from 0.5x to 2x",
+      "Choose your artists by their faces: suggestions and what plays by itself follow your taste",
+      "What you heard, most replayed, your recap and your artists are now the same on all your devices with your Google account",
+      "Every song you ♡ is in Favorites, downloaded or not",
+      "All downloads are on the Download page itself now"
      ],
      "downloads": [
       {
@@ -1119,8 +1119,8 @@
        "label": "أندرويد 8 أو أحدث",
        "file": "Dandana-android.apk",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Phone/releases/latest/download/Dandana-android.apk",
-       "sha256": "01f4a2f35b607cf603bb12b0a25a232b4e6f78d4e60fb93a78a8eb581a40ff55",
-       "size": 98106254
+       "sha256": "05222123aa5759a8d74f9eec9f38533ecaa25fbe1d0b09f66bfd49dfc2892f25",
+       "size": 104837301
       }
      ]
     }
@@ -1149,22 +1149,28 @@
    "activation": "control",
    "platforms": {
     "windows": {
-     "version": "2.0.0",
+     "version": "2.0.1",
      "exe": "ASGrab.exe",
      "installer": true,
      "news": [
+      "الجودات بتظهر أول ما تحط اللينك: يوتيوب في أقل من ربع ثانية، وباقي المواقع الكبيرة في حدود ثانية",
+      "التحميل بيبدأ وانت لسه بتختار الجودة، والـMP3 بيجهز في لحظة",
+      "عجلة الماوس على شريط الصوت بتعلّي وتوطّي",
+      "أيقونة البرنامج في التاسك بار ما بقتش تفضى بعد التحديث",
       "AS Grab رجع برنامج لوحده بشكله القديم: الصق اللينك واختار الجودة",
       "التحميل من يوتيوب بقى أسرع ومن غير ما يطلب تسجيل دخول",
       "في التحميلات: «وقّف الكل» و«كمّل الكل»، والمجدول تقدر تبدأه دلوقتي",
-      "المتصفح اللي جوه البرنامج بقى من غير إعلانات، والفيديو بيملا الشاشة",
-      "التحديثات بتجيلك جوه البرنامج نفسه، ولو «مش دلوقتي» تلاقيها في الإعدادات"
+      "المتصفح اللي جوه البرنامج بقى من غير إعلانات، والفيديو بيملا الشاشة"
      ],
      "news_en": [
+      "Qualities show as soon as you give a link: under a quarter of a second for YouTube, about a second for the other big sites",
+      "The download begins while you are still choosing, and MP3s are ready in a moment",
+      "Turn the mouse wheel over the volume bar to change the volume",
+      "The taskbar icon no longer turns blank after an update",
       "AS Grab is a program of its own again, with its original look: paste a link, pick the quality",
       "Downloads from YouTube are faster and don't ask you to sign in",
       "In Downloads: pause all, resume all, and start a scheduled one now",
-      "The built-in browser has no ads, and videos fill the screen",
-      "Updates show inside the app itself; choose “Not now” and they wait in Settings"
+      "The built-in browser has no ads, and videos fill the screen"
      ],
      "downloads": [
       {
@@ -1172,15 +1178,15 @@
        "label": "Windows 64-bit",
        "file": "AS-Grab-Setup.exe",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Downloader/releases/latest/download/AS-Grab-Setup.exe",
-       "sha256": "d43d4c8974012df6434bf589af4fb21bbe0a5e4c837beeb601fade79c54a2163",
-       "size": 148349046
+       "sha256": "ae5c06afc050787a302f1207ee72bdebc307509145c91f9990428a7df7815888",
+       "size": 148370827
       }
      ]
     },
     "mac": {
      "bundle": "com.ahmedsaad.asgrabdl",
      "app": "AS Grab.app",
-     "version": "2.0.0",
+     "version": "2.0.1",
      "minOS": "14.0",
      "downloads": [
       {
@@ -1188,11 +1194,13 @@
        "label": "أي ماك (Apple Silicon و Intel)",
        "file": "AS-Grab-mac.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Downloader/releases/latest/download/AS-Grab-mac.zip",
-       "sha256": "509e3e7985affabd1dd215f1e6b14d0c9efb2a7942d0f09e68cc1f13b35ab45c",
-       "size": 75375764
+       "sha256": "a143e0966c05fab47e31c1a5388dda340dfdd28357ee314cc1fc435576e2da19",
+       "size": 75591747
       }
      ],
      "news": [
+      "الجودات بتظهر أول ما تحط اللينك: يوتيوب في أقل من ربع ثانية، وباقي المواقع الكبيرة في حدود ثانية",
+      "التحميل بيبدأ وانت لسه بتختار الجودة، والـMP3 بيجهز في لحظة",
       "AS Grab رجع برنامج لوحده بشكله القديم: الصق اللينك واختار الجودة",
       "التحميل من يوتيوب بقى أسرع ومن غير ما يطلب تسجيل دخول",
       "في التحميلات: «وقّف الكل» و«كمّل الكل»، والمجدول تقدر تبدأه دلوقتي",
@@ -1200,6 +1208,8 @@
       "التحديثات بتجيلك جوه البرنامج نفسه، ولو «مش دلوقتي» تلاقيها في الإعدادات"
      ],
      "news_en": [
+      "Qualities show as soon as you give a link: under a quarter of a second for YouTube, about a second for the other big sites",
+      "The download begins while you are still choosing, and MP3s are ready in a moment",
       "AS Grab is a program of its own again, with its original look: paste a link, pick the quality",
       "Downloads from YouTube are faster and don't ask you to sign in",
       "In Downloads: pause all, resume all, and start a scheduled one now",
@@ -1208,9 +1218,11 @@
      ]
     },
     "ios": {
-     "version": "2.0.0",
+     "version": "2.0.1",
      "sideload": true,
      "news": [
+      "الجودات بتظهر أول ما تحط اللينك: يوتيوب في أقل من ربع ثانية، وباقي المواقع الكبيرة في حدود ثانية",
+      "التحميل بيبدأ وانت لسه بتختار الجودة، والـMP3 بيجهز في لحظة",
       "AS Grab رجع برنامج لوحده بشكله القديم: الصق اللينك واختار الجودة",
       "التحميل من يوتيوب بقى أسرع ومن غير ما يطلب تسجيل دخول",
       "في التحميلات: «وقّف الكل» و«كمّل الكل»، والمجدول تقدر تبدأه دلوقتي",
@@ -1218,6 +1230,8 @@
       "التحديثات بتجيلك جوه البرنامج نفسه، ولو «مش دلوقتي» تلاقيها في الإعدادات"
      ],
      "news_en": [
+      "Qualities show as soon as you give a link: under a quarter of a second for YouTube, about a second for the other big sites",
+      "The download begins while you are still choosing, and MP3s are ready in a moment",
       "AS Grab is a program of its own again, with its original look: paste a link, pick the quality",
       "Downloads from YouTube are faster and don't ask you to sign in",
       "In Downloads: pause all, resume all, and start a scheduled one now",
@@ -1230,15 +1244,18 @@
        "label": "آيفون، ملف IPA",
        "file": "AS-Grab-iphone.ipa",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Downloader/releases/latest/download/AS-Grab-iphone.ipa",
-       "sha256": "225c99dc728f048f23179912cd790ab5c6c8d8b1d2d0f2e0862760a6d82f58d2",
-       "size": 45639556
+       "sha256": "226fe1b8d372db921193548616751ab06c4a1b372adc8391670a423fb10240f6",
+       "size": 45764498
       }
      ]
     },
     "android": {
-     "version": "2.0.0",
+     "version": "2.0.1",
      "minOS": "8",
      "news": [
+      "الجودات بتظهر أول ما تحط اللينك: يوتيوب في أقل من ربع ثانية، وباقي المواقع الكبيرة في حدود ثانية",
+      "التحميل بيبدأ وانت لسه بتختار الجودة، والـMP3 بيجهز في لحظة",
+      "الأغنية ما بقتش تقف وتشتغل لوحدها، ولما تقفل البرنامج بتقف معاه",
       "AS Grab رجع برنامج لوحده بشكله القديم: الصق اللينك واختار الجودة",
       "التحميل من يوتيوب بقى أسرع ومن غير ما يطلب تسجيل دخول",
       "في التحميلات: «وقّف الكل» و«كمّل الكل»، والمجدول تقدر تبدأه دلوقتي",
@@ -1246,6 +1263,9 @@
       "التحديثات بتجيلك جوه البرنامج نفسه، ولو «مش دلوقتي» تلاقيها في الإعدادات"
      ],
      "news_en": [
+      "Qualities show as soon as you give a link: under a quarter of a second for YouTube, about a second for the other big sites",
+      "The download begins while you are still choosing, and MP3s are ready in a moment",
+      "Songs no longer stop and start on their own, and closing the app stops them",
       "AS Grab is a program of its own again, with its original look: paste a link, pick the quality",
       "Downloads from YouTube are faster and don't ask you to sign in",
       "In Downloads: pause all, resume all, and start a scheduled one now",
@@ -1258,8 +1278,8 @@
        "label": "أندرويد 8 أو أحدث",
        "file": "AS-Grab-android.apk",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Downloader/releases/latest/download/AS-Grab-android.apk",
-       "sha256": "064b31838f95b380a8217c6cb60247922972e76566a2d4324b3c580c8d2c8119",
-       "size": 97047584
+       "sha256": "8828ed9bdb3ebfe1b5cca78d3fcb5d83b00e9980f58f2c5812fa2bc2a4720857",
+       "size": 103643255
       }
      ]
     }
@@ -1340,7 +1360,7 @@
     "mac": {
      "bundle": "com.ahmedsaad.asgrab.alias",
      "app": "Dandana.app",
-     "version": "1.11.0",
+     "version": "1.12.0",
      "minOS": "14.0",
      "downloads": [
       {
@@ -1348,54 +1368,54 @@
        "label": "أي ماك (Apple Silicon و Intel)",
        "file": "Dandana-mac.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Mac/releases/latest/download/Dandana-mac.zip",
-       "sha256": "f631e7431946ce1c8105e45ee2abfac71d03c36e8a4b6230a2cd823c9d1a4ef2",
-       "size": 79269383
+       "sha256": "56f0b9e6e5273b1fe185d4281b8ef3356663e797e0c3cd38d9d4ca13728fc2a7",
+       "size": 80359343
       }
      ],
      "news": [
-      "التحديث بقى يجيلك جوه البرنامج نفسه، ولو «مش دلوقتي» تلاقيه في الإعدادات",
-      "البحث بقى فوق في الصفحة الرئيسية على طول",
-      "دوّر في مكتبتك، وغيّر اسم أي أغنية، وكل الاختيارات في الـ⋯ اللي جنبها",
-      "في التحميلات: «وقّف الكل» و«كمّل الكل»، والمجدول تقدر تبدأه دلوقتي",
-      "كل زرار وكل اختيار بقى يستجيب من أي مكان تدوس عليه فيه",
-      "اللينك اللي نسخته بيظهر في صفحة «حمّل» بس، من غير ما يقطع عليك المزيكا",
-      "قبل ما أي ملف يتمسح من مكتبتك بيسألك الأول",
-      "«دندنتك 2026»: سنتك كلها في المزيكا بأغانيك إنت، وبتطلعلك لوحدها آخر السنة"
+      "زرار «الفيديو» على الغلاف: فيديو الأغنية بيفتح مكان الصورة في لحظة والصوت ما بيقطعش، ودوسة تانية ترجّع الغلاف",
+      "الكلمات مع الفيديو: الفيديو شغال وكلمات الأغنية ماشية معاه بالظبط، جنبه أو تحته أو ملء الشاشة",
+      "بكرة الماوس فوق المشغّل بتعلّي الصوت وتوطّيه، وبيظهرلك الصوت بقى كام",
+      "Pin: ثبّت الفيديو في شباك صغير فوق أي برنامج تاني، كبّره وصغّره وحرّكه، وهو بيكمّل من أغنية للي بعدها",
+      "جودة الفيديو من 240p لحد أعلى جودة على يوتيوب، والسرعة من 0.5x لحد 2x",
+      "اختار فنانينك بصورهم، والترشيحات والأغاني اللي بتشتغل لوحدها هتبقى على ذوقك",
+      "اللي سمعته، والأكتر تكراراً، ودندنتك، وفنانينك بقوا زي بعض على كل أجهزتك بحساب جوجل",
+      "أي أغنية تدوس عليها ♡ بتلاقيها في «المفضلة»، متحمّلة أو لأ"
      ],
      "news_en": [
-      "Updates now show inside the app itself; choose “Not now” and it waits in Settings",
-      "Search is now right at the top of Home",
-      "Search your library, rename any song, and find every option in the ⋯ beside it",
-      "In Downloads: pause all, resume all, and start a scheduled one now",
-      "Every button and switch answers wherever you press it",
-      "A copied link shows only on the Download page, never over your music",
-      "You are asked before any file is deleted from your library",
-      "“Your Dandana 2026”: your whole year in music, with your own songs. It comes up by itself at the end of the year"
+      "The Video button on the cover: the song's video opens in its place in a moment without a break in the sound, and another tap brings the cover back",
+      "Words with the video: the song's words follow it exactly, beside it, under it or on the whole screen",
+      "The mouse wheel over the player turns the sound up and down, and shows how loud it is",
+      "Pin: the video in a small window on top of any other app. Move it, resize it, and it goes on from song to song",
+      "Video quality from 240p to the best YouTube has, and speed from 0.5x to 2x",
+      "Choose your artists by their faces: suggestions and what plays by itself follow your taste",
+      "What you heard, most replayed, your recap and your artists are now the same on all your devices with your Google account",
+      "Every song you ♡ is in Favorites, downloaded or not"
      ]
     },
     "windows": {
-     "version": "1.11.0",
+     "version": "1.12.0",
      "exe": "AS Grab.exe",
      "installer": true,
      "news": [
-      "التحديث بقى يجيلك جوه البرنامج نفسه، ولو «مش دلوقتي» تلاقيه في الإعدادات",
-      "زرار «الصق اللينك وحمّل» رجع يقرا اللينك اللي نسخته على طول",
-      "البحث بقى فوق في الصفحة الرئيسية على طول",
-      "شغّل أي أغنية من مكتبتك بعد اللي شغالة، والـ⋯ بقت جنب الفيديوهات والصور كمان",
-      "في التحميلات: «وقّف الكل» و«كمّل الكل»، والمجدول تقدر تبدأه دلوقتي",
-      "لو اخترت الحفظ في «الخزنة» من غير رمز، بيخليك تعمله الأول",
-      "اللينك اللي نسخته بيظهر في صفحة «حمّل» بس، من غير ما يقطع عليك المزيكا",
-      "«دندنتك 2026»: سنتك كلها في المزيكا بأغانيك إنت، وبتطلعلك لوحدها آخر السنة"
+      "زرار «الفيديو» على الغلاف: فيديو الأغنية بيفتح مكان الصورة في لحظة والصوت ما بيقطعش، ودوسة تانية ترجّع الغلاف",
+      "الكلمات مع الفيديو: الفيديو شغال وكلمات الأغنية ماشية معاه بالظبط، جنبه أو تحته أو ملء الشاشة",
+      "بكرة الماوس فوق المشغّل بتعلّي الصوت وتوطّيه، وبيظهرلك الصوت بقى كام",
+      "Pin: ثبّت الفيديو في شباك صغير فوق أي برنامج تاني، كبّره وصغّره وحرّكه، وهو بيكمّل من أغنية للي بعدها",
+      "جودة الفيديو من 240p لحد أعلى جودة على يوتيوب، والسرعة من 0.5x لحد 2x",
+      "اختار فنانينك بصورهم، والترشيحات والأغاني اللي بتشتغل لوحدها هتبقى على ذوقك",
+      "اللي سمعته، والأكتر تكراراً، ودندنتك، وفنانينك بقوا زي بعض على كل أجهزتك بحساب جوجل",
+      "أي أغنية تدوس عليها ♡ بتلاقيها في «المفضلة»، متحمّلة أو لأ"
      ],
      "news_en": [
-      "Updates now show inside the app itself; choose “Not now” and it waits in Settings",
-      "“Paste the link and download” reads the link you copied again",
-      "Search is now right at the top of Home",
-      "Play any song from your library next, and videos and photos have the ⋯ menu too",
-      "In Downloads: pause all, resume all, and start a scheduled one now",
-      "Choosing the Vault without a PIN now lets you make one first",
-      "A copied link shows only on the Download page, never over your music",
-      "“Your Dandana 2026”: your whole year in music, with your own songs. It comes up by itself at the end of the year"
+      "The Video button on the cover: the song's video opens in its place in a moment without a break in the sound, and another tap brings the cover back",
+      "Words with the video: the song's words follow it exactly, beside it, under it or on the whole screen",
+      "The mouse wheel over the player turns the sound up and down, and shows how loud it is",
+      "Pin: the video in a small window on top of any other app. Move it, resize it, and it goes on from song to song",
+      "Video quality from 240p to the best YouTube has, and speed from 0.5x to 2x",
+      "Choose your artists by their faces: suggestions and what plays by itself follow your taste",
+      "What you heard, most replayed, your recap and your artists are now the same on all your devices with your Google account",
+      "Every song you ♡ is in Favorites, downloaded or not"
      ],
      "downloads": [
       {
@@ -1403,8 +1423,8 @@
        "label": "Windows 64-bit",
        "file": "Dandana-Setup.exe",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Mac/releases/latest/download/Dandana-Setup.exe",
-       "sha256": "a826b659bcce2f259957226f2a1639019d8214670c78fce5eb0a0171a2fcd1f0",
-       "size": 149661350
+       "sha256": "b9a83432c10bc03d3175929b89e76a5f8e6688ea5096209598e8e4297128be92",
+       "size": 149776911
       }
      ]
     }
