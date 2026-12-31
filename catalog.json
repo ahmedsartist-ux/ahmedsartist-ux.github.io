@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-31T18:28:39Z",
+ "updated": "2026-12-31T22:18:29Z",
  "seller": {
   "nameAr": "م. أحمد سعد",
   "nameEn": "Eng. Ahmed Saad",
@@ -1057,27 +1057,27 @@
      ]
     },
     "ios": {
-     "version": "1.12.0",
+     "version": "1.12.0.1",
      "sideload": true,
      "news": [
-      "زرار «الفيديو» على الغلاف: فيديو الأغنية بيفتح مكان الصورة في لحظة والصوت ما بيقطعش، ودوسة تانية ترجّع الغلاف",
-      "الكلمات مع الفيديو: الفيديو شغال وكلمات الأغنية ماشية معاه بالظبط، جنبه أو تحته أو ملء الشاشة",
-      "Pin: ثبّت الفيديو في شباك صغير فوق أي برنامج تاني، كبّره وصغّره وحرّكه، وهو بيكمّل من أغنية للي بعدها",
-      "جودة الفيديو من 240p لحد أعلى جودة على يوتيوب، والسرعة من 0.5x لحد 2x",
+      "فيديو الأغنية بقى مالي الموبايل من أوله لآخره، وزرار «ملء الشاشة» بيخلّيه لوحده، بالطول أو والموبايل على جنبه",
+      "الكلمات بتمشي فوق الفيديو سطر بسطر زي الترجمة، وتقدر تقفلها من زرار «الكلمات»",
+      "لما تعلّي جودة الفيديو بتتغيّر في نفس الفيديو في ثواني، ومن نفسه بيختار أعلى جودة النت بتاعك يستحملها",
+      "الفيديو بيكمّل أسرع بعد التقديم والتأخير",
+      "لو خرجت من البرنامج والفيديو شغّال، بيفضل قدامك في شباك صغير لوحده",
       "اختار فنانينك بصورهم، والترشيحات والأغاني اللي بتشتغل لوحدها هتبقى على ذوقك",
       "اللي سمعته، والأكتر تكراراً، ودندنتك، وفنانينك بقوا زي بعض على كل أجهزتك بحساب جوجل",
-      "أي أغنية تدوس عليها ♡ بتلاقيها في «المفضلة»، متحمّلة أو لأ",
-      "كل التحميلات بقت في صفحة «حمّل» نفسها"
+      "أي أغنية تدوس عليها ♡ بتلاقيها في «المفضلة»، متحمّلة أو لأ"
      ],
      "news_en": [
-      "The Video button on the cover: the song's video opens in its place in a moment without a break in the sound, and another tap brings the cover back",
-      "Words with the video: the song's words follow it exactly, beside it, under it or on the whole screen",
-      "Pin: the video in a small window on top of any other app. Move it, resize it, and it goes on from song to song",
-      "Video quality from 240p to the best YouTube has, and speed from 0.5x to 2x",
+      "The song's video now fills the phone from edge to edge, and the full screen button leaves it alone there, upright or on its side",
+      "The words go over the video line by line, like subtitles; the Lyrics button turns them off",
+      "A higher quality now changes in the same video within seconds, and by itself it takes the best your line can carry",
+      "The video goes on sooner after moving in it",
+      "Leave the app while the video plays and it stays in front of you in a small window by itself",
       "Choose your artists by their faces: suggestions and what plays by itself follow your taste",
       "What you heard, most replayed, your recap and your artists are now the same on all your devices with your Google account",
-      "Every song you ♡ is in Favorites, downloaded or not",
-      "All downloads are on the Download page itself now"
+      "Every song you ♡ is in Favorites, downloaded or not"
      ],
      "downloads": [
       {
@@ -1085,33 +1085,33 @@
        "label": "آيفون، ملف IPA",
        "file": "Dandana-iphone.ipa",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Phone/releases/latest/download/Dandana-iphone.ipa",
-       "sha256": "f1e6fa9d99d967644d942c0b81f76c081d345836d6436e96a211cd3c12a9d018",
-       "size": 48486857
+       "sha256": "ae1d6b577584b88aded7b6251207475b4a985a9cff259f7cdc54342d32fcc49d",
+       "size": 48584749
       }
      ]
     },
     "android": {
-     "version": "1.12.0",
+     "version": "1.12.0.1",
      "minOS": "8",
      "news": [
-      "زرار «الفيديو» على الغلاف: فيديو الأغنية بيفتح مكان الصورة في لحظة والصوت ما بيقطعش، ودوسة تانية ترجّع الغلاف",
-      "الكلمات مع الفيديو: الفيديو شغال وكلمات الأغنية ماشية معاه بالظبط، جنبه أو تحته أو ملء الشاشة",
-      "Pin: ثبّت الفيديو في شباك صغير فوق أي برنامج تاني، كبّره وصغّره وحرّكه، وهو بيكمّل من أغنية للي بعدها",
-      "جودة الفيديو من 240p لحد أعلى جودة على يوتيوب، والسرعة من 0.5x لحد 2x",
+      "فيديو الأغنية بقى مالي الموبايل من أوله لآخره، وزرار «ملء الشاشة» بيخلّيه لوحده، بالطول أو والموبايل على جنبه",
+      "الكلمات بتمشي فوق الفيديو سطر بسطر زي الترجمة، وتقدر تقفلها من زرار «الكلمات»",
+      "لما تعلّي جودة الفيديو بتتغيّر في نفس الفيديو في ثواني، ومن نفسه بيختار أعلى جودة النت بتاعك يستحملها",
+      "التقديم والتأخير في الفيديو بقى سلس، من غير تقطيع",
+      "لو خرجت من البرنامج والفيديو شغّال، بيفضل قدامك في شباك صغير لوحده",
       "اختار فنانينك بصورهم، والترشيحات والأغاني اللي بتشتغل لوحدها هتبقى على ذوقك",
       "اللي سمعته، والأكتر تكراراً، ودندنتك، وفنانينك بقوا زي بعض على كل أجهزتك بحساب جوجل",
-      "أي أغنية تدوس عليها ♡ بتلاقيها في «المفضلة»، متحمّلة أو لأ",
-      "كل التحميلات بقت في صفحة «حمّل» نفسها"
+      "أي أغنية تدوس عليها ♡ بتلاقيها في «المفضلة»، متحمّلة أو لأ"
      ],
      "news_en": [
-      "The Video button on the cover: the song's video opens in its place in a moment without a break in the sound, and another tap brings the cover back",
-      "Words with the video: the song's words follow it exactly, beside it, under it or on the whole screen",
-      "Pin: the video in a small window on top of any other app. Move it, resize it, and it goes on from song to song",
-      "Video quality from 240p to the best YouTube has, and speed from 0.5x to 2x",
+      "The song's video now fills the phone from edge to edge, and the full screen button leaves it alone there, upright or on its side",
+      "The words go over the video line by line, like subtitles; the Lyrics button turns them off",
+      "A higher quality now changes in the same video within seconds, and by itself it takes the best your line can carry",
+      "Moving back and forth in the video is smooth now",
+      "Leave the app while the video plays and it stays in front of you in a small window by itself",
       "Choose your artists by their faces: suggestions and what plays by itself follow your taste",
       "What you heard, most replayed, your recap and your artists are now the same on all your devices with your Google account",
-      "Every song you ♡ is in Favorites, downloaded or not",
-      "All downloads are on the Download page itself now"
+      "Every song you ♡ is in Favorites, downloaded or not"
      ],
      "downloads": [
       {
@@ -1119,8 +1119,8 @@
        "label": "أندرويد 8 أو أحدث",
        "file": "Dandana-android.apk",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Phone/releases/latest/download/Dandana-android.apk",
-       "sha256": "05222123aa5759a8d74f9eec9f38533ecaa25fbe1d0b09f66bfd49dfc2892f25",
-       "size": 104837301
+       "sha256": "15d644922d5c39f0ee55de90f08fffc93b9ba33f5af482dc700424ffac4927df",
+       "size": 104874153
       }
      ]
     }
