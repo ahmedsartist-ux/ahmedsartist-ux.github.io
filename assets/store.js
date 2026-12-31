@@ -94,7 +94,7 @@
   const FOR = { windows: "للويندوز", mac: "للماك", ios: "للآيفون", android: "للأندرويد" };
   const dlsOf = (a, k) => {
     const v = a.platforms && a.platforms[k];
-    return v && Array.isArray(v.downloads) ? v.downloads.filter((d) => d && /^https:\/\/github\.com\//.test(String(d.url))) : [];
+    return v && Array.isArray(v.downloads) ? v.downloads.filter((d) => d && d.old !== true && /^https:\/\/github\.com\//.test(String(d.url))) : [];
   };
   const readyPlatforms = (a) => ORDER.filter((k) => dlsOf(a, k).length);
   const multi = (a) => !native && readyPlatforms(a).length >= 2;
@@ -480,8 +480,8 @@
         if (a.platforms.windows) p.append(h("p", { class: "hint soon", text: "نسخة الويندوز جاية قريب." }));
         return;
       }
-      if (state.os === "windows" && winStore()) p.append(dlButton(winStore().downloads[0].url, "نزّل AS Store للويندوز", "بيثبّت البرنامج ويحدّثه لوحده", true, "icons/as-store.png"));
-      w.downloads.forEach((d) => p.append(dlButton(d.url, "ويندوز 10 و11، 64 بت", (state.os === "windows" ? "مناسبة لجهازك، " : "") + d.file, false)));
+      if (state.os === "windows" && winStore() && w.installer !== true) p.append(dlButton(winStore().downloads[0].url, "نزّل AS Store للويندوز", "بيثبّت البرنامج ويحدّثه لوحده", true, "icons/as-store.png"));
+      dlsOf(a, "windows").forEach((d) => p.append(dlButton(d.url, "ويندوز 10 و11، 64 بت", (state.os === "windows" ? "مناسبة لجهازك، " : "") + d.file, false)));
     };
     (state.os === "windows" ? [winPart, macPart] : [macPart, winPart]).forEach((f) => f());
     const web = a.platforms.web;
