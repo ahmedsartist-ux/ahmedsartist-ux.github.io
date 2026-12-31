@@ -51,7 +51,7 @@
   const clean = (s, max) => (s || "").replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, max);
   const req = {
     p: clean(q.get("p"), 40), d: clean(q.get("d"), 24).toUpperCase(), n: clean(q.get("n"), 60),
-    m: clean(q.get("m"), 20).replace(/\D/g, ""), t: clean(q.get("t"), 40), k: q.get("k") === "renew" ? "renew" : "",
+    m: clean(q.get("m"), 20).replace(/[\u0660-\u0669\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) & 15)).replace(/\D/g, ""), t: clean(q.get("t"), 40), k: q.get("k") === "renew" ? "renew" : "",
     r: /^[a-z0-9-]{1,20}$/.test(q.get("r") || "") ? q.get("r") : "",
     o: ({ android: 1, ios: 1, mac: 1, windows: 1 })[q.get("o")] ? q.get("o") : "",
     dm: clean(q.get("dm"), 60)

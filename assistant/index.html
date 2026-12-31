@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>نزّل AS Assistant: مساعدك على الكمبيوتر</title>
+<meta name="description" content="مساعد بالمصري على الماك وويندوز: بيرد عليك، وبينفّذ على جهازك. اضغط والتحميل يبدأ.">
+<meta property="og:title" content="AS Assistant: مساعدك على الكمبيوتر">
+<meta property="og:description" content="بيرد عليك بالمصري، وبينفّذ على جهازك. لماك وويندوز.">
+<meta property="og:image" content="https://ahmedsartist-ux.github.io/shots/as-assistant-1.jpg">
+<link rel="icon" href="../icons/as-assistant.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+  :root{--bg:#1f1f21;--side:#18181a;--card:#2a2a2d;--card2:#38383d;--line:#3a3a3f;--ink:#f1f0ee;--ink2:#c3c2c7;--dim:#9b9aa1;--solid:#f4f3f1;--on:#1a1a1c;--ring:#e0ad4e;color-scheme:dark}
+  @media (prefers-color-scheme:light){:root{--bg:#fcfbf9;--side:#f3f1ee;--card:#f0eeea;--card2:#dedad3;--line:#e0dcd5;--ink:#1d1c1f;--ink2:#4c4a50;--dim:#66646b;--solid:#1d1c1f;--on:#fbfaf8;--ring:#a86a00;color-scheme:light}}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--ink);font:400 17px/1.8 "IBM Plex Sans Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif}
+  main{max-width:760px;margin:0 auto;padding:44px 22px 80px}
+  a{color:inherit;text-underline-offset:4px}
+  :focus-visible{outline:2px solid var(--ring);outline-offset:3px;border-radius:6px}
+  [hidden]{display:none!important}
+  .top{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .top img{width:56px;height:56px}
+  .top b{font-size:19px;font-weight:600;display:block;line-height:1.4}
+  .top span{color:var(--dim);font-size:15px}
+  h1{font-size:clamp(27px,5.4vw,38px);line-height:1.4;font-weight:700;letter-spacing:0;max-width:17em}
+  .lead{color:var(--ink2);margin:10px 0 24px;max-width:56ch}
+  .get{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{display:inline-flex;flex-direction:column;justify-content:center;min-height:62px;padding:8px 26px;border-radius:15px;background:var(--solid);color:var(--on);font-weight:600;font-size:18px;line-height:1.45;text-decoration:none;border:0;font-family:inherit;cursor:pointer}
+  .btn small{font-weight:400;font-size:13.5px;opacity:.75}
+  .btn.other{background:var(--card);color:var(--ink)}
+  .btn:hover{opacity:.92}
+  .said{color:var(--ink2);font-size:15px;margin-top:12px;min-height:1.8em}
+  .shot{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);margin:34px 0 8px}
+  h2{font-size:22px;font-weight:600;margin:44px 0 4px}
+  ol{list-style:none;padding:0;counter-reset:n}
+  ol>li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;gap:0 12px;padding:16px 0;border-top:1px solid var(--line)}
+  ol>li:first-child{border-top:0}
+  ol>li::before{content:counter(n);width:30px;height:30px;border-radius:50%;border:1.5px solid var(--dim);display:grid;place-items:center;font-size:15px;font-weight:600;margin-top:1px}
+  li p+p{color:var(--ink2);font-size:15.5px}
+  .pic{grid-column:2;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--side);padding:14px 16px;max-width:430px;font-size:14px;line-height:1.6;color:var(--ink2)}
+  .pic .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .pic i{font-style:normal;background:var(--card2);border-radius:7px;padding:2px 14px;color:var(--ink2)}
+  .pic i.hit,.pic u.hit{outline:2.5px solid var(--ring);outline-offset:3px;border-radius:7px;color:var(--ink);font-weight:600}
+  .pic u.hit{padding:0 6px}
+  .why{background:var(--card);border-radius:14px;padding:16px 20px;margin-top:18px;font-size:15.5px;color:var(--ink2)}
+  .why b{color:var(--ink);font-weight:600}
+  details{border-top:1px solid var(--line);padding:12px 0}
+  details:last-of-type{border-bottom:1px solid var(--line)}
+  summary{font-weight:500;cursor:pointer}
+  details p{color:var(--ink2);font-size:15.5px;padding:6px 0 2px}
+  footer{margin-top:44px;color:var(--dim);font-size:14.5px}
+  .num{direction:ltr;unicode-bidi:isolate}
+  @media (max-width:480px){.btn{width:100%;align-items:center}main{padding-top:28px}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><img src="../icons/as-assistant.png" alt="" width="56" height="56"><div><b dir="ltr" style="text-align:right">AS Assistant</b><span>للماك وويندوز</span></div></div>
+<h1>كلّمه بالمصري، يرد عليك وينفّذ على جهازك</h1>
+<p class="lead">يرتّب ملفاتك، يعمل فاتورة أو شيت من كلامك، يلخّص مذكرة، يكتب ردودك، ويفكّرك بمواعيدك. وأي حاجة بتغيّر في ملفاتك بيسألك قبلها.</p>
+
+<div class="get" id="computer">
+  <a class="btn" id="win" href="https://github.com/ahmedsartist-ux/AS-Assistant/releases/latest/download/AS-Assistant-Setup.exe">نزّل لويندوز<small>ويندوز 10 و11 (64 بت)<span data-size="windows"></span></small></a>
+  <a class="btn" id="mac" href="https://github.com/ahmedsartist-ux/AS-Assistant/releases/latest/download/AS-Assistant-mac.dmg">نزّل للماك<small>أي ماك، macOS 13 أو أحدث<span data-size="mac"></span></small></a>
+</div>
+<div id="phone" hidden>
+  <p class="lead" style="margin-top:0">البرنامج بيشتغل على الكمبيوتر، وإنت فاتح من الموبايل. ابعت اللينك لنفسك وافتحه من هناك.</p>
+  <div class="get"><a class="btn" id="self" href="https://wa.me/?text=https%3A%2F%2Fahmedsartist-ux.github.io%2Fassistant%2F">ابعته لنفسي على واتساب</a><button class="btn other" id="copy" type="button">انسخ اللينك</button></div>
+</div>
+<p class="said" id="said" role="status"></p>
+
+<img class="shot" src="../shots/as-assistant-1.jpg" width="1600" height="1000" alt="شباك البرنامج: سؤال بالمصري والرد عليه">
+
+<section id="steps-win">
+<h2>على ويندوز</h2>
+<ol>
+  <li><p>افتح الملف اللي نزل: <b dir="ltr">AS-Assistant-Setup</b></p><p>لو Edge وقّف التحميل: دوس <b dir="ltr">…</b> جنب الملف، وبعدها <b dir="ltr">Keep</b>، وبعدها <b dir="ltr">Keep anyway</b>.</p></li>
+  <li><p>لو ظهرت شاشة <b dir="ltr">Windows protected your PC</b>: دوس <b dir="ltr">More info</b> (مزيد من المعلومات)، وبعدها <b dir="ltr">Run anyway</b> (تشغيل على أي حال).</p>
+    <div class="pic" dir="ltr" aria-hidden="true">Windows protected your PC<br><u class="hit">More info</u><div class="row"><i class="hit">Run anyway</i><i>Don't run</i></div></div></li>
+  <li><p>استنى نص دقيقة، والبرنامج هيفتح لوحده.</p><p>مش هيطلب باسورد ولا صلاحيات.</p></li>
+</ol>
+<p class="why"><b>ليه ويندوز بيسأل؟</b> البرنامج جديد ومش متسجّل عند Microsoft. كمّل بس لو نزّلته من الصفحة دي.</p>
+</section>
+
+<section id="steps-mac">
+<h2>على الماك</h2>
+<ol>
+  <li><p>افتح الملف اللي نزل، واسحب <b dir="ltr">AS Assistant</b> على <b dir="ltr">Applications</b>، وافتحه من هناك.</p></li>
+  <li><p>أول مرة بس، الماك هيوقّفه. دوس <b dir="ltr">Done</b> (تم). ماتدوسش <span dir="ltr">Move to Trash</span>.</p>
+    <div class="pic" dir="ltr" aria-hidden="true">“AS Assistant” Not Opened<div class="row"><i>Move to Trash</i><i class="hit">Done</i></div></div></li>
+  <li><p>افتح <b dir="ltr">System Settings</b> (إعدادات النظام) ← <b dir="ltr">Privacy &amp; Security</b> (الخصوصية والأمن)، وانزل لتحت، ودوس <b dir="ltr">Open Anyway</b> (فتح على أية حال).</p><p>الزرار بيفضل ظاهر حوالي ساعة. لو مش لاقيه، افتح البرنامج تاني وارجع للصفحة.</p>
+    <div class="pic" dir="ltr" aria-hidden="true">“AS Assistant” was blocked to protect your Mac.<div class="row"><i class="hit">Open Anyway</i></div></div></li>
+  <li><p>وافق تاني، واكتب باسورد الماك. البرنامج هيفتح.</p><p>على macOS 13 و14 بدل الخطوتين دول: كليك يمين على البرنامج ← <b dir="ltr">Open</b> ← <b dir="ltr">Open</b>.</p></li>
+</ol>
+<p class="why"><b>ليه الماك بيوقّفه؟</b> البرنامج مش من متجر Apple، فبيسيبلك القرار أول مرة. كمّل بس لو نزّلته من الصفحة دي.</p>
+</section>
+
+<section>
+<h2>التفعيل</h2>
+<ol>
+  <li><p>أول ما البرنامج يفتح: اكتب اسمك ورقم الواتساب، واختار المدة.</p><p>ماتحوّلش فلوس غير لما الشاشة دي تظهر عندك.</p></li>
+  <li><p>دوس «اطلب التفعيل على واتساب». الرسالة جاهزة: دوس إرسال، وابعت صورة التحويل في نفس الشات.</p></li>
+  <li><p>أول ما يتفعّل، البرنامج هيفتح لوحده والموديلات شغالة فيه.</p></li>
+</ol>
+</section>
+
+<section>
+<h2>قبل ما تنزّله</h2>
+<details><summary>كلامي بيروح فين؟</summary><p>رسايلك، والملفات اللي تطلب منه يقراها، بتتبعت على النت لخدمات ذكاء اصطناعي مجانية ممكن تحتفظ بيها وتتدرب عليها. ماتكتبش باسورد ولا بيانات بنك. محادثاتك نفسها محفوظة على جهازك. البرنامج لسن 18 وأكبر.</p></details>
+<details><summary>محتاج حساب أو مفتاح؟</summary><p>لأ. بيشتغل من غيرهم. ولو عايز ردود أكتر وأسرع، أو تكلّمه بصوتك، فيه جوه البرنامج زرار توصّل بيه حساب مجاني.</p></details>
+<details><summary>ويندوز بيقول Smart App Control، ومفيش زرار Run anyway</summary><p>الجهاز ده مش بيسمح بالبرامج الجديدة اللي من غير توقيع. ماتقفلش الحماية، وماتحوّلش فلوس. جرّبه على جهاز تاني أو كلّمنا.</p></details>
+<details><summary>الدليل بالصور</summary><p><a href="https://github.com/ahmedsartist-ux/AS-Assistant/releases/latest/download/AS-Assistant-Guide.pdf">نزّل الدليل PDF</a></p></details>
+</section>
+
+<footer>تطوير م. أحمد سعد. أي مشكلة: واتساب <a class="num" href="https://wa.me/201019752501">01019752501</a><br><span id="ver"></span></footer>
+</main>
+<script src="page.js"></script>
+</body>
+</html>

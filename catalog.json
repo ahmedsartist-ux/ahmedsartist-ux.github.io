@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-31T00:40:10Z",
+ "updated": "2026-12-31T01:28:13Z",
  "seller": {
   "nameAr": "م. أحمد سعد",
   "nameEn": "Eng. Ahmed Saad",
@@ -642,6 +642,72 @@
     }
    },
    "icon": "icons/adm.png"
+  },
+  {
+   "id": "as-assistant",
+   "name": "AS Assistant",
+   "category": "mac",
+   "repo": "AS-Assistant",
+   "tagline": "مساعد ذكي على الكمبيوتر: كلّمه بالمصري، يرد عليك وينفّذ بنفسه.",
+   "about": "اكتب أو اتكلم زي ما بتكلم صاحبك: يفتح مواقع وبرامج، يدوّر في ملفاتك ويرتبها، يعمل فواتير PDF وشيتات Excel وملفات Word، يلخّص المذكرات، ويفكّرك بمواعيدك. وأي حاجة بتغيّر في ملفاتك بيسألك قبلها. شغال على موديلات مجانية من غير اشتراك فيها، وكلامك بيتبعتلها على النت.",
+   "features": [
+    "بيشتغل من أول ما تفتحه، من غير مفاتيح ولا حسابات",
+    "انسخ أي كلام ودوس الاختصار: صلّح، ترجم، لخّص، أو اكتب الرد",
+    "فواتير PDF وشيتات Excel وملفات Word من كلامك",
+    "بيقرا المذكرات والشيتات والصور والريكوردات",
+    "بيرتّب ملفاتك بعد موافقتك، وكل حركة ليها «تراجع»",
+    "ماك وويندوز بنفس الشكل"
+   ],
+   "shots": [
+    "shots/as-assistant-1.jpg",
+    "shots/as-assistant-2.jpg"
+   ],
+   "activation": "control",
+   "platforms": {
+    "mac": {
+     "bundle": "com.ahmedsaad.asassistant",
+     "app": "AS Assistant.app",
+     "version": "1.1.0",
+     "minOS": "13.0",
+     "downloads": [
+      {
+       "arch": "universal",
+       "label": "أي ماك (Apple Silicon و Intel)",
+       "file": "AS-Assistant-mac.zip",
+       "url": "https://github.com/ahmedsartist-ux/AS-Assistant/releases/latest/download/AS-Assistant-mac.zip",
+       "sha256": "d52da2dd2723411bfa41fb1e57550d68cbaa731c5fbfa307d7c243465c0d9413",
+       "size": 227333485
+      }
+     ],
+     "news": [
+      "كلّمه بالمصري: يرد عليك وينفّذ على جهازك، من أول ما تفتحه ومن غير مفاتيح",
+      "انسخ أي كلام ودوس الاختصار من فوق أي برنامج: صلّح، ترجم، لخّص، أو اكتب الرد",
+      "فواتير PDF وشيتات Excel وملفات Word من كلامك، وكل حركة في ملفاتك ليها «تراجع»"
+     ]
+    },
+    "windows": {
+     "version": "1.1.0",
+     "exe": "AS Assistant.exe",
+     "installer": true,
+     "scope": "user",
+     "news": [
+      "كلّمه بالمصري: يرد عليك وينفّذ على جهازك، من أول ما تفتحه ومن غير مفاتيح",
+      "انسخ أي كلام ودوس الاختصار من فوق أي برنامج: صلّح، ترجم، لخّص، أو اكتب الرد",
+      "فواتير PDF وشيتات Excel وملفات Word من كلامك، وكل حركة في ملفاتك ليها «تراجع»"
+     ],
+     "downloads": [
+      {
+       "arch": "x64",
+       "label": "Windows 64-bit",
+       "file": "AS-Assistant-Setup.exe",
+       "url": "https://github.com/ahmedsartist-ux/AS-Assistant/releases/latest/download/AS-Assistant-Setup.exe",
+       "sha256": "5965ae4c11f57f093dcf61dde43d5176813544f9257d382e489f0ca159656015",
+       "size": 106808889
+      }
+     ]
+    }
+   },
+   "icon": "icons/as-assistant.png"
   },
   {
    "id": "as-remote",
