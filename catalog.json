@@ -94,7 +94,7 @@
      "downloads": [
       {
        "arch": "arm64",
-       "label": "Apple Silicon (M1 – M4)",
+       "label": "Apple Silicon (M1 وأحدث)",
        "file": "AS-Fonts-mac-AppleSilicon.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Fonts/releases/latest/download/AS-Fonts-mac-AppleSilicon.zip",
        "sha256": "e4fca4891d132e3b07d90b0f05db1f644d84a313ac97a840c9258875dbb561b9",
@@ -163,7 +163,7 @@
      "downloads": [
       {
        "arch": "arm64",
-       "label": "Apple Silicon (M1 – M4)",
+       "label": "Apple Silicon (M1 وأحدث)",
        "file": "AS-Vector-mac-AppleSilicon.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Vector/releases/latest/download/AS-Vector-mac-AppleSilicon.zip",
        "sha256": "2c5e5804b970f14dcd94b8be31675f2f6e9d6799a59fb942b9ab908b57e6e918",
@@ -214,7 +214,7 @@
      "downloads": [
       {
        "arch": "arm64",
-       "label": "Apple Silicon (M1 – M4)",
+       "label": "Apple Silicon (M1 وأحدث)",
        "file": "AS-Barcode-mac-AppleSilicon.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Barcode/releases/latest/download/AS-Barcode-mac-AppleSilicon.zip",
        "sha256": "9de70c032436fbf0cb2b2b9ae04a9a143ba2865785d2b29d4f22da9473f2bae5",
@@ -283,7 +283,7 @@
      "downloads": [
       {
        "arch": "arm64",
-       "label": "Apple Silicon (M1 – M4) بس",
+       "label": "Apple Silicon (M1 وأحدث) بس",
        "file": "AS-Convert-mac.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Convert/releases/latest/download/AS-Convert-mac.zip",
        "sha256": "59a8d7689dbe9fb348ce0b28e0ea86fe3a05c322f3efa2f5937ae0f1df6ad69d",
@@ -323,7 +323,7 @@
      "downloads": [
       {
        "arch": "arm64",
-       "label": "Apple Silicon (M1 – M4)",
+       "label": "Apple Silicon (M1 وأحدث)",
        "file": "AS-Struct-mac-AppleSilicon.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Struct/releases/latest/download/AS-Struct-mac-AppleSilicon.zip",
        "sha256": "88771ae81ccec3b1888f9ae851319eeb82f2808bc2d32506221d78978203451e",
@@ -370,7 +370,7 @@
      "downloads": [
       {
        "arch": "arm64",
-       "label": "Apple Silicon (M1 – M4)",
+       "label": "Apple Silicon (M1 وأحدث)",
        "file": "CivilCAD-mac-AppleSilicon.zip",
        "url": "https://github.com/ahmedsartist-ux/CivilCAD/releases/latest/download/CivilCAD-mac-AppleSilicon.zip",
        "sha256": "f9541792eeb62a43a3bd7b459eeba28e3271a33b4494a02e65db77625241e8e0",
@@ -417,7 +417,7 @@
      "downloads": [
       {
        "arch": "arm64",
-       "label": "Apple Silicon (M1 – M4)",
+       "label": "Apple Silicon (M1 وأحدث)",
        "file": "Prim-AS-mac-AppleSilicon.zip",
        "url": "https://github.com/ahmedsartist-ux/Prim-AS/releases/latest/download/Prim-AS-mac-AppleSilicon.zip",
        "sha256": "3a5a5784288481294d19d93d58b2c58cda9e8b936205f25fd92bf93642898203",
@@ -483,7 +483,7 @@
      "downloads": [
       {
        "arch": "arm64",
-       "label": "Apple Silicon (M1 – M4) بس",
+       "label": "Apple Silicon (M1 وأحدث) بس",
        "file": "AS-Hasr-mac.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Hasr/releases/latest/download/AS-Hasr-mac.zip",
        "sha256": "295a5bb650ce5701c1095a3a03b4ed825701b362f6d2a9a46b1eb5302147c88e",
@@ -541,7 +541,7 @@
      "downloads": [
       {
        "arch": "arm64",
-       "label": "Apple Silicon (M1 – M4)",
+       "label": "Apple Silicon (M1 وأحدث)",
        "file": "AS-Island-mac-AppleSilicon.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Island/releases/latest/download/AS-Island-mac-AppleSilicon.zip",
        "sha256": "977229704f581b94432dc081117f1b36536c254b135809da51927ada8c9186e0",
@@ -632,7 +632,7 @@
      "downloads": [
       {
        "arch": "arm64",
-       "label": "Apple Silicon (M1 – M4) بس",
+       "label": "Apple Silicon (M1 وأحدث) بس",
        "file": "ADM-mac.zip",
        "url": "https://github.com/ahmedsartist-ux/ADM/releases/latest/download/ADM-mac.zip",
        "sha256": "356c69ede893393e0b3b5106d359add1d0408336dd3ce4e851b3ceecb2142e5b",
@@ -737,7 +737,7 @@
      "downloads": [
       {
        "arch": "arm64",
-       "label": "Apple Silicon (M1 – M4) بس",
+       "label": "Apple Silicon (M1 وأحدث) بس",
        "file": "AS-Remote-mac.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Remote/releases/latest/download/AS-Remote-mac.zip",
        "sha256": "b5602e5bfa4e5549c7ce10455833b8d63a401029f2a9a4c5fb353d654a091b6a",
@@ -1355,7 +1355,7 @@
      "downloads": [
       {
        "arch": "arm64",
-       "label": "Apple Silicon (M1 – M4)",
+       "label": "Apple Silicon (M1 وأحدث)",
        "file": "AS-Grab-Plugin-mac-AppleSilicon.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Plugin/releases/latest/download/AS-Grab-Plugin-mac-AppleSilicon.zip",
        "sha256": "a092f6fe0dae8bd94fca61484e8e5c86c5c0ce75adab18d6e3c10bce134865b2",
