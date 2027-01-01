@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>AS Grab Plugin for Premiere &amp; After Effects: الفيديو من اللينك للتايم لاين</title>
+<meta name="description" content="بانل جوه Premiere Pro و After Effects: الصق لينك يوتيوب أو إنستجرام أو تيك توك، علّم الثواني اللي عايزها، وتنزل على التايم لاين لوحدها. للماك والويندوز.">
+<meta property="og:title" content="AS Grab Plugin for Premiere &amp; After Effects">
+<meta property="og:description" content="الصق اللينك جوه برنامج المونتاج، والفيديو ينزل على التايم لاين لوحده.">
+<meta property="og:image" content="https://ahmedsartist-ux.github.io/shots/as-grab-plugin-2.jpg">
+<link rel="icon" href="../icons/as-grab-plugin.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&amp;family=Cormorant+Garamond:wght@600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+  :root{--bg:#eadfcb;--card:#f8f0e2;--line:#d3c19f;--ink:#3c0d10;--ink2:#6a4239;--wine:#54060c;--on:#f8f0e2;--gold:#7a4b0c;color-scheme:light}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--ink);font:400 17px/1.8 "IBM Plex Sans Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif}
+  main{max-width:860px;margin:0 auto;padding:36px 22px 72px}
+  a{color:inherit;text-underline-offset:4px}
+  :focus-visible{outline:2.5px solid var(--gold);outline-offset:3px;border-radius:8px}
+  [hidden]{display:none!important}
+  .ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+  .top{display:flex;align-items:center;gap:12px;margin-bottom:30px}
+  .top img{width:52px;height:52px}
+  .top b{font:600 27px/1.15 "Cormorant Garamond",Georgia,serif;display:block}
+  .top div{direction:ltr;text-align:right}
+  .top span{font-size:14.5px;line-height:1.4;color:var(--ink2);display:block}
+  h1{font:700 clamp(33px,7vw,54px)/1.45 "Aref Ruqaa","Geeza Pro",serif;color:var(--wine)}
+  .lead{color:var(--ink2);font-size:18.5px;margin:6px 0 24px;max-width:50ch}
+  .get{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;flex-direction:column;justify-content:center;min-height:66px;min-width:250px;padding:9px 28px;border-radius:15px;background:var(--wine);color:var(--on);font-family:inherit;font-size:19px;font-weight:600;line-height:1.45;text-decoration:none;border:1.5px solid var(--wine);cursor:pointer;text-align:center}
+  .btn small{font-weight:400;font-size:14px}
+  .btn.other{background:transparent;color:var(--wine)}
+  .btn:hover{filter:brightness(1.12)}
+  .btn.other:hover{background:var(--card);filter:none}
+  .said{min-height:1.8em;margin-top:10px;font-size:16px;color:var(--ink2)}
+  .said b{color:var(--wine);font-weight:600}
+  .shot{display:block;width:100%;height:auto;border-radius:18px;margin:26px 0 0}
+  h2{font-size:25px;line-height:1.5;font-weight:700;margin:52px 0 12px;color:var(--wine)}
+  .four{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
+  .four li{border-top:2px solid var(--wine);padding-top:10px}
+  .four i{font:600 36px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;color:var(--wine);display:block}
+  .four b{display:block;font-weight:600;margin-top:8px}
+  .four span{font-size:15.5px;line-height:1.7;color:var(--ink2);display:block}
+  .has{padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+  .has li{border-top:1px solid var(--line);padding:12px 0}
+  .plans{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .plan{background:var(--card);border-radius:16px;padding:18px 22px}
+  .plan b{font-weight:600}
+  .plan strong{display:block;font-size:34px;line-height:1.4;color:var(--wine);font-weight:700}
+  .plan span{color:var(--ink2);font-size:15.5px;display:block}
+  .note{color:var(--ink2);font-size:16px;margin-top:12px}
+  .do{list-style:none;padding:0;counter-reset:n}
+  .do>li{counter-increment:n;display:grid;grid-template-columns:36px 1fr;gap:0 12px;padding:14px 0;border-top:1px solid var(--line)}
+  .do>li:first-child{border-top:0}
+  .do>li::before{content:counter(n);width:31px;height:31px;border-radius:50%;background:var(--wine);color:var(--on);display:grid;place-items:center;font-size:15px;font-weight:600}
+  .do p+p{color:var(--ink2);font-size:16px}
+  .pic{grid-column:2;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:13px 16px;max-width:420px;font-size:14.5px;line-height:1.6}
+  .pic .row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+  .pic i{font-style:normal;background:#e6d7bb;border-radius:7px;padding:2px 14px}
+  .pic .hit{outline:2.5px solid var(--wine);outline-offset:3px;border-radius:7px;font-weight:600}
+  .pic u.hit{padding:0 6px}
+  details{border-top:1px solid var(--line);padding:12px 0}
+  details:last-of-type{border-bottom:1px solid var(--line)}
+  summary{font-weight:600;cursor:pointer}
+  details p{color:var(--ink2);font-size:16px;padding:6px 0 2px}
+  footer{margin-top:44px;color:var(--ink2);font-size:15px}
+  @media (max-width:700px){.four{grid-template-columns:1fr 1fr}.has{grid-template-columns:1fr}}
+  @media (max-width:520px){.btn{width:100%}main{padding-top:24px}.plans{grid-template-columns:1fr}.four{gap:20px 16px}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><img src="../icons/as-grab-plugin.png" alt="" width="52" height="52"><div><b>AS Grab Plugin</b><span>for Premiere &amp; After Effects</span></div></div>
+<h1>الصق اللينك، وينزل على التايم لاين</h1>
+<p class="lead">بانل جوه <span class="ltr">Premiere Pro</span> و <span class="ltr">After Effects</span>. بتلصق لينك يوتيوب أو إنستجرام أو تيك توك، وتاخد الثواني اللي عايزها بس، من غير ما تسيب برنامجك.</p>
+
+<div class="get" id="computer">
+  <a class="btn" id="win" href="https://github.com/ahmedsartist-ux/AS-Grab-Plugin/releases/latest/download/AS-Grab-Plugin-Setup.exe">نزّل للويندوز<small>ويندوز 10 و11</small></a>
+  <a class="btn" id="mac" href="https://github.com/ahmedsartist-ux/AS-Grab-Plugin/releases/latest/download/AS-Grab-Plugin-Mac-Installer.zip">نزّل للماك<small>أي ماك، macOS 13 أو أحدث</small></a>
+</div>
+<div id="phone" hidden>
+  <p class="note" style="margin:0 0 12px">البلجن بيشتغل على الكمبيوتر، وإنت فاتح من الموبايل. ابعت اللينك لنفسك وافتحه من هناك.</p>
+  <div class="get"><a class="btn" href="https://wa.me/?text=https%3A%2F%2Fahmedsartist-ux.github.io%2Fpremiere%2F">ابعته لنفسي على واتساب</a><button class="btn other" id="copy" type="button">انسخ اللينك</button></div>
+</div>
+<p class="said" id="said" role="status"></p>
+
+<img class="shot" src="../shots/as-grab-plugin-2.jpg" width="1280" height="800" alt="بانل AS Grab جوه برنامج المونتاج، والجزء اللي اتعلّم نزل على التايم لاين">
+
+<ol class="four">
+  <li><i>1</i><b>الصق اللينك</b><span>الفيديو بيفتح قدامك في البانل.</span></li>
+  <li><i>2</i><b>علّم الجزء</b><span>من هنا، لحد هنا. أو سيبه كله.</span></li>
+  <li><i>3</i><b>اختار الجودة</b><span>فيديو أو صوت أو صورة.</span></li>
+  <li><i>4</i><b>نزّله</b><span>بينزل عند المؤشر على تراك فاضي.</span></li>
+</ol>
+
+<h2>فيه إيه كمان</h2>
+<ul class="has">
+  <li>أعلى جودة موجودة في الفيديو، لحد 4K وأكتر</li>
+  <li>موجات الصوت تحت الفيديو، وتقص على جزء من الثانية</li>
+  <li>معاينة قبل التحميل، من 0.1 لحد 16 مرة السرعة</li>
+  <li>كذا جزء من نفس الفيديو، ورا بعض على التايم لاين</li>
+  <li>أكتر لحظات الناس رجعتلها في فيديوهات يوتيوب</li>
+  <li>بيحدّث نفسه لوحده من غير ما تنزّل حاجة تاني</li>
+  <li>الصوت بلغة صاحب الفيديو، حتى لو يوتيوب دبلجه</li>
+  <li>MP4 و ProRes، أو صوت WAV و MP3، أو صورة من أي لحظة</li>
+</ul>
+
+<section id="prices" hidden>
+<h2>الأسعار</h2>
+<div class="plans" id="plans"></div>
+<p class="note" id="more"></p>
+</section>
+
+<section id="steps-win">
+<h2>التسطيب على الويندوز</h2>
+<ol class="do">
+  <li><div><p>افتح الملف اللي نزل، ودوس <b>تنصيب</b>. هيتسطّب ويفتح لوحده.</p></div></li>
+  <li><div><p>لو ظهرت <b class="ltr">Windows protected your PC</b>: دوس <b class="ltr">More info</b>، وبعدها <b class="ltr">Run anyway</b>.</p><p>ويندوز بيسأل عشان البرنامج مش متسجّل عند Microsoft. كمّل بس لو نزّلته من الصفحة دي.</p></div>
+    <div class="pic" dir="ltr" aria-hidden="true">Windows protected your PC<br><u class="hit">More info</u><div class="row"><i class="hit">Run anyway</i><i>Don't run</i></div></div></li>
+</ol>
+</section>
+
+<section id="steps-mac">
+<h2>التسطيب على الماك</h2>
+<ol class="do">
+  <li><div><p>افتح الملف اللي نزل، ودوس <b>سطّبه</b>. بيختار نسخة جهازك لوحده ويفتحها.</p></div></li>
+  <li><div><p>أول مرة بس، الماك هيوقّفه: دوس <b class="ltr">Done</b>، وبعدها <b class="ltr">System Settings</b> ← <b class="ltr">Privacy &amp; Security</b>، وانزل لتحت ودوس <b class="ltr">Open Anyway</b>.</p><p>الماك بيسأل عشان البرنامج مش من متجر Apple. كمّل بس لو نزّلته من الصفحة دي.</p></div>
+    <div class="pic" dir="ltr" aria-hidden="true">“Install AS Grab Plugin” was blocked to protect your Mac.<div class="row"><i class="hit">Open Anyway</i></div></div></li>
+</ol>
+</section>
+
+<section>
+<h2>التفعيل</h2>
+<ol class="do">
+  <li><div><p>أول ما يفتح: اكتب اسمك ورقم الواتساب، واختار المدة. أرقام التحويل ظاهرة في نفس الشاشة.</p></div></li>
+  <li><div><p>دوس «اطلب التفعيل على واتساب». الرسالة جاهزة: ابعتها ومعاها صورة التحويل.</p></div></li>
+  <li><div><p>أول ما يتفعّل بيفتح لوحده. وهتلاقيه في برنامج المونتاج من <b class="ltr">Window → Extensions → AS Grab</b>.</p><p>لو برنامج المونتاج كان مفتوح وقت التسطيب، اقفله وافتحه تاني.</p></div></li>
+</ol>
+</section>
+
+<section>
+<h2>أسئلة</h2>
+<details><summary>بيشتغل على إصدار إيه؟</summary><p>Premiere Pro و After Effects من 2022 لحد 2027.</p></details>
+<details><summary>و DaVinci Resolve؟</summary><p>فيه سكريبت ليه: Workspace ← Scripts ← AS Grab، مرة كل ما تفتح Resolve. ونسخة Resolve اللي من Mac App Store مش بتسمح بأي إضافة، فمعاها ومع Final Cut و CapCut بتسحب الملف من شباك AS Grab للتايم لاين.</p></details>
+<details><summary>بيمسح حاجة من شغلي؟</summary><p>لأ. الجزء بينزل على تراك فاضي، ولو مش عاجبك دوس «شيله».</p></details>
+<details><summary>لو غيّرت الجهاز؟</summary><p>التفعيل مربوط بالجهاز. فيه باقات لجهازين وتلاتة، ولو جهازك اتغيّر كلّمنا على واتساب.</p></details>
+<details><summary>الدليل بالصور</summary><p><a href="https://github.com/ahmedsartist-ux/AS-Grab-Plugin/releases/latest/download/AS-Grab-Plugin-Guide.pdf">نزّل الدليل PDF</a></p></details>
+</section>
+
+<footer>تطوير م. أحمد سعد. أي مشكلة: واتساب <a class="ltr" href="https://wa.me/201019752501">01019752501</a>. <span id="ver"></span><br>استخدم اللي ليك حق تستخدمه: حقوق الفيديوهات بتفضل لأصحابها. البلجن مستقل ومش تابع لشركة <span class="ltr">Adobe</span>، و<span class="ltr">Premiere Pro</span> و<span class="ltr">After Effects</span> علامات تجارية ليها.</footer>
+</main>
+<script src="page.js"></script>
+</body>
+</html>

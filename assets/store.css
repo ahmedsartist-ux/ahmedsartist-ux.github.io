@@ -328,7 +328,7 @@ main { flex: 1; outline: none; }
 .chooser { border: 0; border-radius: 22px; padding: 22px; width: min(480px, calc(100vw - 32px)); background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
 .chooser::backdrop { background: rgba(0, 0, 0, .45); backdrop-filter: blur(2px); }
 .chooser .lb-close { position: absolute; top: 12px; inset-inline-start: auto; inset-inline-end: 12px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); cursor: pointer; font-size: 15px; }
-.chooser-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.chooser-head { padding-inline-end: 34px; display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
 .chooser-head img { border-radius: 22%; }
 .chooser-head h2 { margin: 0; font-size: 20px; }
 .chooser-head p { margin: 2px 0 0; color: var(--muted); font-size: 13.5px; }

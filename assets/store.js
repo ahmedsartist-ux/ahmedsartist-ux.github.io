@@ -34,6 +34,7 @@
     design: [["path", { d: "M4 20l4-1 11-11-3-3L5 16z" }], ["path", { d: "M14 6l3 3" }]],
     engineering: [["path", { d: "M3 21h18" }], ["path", { d: "M5 21V9l7-5 7 5v12" }], ["path", { d: "M9 21v-6h6v6" }]],
     mac: [["rect", { x: 3, y: 4, width: 18, height: 12, rx: 2 }], ["path", { d: "M8 20h8" }]],
+    montage: [["path", { d: "M4 7h16M4 12h16M4 17h16" }], ["path", { d: "M9 4v16" }]],
     media: [["rect", { x: 3, y: 5, width: 18, height: 14, rx: 2 }], ["path", { d: "M10 9l5 3-5 3z" }]],
     phone: [["rect", { x: 7, y: 2, width: 10, height: 20, rx: 2 }], ["path", { d: "M11 18h2" }]],
     grid: SQUARES,
@@ -85,14 +86,17 @@
   const catName = (id) => (state.catalog.categories.find((c) => c.id === id) || {}).name || "";
 
   const PLAT = { mac: "ماك", windows: "ويندوز", android: "أندرويد", ios: "آيفون", web: "أي موبايل" };
-  const SECTION = { design: "للمصممين والمطابع", engineering: "للمهندسين والمكاتب", mac: "أدوات للماك", media: "فرجة وصوت", phone: "للموبايل" };
+  const SECTION = { design: "للمصممين والمطابع", montage: "للمونتاج وصنّاع المحتوى", engineering: "للمهندسين والمكاتب", mac: "أدوات للماك", media: "فرجة وصوت", phone: "للموبايل" };
   const PHRASE = { all: "للماك والويندوز والموبايل", mac: "للماك", windows: "للويندوز", phone: "للموبايل" };
 
   // ---- Programs with ready files for several devices (AS Grab: Windows, Mac, iPhone, Android): one card, and a
   // tap opens "which device?" and downloads that file right away.
   const ORDER = ["windows", "mac", "ios", "android"];
   const FOR = { windows: "للويندوز", mac: "للماك", ios: "للآيفون", android: "للأندرويد" };
+  /** One small installer for every Mac (mac.setup): it picks this Mac's copy, checks it and puts it in Applications. */
+  const macSetup = (a) => { const s = a.platforms && a.platforms.mac && a.platforms.mac.setup; return s && /^https:\/\/github\.com\//.test(String(s.url)) ? s : null; };
   const dlsOf = (a, k) => {
+    if (k === "mac" && macSetup(a)) return [macSetup(a)];
     const v = a.platforms && a.platforms[k];
     return v && Array.isArray(v.downloads) ? v.downloads.filter((d) => d && d.old !== true && /^https:\/\/github\.com\//.test(String(d.url))) : [];
   };
@@ -383,6 +387,11 @@
   function macSteps(a) {
     if (!a.platforms.mac || native) return null;
     const id = nid();
+    if (macSetup(a)) return h("section", { class: "block", "aria-labelledby": id }, h("h2", { id, text: "التثبيت على الماك" }),
+      h("ol", { class: "install" },
+        h("li", {}, h("span", {}, h("b", { text: "نزّل الملف وافتحه، ودوس «سطّبه». " }), "بيختار نسخة جهازك لوحده، ويحطها في Applications، ويفتحها.")),
+        h("li", {}, h("span", {}, h("b", { text: "أول مرة بس، لو الماك وقّفه: " }), "دوس Done، وبعدها System Settings ← Privacy & Security ← Open Anyway.")),
+        h("li", {}, h("span", {}, h("b", { text: "فعّل: " }), "اكتب اسمك ورقمك جوّه البرنامج ودوس «اطلب التفعيل على واتساب». أول ما يتفعّل بيفتح لوحده."))));
     return h("section", { class: "block", "aria-labelledby": id }, h("h2", { id, text: "التثبيت على الماك" }),
       h("ol", { class: "install" },
         h("li", {}, h("span", {}, h("b", { text: "الأسهل: من AS Store للماك. " }), "بيختار النسخة المناسبة لجهازك ويثبّتها ويحدّثها لوحده.")),
@@ -468,6 +477,8 @@
     const mac = a.platforms.mac;
     const macPart = () => {
       if (!mac) return;
+      const one = macSetup(a);
+      if (one) { p.append(dlButton(one.url, "نزّل للماك", "أي ماك، وبيختار نسخة جهازك لوحده", state.os === "mac")); return; }
       const arch = state.arch;
       const sorted = [...mac.downloads].sort((x, y) => (y.arch === arch) - (x.arch === arch));
       if (state.os === "mac") p.append(dlButton("asstore://app/" + a.id, "افتح في AS Store", "لو AS Store متثبّت عندك", true, "icons/as-store.png"));
@@ -525,7 +536,7 @@
 
   const PICK = {
     windows: { name: "ويندوز", note: () => "ويندوز 10 و11، 64 بت", after: (a) => (winBuild(a) && winBuild(a).installer === true ? "افتح الملف اللي نزل ودوس «تنصيب»، وهتلاقي البرنامج في قايمة Start وعلى سطح المكتب." : `فك الضغط (كليك يمين ← Extract All) وافتح ${(winBuild(a) && winBuild(a).exe) || a.name + ".exe"}.`) + " لو ظهرت Windows protected your PC دوس More info ← Run anyway." },
-    mac: { name: "ماك", note: (d) => d.label || "", after: "افتح الملف واسحب البرنامج لفولدر Applications. أول مرة لو الماك قال إنه مش عارف المطوّر: الإعدادات ← الخصوصية والأمان ← «افتح على أي حال»." },
+    mac: { name: "ماك", note: (d) => d.label || "", after: (a) => (macSetup(a) ? "افتح الملف اللي نزل ودوس «سطّبه»، وهيفتح لوحده. أول مرة بس، لو الماك وقّفه: دوس Done، وبعدها System Settings ← Privacy & Security ← Open Anyway." : "افتح الملف واسحب البرنامج لفولدر Applications. أول مرة لو الماك قال إنه مش عارف المطوّر: الإعدادات ← الخصوصية والأمان ← «افتح على أي حال».") },
     ios: { name: "آيفون", note: () => "ملف IPA، بيتسطّب بـ Sideloadly من الكمبيوتر", after: "شغّل Developer Mode على الآيفون، ووصّله بالكمبيوتر وافتح Sideloadly واسحب الملف عليه واكتب الـ Apple ID بتاعك. بعد التثبيت: الإعدادات ← عام ← VPN وإدارة الجهاز ← Trust. الخطوات كاملة في صفحة البرنامج." },
     android: { name: "أندرويد", note: (d) => d.label || "أندرويد 8 أو أحدث", after: "افتح الملف من الإشعارات. لو قالك التثبيت مش مسموح: فعّل «السماح من هذا المصدر» وارجع اضغط تثبيت." },
   };

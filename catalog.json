@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-31T22:18:29Z",
+ "updated": "2027-01-01T02:17:45Z",
  "seller": {
   "nameAr": "م. أحمد سعد",
   "nameEn": "Eng. Ahmed Saad",
@@ -44,6 +44,10 @@
   {
    "id": "design",
    "name": "تصميم وطباعة"
+  },
+  {
+   "id": "montage",
+   "name": "مونتاج"
   },
   {
    "id": "engineering",
@@ -1285,6 +1289,108 @@
     }
    },
    "icon": "icons/as-grab-dl.png"
+  },
+  {
+   "id": "as-grab-plugin",
+   "name": "AS Grab Plugin for Premiere & After Effects",
+   "category": "montage",
+   "repo": "AS-Grab-Plugin",
+   "tagline": "الصق اللينك جوه برنامج المونتاج، وينزل على التايم لاين لوحده.",
+   "about": "بانل جوه Premiere Pro و After Effects، وسكريبت لـ DaVinci Resolve. الصق اللينك، اتفرج على الفيديو جوه البانل، علّم الثواني اللي عايزها، وهتنزل عند المؤشر على تراك فاضي بصيغة جاهزة للمونتاج. ولأي برنامج تاني: اسحب الملف من الشباك الصغير. البلجن مستقل ومش تابع لشركة Adobe.",
+   "features": [
+    "ينزل على التايم لاين عند المؤشر، من غير ما يمسح حاجة",
+    "معاينة قبل التحميل بسرعة من 0.1 لحد 16 مرة",
+    "الثواني اللي عايزها بس، أو كذا جزء ورا بعض",
+    "موجات الصوت تحت الفيديو: قرّبها وقص على جزء من الثانية",
+    "أكتر لحظات الناس رجعتلها في فيديوهات يوتيوب",
+    "الصوت بلغة صاحب الفيديو الأصلية، حتى لو يوتيوب دبلجه",
+    "MP4 و ProRes لحد 4K، أو صوت WAV و MP3، أو صورة من أي لحظة",
+    "بيتسطّب بزرار واحد، وبيحدّث نفسه لوحده"
+   ],
+   "shots": [
+    "shots/as-grab-plugin-2.jpg",
+    "shots/as-grab-plugin-1.jpg"
+   ],
+   "activation": "control",
+   "platforms": {
+    "windows": {
+     "version": "1.0.0",
+     "exe": "ASGrabPlugin.exe",
+     "installer": true,
+     "scope": "user",
+     "news": [
+      "أول نسخة: بانل AS Grab جوه Premiere Pro و After Effects، وسكريبت لـ DaVinci Resolve",
+      "الصق اللينك وينزل على التايم لاين لوحده، بأعلى جودة موجودة",
+      "معاينة قبل التحميل بسرعة من 0.1 لحد 16 مرة، وتنزيل الثواني اللي عايزها بس",
+      "موجات الصوت تحت الفيديو: قرّبها وقص على جزء من الثانية",
+      "الصوت بلغة صاحب الفيديو الأصلية، حتى لو يوتيوب دبلجه"
+     ],
+     "news_en": [
+      "First version: the AS Grab panel inside Premiere Pro and After Effects, and a script for DaVinci Resolve",
+      "Paste a link and it lands on the timeline by itself, in the best quality there is",
+      "Watch before you download, from 0.1x to 16x, and take only the seconds you want",
+      "The sound's shape under the video: zoom in and cut to a part of a second",
+      "The sound is the speaker's own language, even when YouTube dubbed the video"
+     ],
+     "downloads": [
+      {
+       "arch": "x64",
+       "label": "Windows 64-bit",
+       "file": "AS-Grab-Plugin-Setup.exe",
+       "url": "https://github.com/ahmedsartist-ux/AS-Grab-Plugin/releases/latest/download/AS-Grab-Plugin-Setup.exe",
+       "sha256": "0bf5fe63e5df32606fb3a3afba9167d6cbc22fd682deae1dca993107fa58f204",
+       "size": 152391991
+      }
+     ]
+    },
+    "mac": {
+     "bundle": "com.ahmedsaad.asgrabplugin",
+     "app": "AS Grab Plugin.app",
+     "version": "1.0.0",
+     "minOS": "13.0",
+     "downloads": [
+      {
+       "arch": "arm64",
+       "label": "Apple Silicon (M1 – M4)",
+       "file": "AS-Grab-Plugin-mac-AppleSilicon.zip",
+       "url": "https://github.com/ahmedsartist-ux/AS-Grab-Plugin/releases/latest/download/AS-Grab-Plugin-mac-AppleSilicon.zip",
+       "sha256": "a092f6fe0dae8bd94fca61484e8e5c86c5c0ce75adab18d6e3c10bce134865b2",
+       "size": 185410747
+      },
+      {
+       "arch": "x86_64",
+       "label": "Intel",
+       "file": "AS-Grab-Plugin-mac-Intel.zip",
+       "url": "https://github.com/ahmedsartist-ux/AS-Grab-Plugin/releases/latest/download/AS-Grab-Plugin-mac-Intel.zip",
+       "sha256": "7565b7dcdaf97abda6aad5007c0c2d03e68d71bbc06317b6b8d6fb7ea98f4d91",
+       "size": 197298298
+      }
+     ],
+     "news": [
+      "أول نسخة: بانل AS Grab جوه Premiere Pro و After Effects، وسكريبت لـ DaVinci Resolve",
+      "الصق اللينك وينزل على التايم لاين لوحده، بأعلى جودة موجودة",
+      "معاينة قبل التحميل بسرعة من 0.1 لحد 16 مرة، وتنزيل الثواني اللي عايزها بس",
+      "موجات الصوت تحت الفيديو: قرّبها وقص على جزء من الثانية",
+      "الصوت بلغة صاحب الفيديو الأصلية، حتى لو يوتيوب دبلجه"
+     ],
+     "setup": {
+      "arch": "universal",
+      "label": "أي ماك، بيختار نسخة جهازك لوحده",
+      "file": "AS-Grab-Plugin-Mac-Installer.zip",
+      "url": "https://github.com/ahmedsartist-ux/AS-Grab-Plugin/releases/latest/download/AS-Grab-Plugin-Mac-Installer.zip",
+      "sha256": "734273f3a864941c9d7023392824b4749482a2213ec5e404eae59bb6f757d675",
+      "size": 469335
+     },
+     "news_en": [
+      "First version: the AS Grab panel inside Premiere Pro and After Effects, and a script for DaVinci Resolve",
+      "Paste a link and it lands on the timeline by itself, in the best quality there is",
+      "Watch before you download, from 0.1x to 16x, and take only the seconds you want",
+      "The sound's shape under the video: zoom in and cut to a part of a second",
+      "The sound is the speaker's own language, even when YouTube dubbed the video"
+     ]
+    }
+   },
+   "icon": "icons/as-grab-plugin.png"
   },
   {
    "id": "as-shield",
