@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2027-01-01T02:17:45Z",
+ "updated": "2027-01-01T20:48:47Z",
  "seller": {
   "nameAr": "م. أحمد سعد",
   "nameEn": "Eng. Ahmed Saad",
@@ -1153,28 +1153,28 @@
    "activation": "control",
    "platforms": {
     "windows": {
-     "version": "2.0.1",
+     "version": "2.0.2",
      "exe": "ASGrab.exe",
      "installer": true,
      "news": [
+      "الصوت بينزل بلغة صاحب الفيديو الأصلية، حتى لو يوتيوب دبلجه بلغة تانية",
       "الجودات بتظهر أول ما تحط اللينك: يوتيوب في أقل من ربع ثانية، وباقي المواقع الكبيرة في حدود ثانية",
       "التحميل بيبدأ وانت لسه بتختار الجودة، والـMP3 بيجهز في لحظة",
       "عجلة الماوس على شريط الصوت بتعلّي وتوطّي",
       "أيقونة البرنامج في التاسك بار ما بقتش تفضى بعد التحديث",
       "AS Grab رجع برنامج لوحده بشكله القديم: الصق اللينك واختار الجودة",
       "التحميل من يوتيوب بقى أسرع ومن غير ما يطلب تسجيل دخول",
-      "في التحميلات: «وقّف الكل» و«كمّل الكل»، والمجدول تقدر تبدأه دلوقتي",
-      "المتصفح اللي جوه البرنامج بقى من غير إعلانات، والفيديو بيملا الشاشة"
+      "في التحميلات: «وقّف الكل» و«كمّل الكل»، والمجدول تقدر تبدأه دلوقتي"
      ],
      "news_en": [
+      "Sound is saved in the speaker's own language, even when YouTube dubbed the video",
       "Qualities show as soon as you give a link: under a quarter of a second for YouTube, about a second for the other big sites",
       "The download begins while you are still choosing, and MP3s are ready in a moment",
       "Turn the mouse wheel over the volume bar to change the volume",
       "The taskbar icon no longer turns blank after an update",
       "AS Grab is a program of its own again, with its original look: paste a link, pick the quality",
       "Downloads from YouTube are faster and don't ask you to sign in",
-      "In Downloads: pause all, resume all, and start a scheduled one now",
-      "The built-in browser has no ads, and videos fill the screen"
+      "In Downloads: pause all, resume all, and start a scheduled one now"
      ],
      "downloads": [
       {
@@ -1182,15 +1182,15 @@
        "label": "Windows 64-bit",
        "file": "AS-Grab-Setup.exe",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Downloader/releases/latest/download/AS-Grab-Setup.exe",
-       "sha256": "ae5c06afc050787a302f1207ee72bdebc307509145c91f9990428a7df7815888",
-       "size": 148370827
+       "sha256": "b6d5d39df98cf48b0534420aad860904a332137eeea3f25f527660e590643fe2",
+       "size": 148374674
       }
      ]
     },
     "mac": {
      "bundle": "com.ahmedsaad.asgrabdl",
      "app": "AS Grab.app",
-     "version": "2.0.1",
+     "version": "2.0.2",
      "minOS": "14.0",
      "downloads": [
       {
@@ -1198,11 +1198,12 @@
        "label": "أي ماك (Apple Silicon و Intel)",
        "file": "AS-Grab-mac.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Downloader/releases/latest/download/AS-Grab-mac.zip",
-       "sha256": "a143e0966c05fab47e31c1a5388dda340dfdd28357ee314cc1fc435576e2da19",
-       "size": 75591747
+       "sha256": "52d5a3bbca953c876a697a03748d0ef5ca1b2173995f205f30b35b2bebe108f9",
+       "size": 75598934
       }
      ],
      "news": [
+      "الصوت بينزل بلغة صاحب الفيديو الأصلية، حتى لو يوتيوب دبلجه بلغة تانية",
       "الجودات بتظهر أول ما تحط اللينك: يوتيوب في أقل من ربع ثانية، وباقي المواقع الكبيرة في حدود ثانية",
       "التحميل بيبدأ وانت لسه بتختار الجودة، والـMP3 بيجهز في لحظة",
       "AS Grab رجع برنامج لوحده بشكله القديم: الصق اللينك واختار الجودة",
@@ -1212,6 +1213,7 @@
       "التحديثات بتجيلك جوه البرنامج نفسه، ولو «مش دلوقتي» تلاقيها في الإعدادات"
      ],
      "news_en": [
+      "Sound is saved in the speaker's own language, even when YouTube dubbed the video",
       "Qualities show as soon as you give a link: under a quarter of a second for YouTube, about a second for the other big sites",
       "The download begins while you are still choosing, and MP3s are ready in a moment",
       "AS Grab is a program of its own again, with its original look: paste a link, pick the quality",
@@ -1222,9 +1224,10 @@
      ]
     },
     "ios": {
-     "version": "2.0.1",
+     "version": "2.0.2",
      "sideload": true,
      "news": [
+      "الصوت بينزل بلغة صاحب الفيديو الأصلية، حتى لو يوتيوب دبلجه بلغة تانية",
       "الجودات بتظهر أول ما تحط اللينك: يوتيوب في أقل من ربع ثانية، وباقي المواقع الكبيرة في حدود ثانية",
       "التحميل بيبدأ وانت لسه بتختار الجودة، والـMP3 بيجهز في لحظة",
       "AS Grab رجع برنامج لوحده بشكله القديم: الصق اللينك واختار الجودة",
@@ -1234,6 +1237,7 @@
       "التحديثات بتجيلك جوه البرنامج نفسه، ولو «مش دلوقتي» تلاقيها في الإعدادات"
      ],
      "news_en": [
+      "Sound is saved in the speaker's own language, even when YouTube dubbed the video",
       "Qualities show as soon as you give a link: under a quarter of a second for YouTube, about a second for the other big sites",
       "The download begins while you are still choosing, and MP3s are ready in a moment",
       "AS Grab is a program of its own again, with its original look: paste a link, pick the quality",
@@ -1248,33 +1252,33 @@
        "label": "آيفون، ملف IPA",
        "file": "AS-Grab-iphone.ipa",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Downloader/releases/latest/download/AS-Grab-iphone.ipa",
-       "sha256": "226fe1b8d372db921193548616751ab06c4a1b372adc8391670a423fb10240f6",
-       "size": 45764498
+       "sha256": "b6e0e5cfaba9b454bc41928443db5731d672608a40f4a69862b75070d2bdaa46",
+       "size": 45767373
       }
      ]
     },
     "android": {
-     "version": "2.0.1",
+     "version": "2.0.2",
      "minOS": "8",
      "news": [
+      "الصوت بينزل بلغة صاحب الفيديو الأصلية، حتى لو يوتيوب دبلجه بلغة تانية",
       "الجودات بتظهر أول ما تحط اللينك: يوتيوب في أقل من ربع ثانية، وباقي المواقع الكبيرة في حدود ثانية",
       "التحميل بيبدأ وانت لسه بتختار الجودة، والـMP3 بيجهز في لحظة",
       "الأغنية ما بقتش تقف وتشتغل لوحدها، ولما تقفل البرنامج بتقف معاه",
       "AS Grab رجع برنامج لوحده بشكله القديم: الصق اللينك واختار الجودة",
       "التحميل من يوتيوب بقى أسرع ومن غير ما يطلب تسجيل دخول",
       "في التحميلات: «وقّف الكل» و«كمّل الكل»، والمجدول تقدر تبدأه دلوقتي",
-      "المتصفح اللي جوه البرنامج بقى من غير إعلانات، والفيديو بيملا الشاشة",
-      "التحديثات بتجيلك جوه البرنامج نفسه، ولو «مش دلوقتي» تلاقيها في الإعدادات"
+      "المتصفح اللي جوه البرنامج بقى من غير إعلانات، والفيديو بيملا الشاشة"
      ],
      "news_en": [
+      "Sound is saved in the speaker's own language, even when YouTube dubbed the video",
       "Qualities show as soon as you give a link: under a quarter of a second for YouTube, about a second for the other big sites",
       "The download begins while you are still choosing, and MP3s are ready in a moment",
       "Songs no longer stop and start on their own, and closing the app stops them",
       "AS Grab is a program of its own again, with its original look: paste a link, pick the quality",
       "Downloads from YouTube are faster and don't ask you to sign in",
       "In Downloads: pause all, resume all, and start a scheduled one now",
-      "The built-in browser has no ads, and videos fill the screen",
-      "Updates show inside the app itself; choose “Not now” and they wait in Settings"
+      "The built-in browser has no ads, and videos fill the screen"
      ],
      "downloads": [
       {
@@ -1282,8 +1286,8 @@
        "label": "أندرويد 8 أو أحدث",
        "file": "AS-Grab-android.apk",
        "url": "https://github.com/ahmedsartist-ux/AS-Grab-Downloader/releases/latest/download/AS-Grab-android.apk",
-       "sha256": "8828ed9bdb3ebfe1b5cca78d3fcb5d83b00e9980f58f2c5812fa2bc2a4720857",
-       "size": 103643255
+       "sha256": "fc98704f4c801b2e851aa68aa73d35e7bdad86f1c4ca44ba33924f097c88e418",
+       "size": 103639187
       }
      ]
     }
