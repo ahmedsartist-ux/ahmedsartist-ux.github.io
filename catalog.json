@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2027-01-02T00:27:17Z",
+ "updated": "2027-01-02T00:46:14Z",
  "seller": {
   "nameAr": "م. أحمد سعد",
   "nameEn": "Eng. Ahmed Saad",
@@ -794,15 +794,14 @@
      ]
     },
     "windows": {
-     "version": "2.0.1",
+     "version": "2.0.2",
      "exe": "AS TV.exe",
      "installer": true,
      "folder": "AS TV",
      "news": [
-      "مهم للنسخ القديمة (2.0.0 وأقدم): زرار «حدّث دلوقتي» مش هيكمّل المرة دي. افتح ahmedsaad.studio ونزّل AS TV للويندوز وسطّبه، واشتراكاتك وتفعيلك هيفضلوا زي ما هم",
-      "بقى بيتسطّب زي أي برنامج ويندوز: ملف Setup، وأيقونة في قايمة Start وعلى سطح المكتب، ومكانه في الكنترول بانل",
-      "ومن 2.0.1 ورايح، التحديث من جوه البرنامج بيكمّل لوحده",
-      "الدخول بحساب جوجل كان بيقف برسالة غلط، واتصلح: ادخل بنفس الإيميل على كل أجهزتك وهتلاقي حاجتك زي ما هي"
+      "مهم للنسخ القديمة (2.0.0 وأقدم): زرار «حدّث دلوقتي» مش هيكمّل. افتح ahmedsaad.studio ونزّل AS TV للويندوز وسطّبه، واشتراكاتك وتفعيلك هيفضلوا زي ما هم",
+      "الترجمة اللي تقفلها تفضل مقفولة: كانت بترجع لوحدها لما توقّف الفيلم شوية وتشغّله تاني",
+      "ولغة الصوت والترجمة اللي تختارها بتفضل معاك في نفس الفيلم أو المسلسل أو القناة، حتى لو قفلت البرنامج ورجعت"
      ],
      "downloads": [
       {
@@ -810,16 +809,16 @@
        "label": "Windows 64-bit",
        "file": "AS-TV-Setup.exe",
        "url": "https://github.com/ahmedsartist-ux/AS-TV/releases/latest/download/AS-TV-Setup.exe",
-       "sha256": "0c7fe86a1d2b6b9fff8570a86968f7fa61df31e8f05a73d30f60d57f3150c0e7",
-       "size": 26417240
+       "sha256": "386a1728b59d0f4c69855860be2933448bf47488fa67f3856e108462ba0e4a83",
+       "size": 26425937
       },
       {
        "arch": "x64",
        "label": "Windows 64-bit",
        "file": "AS-TV-windows.zip",
        "url": "https://github.com/ahmedsartist-ux/AS-TV/releases/latest/download/AS-TV-windows.zip",
-       "sha256": "d0962a3c3724cd02996024e51e022c07da8c0c2f67de55d2c227b89995354c2c",
-       "size": 37516738,
+       "sha256": "d3e6d9a3e39c7116fb704a07cf2b5598afb430838dbd241dea9cd8bafeb4b1c0",
+       "size": 37521610,
        "old": true
       }
      ]
