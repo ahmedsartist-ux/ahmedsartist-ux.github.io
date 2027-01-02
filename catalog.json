@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2027-01-02T00:07:29Z",
+ "updated": "2027-01-02T00:27:17Z",
  "seller": {
   "nameAr": "م. أحمد سعد",
   "nameEn": "Eng. Ahmed Saad",
@@ -1398,6 +1398,108 @@
     }
    },
    "icon": "icons/as-grab-plugin.png"
+  },
+  {
+   "id": "as-sfx",
+   "name": "AS SFX for Premiere & After Effects",
+   "category": "montage",
+   "repo": "AS-SFX",
+   "tagline": "كل أصواتك جوه المونتاج: دوّر، اسمع، واسحب على التايم لاين.",
+   "about": "بانل جوه Premiere Pro و After Effects بيجمع مكتبة الساوند إفكتس بتاعتك كلها: دوّر بالعربي أو الإنجليزي، اسمع الصوت أول ما تقف عليه، حدد بالماوس الحتة اللي عايزها من الموجة، واسحبها على التايم لاين. ومعاه بحث سريع بالاختصار حتى والبانل مقفول، وشباك تسحب منه لأي برنامج مونتاج تاني.",
+   "features": [
+    "اسحب الصوت على التايم لاين، أو Enter ينزّله عند المؤشر",
+    "حدد بالماوس حتة من الموجة، اسمعها، ونزّلها هي بس",
+    "بحث سريع بالاختصار (Alt+J) حتى والبانل مقفول",
+    "دوّر بالعربي أو الإنجليزي، و12 تصنيف بيتعملوا لوحدهم",
+    "بينزل على تراك فاضي من غير ما يلمس كليباتك، و«شيله» أو بدّله باللي بعده",
+    "على كل كَت أو كل ماركر مرة واحدة",
+    "مستوى الصوت، عكس، طبقة، دخول وخروج: على نسخة جديدة والأصل زي ما هو",
+    "بيتسطّب بزرار واحد، وبيحدّث نفسه لوحده"
+   ],
+   "shots": [
+    "shots/as-sfx-1.jpg",
+    "shots/as-sfx-2.jpg"
+   ],
+   "activation": "control",
+   "platforms": {
+    "windows": {
+     "version": "1.0.0",
+     "exe": "ASSFX.exe",
+     "installer": true,
+     "scope": "user",
+     "news": [
+      "أول نسخة: كل أصواتك جوه Premiere Pro و After Effects، وشباك تسحب منه لأي برنامج مونتاج",
+      "دوّر بالعربي أو الإنجليزي، واسمع الصوت أول ما تقف عليه",
+      "اسحب بالماوس على الموجة، حدد الحتة اللي عايزها، ونزّلها هي بس",
+      "بحث سريع بالاختصار من غير ما تفتح البانل، وEnter ينزّل الصوت عند المؤشر",
+      "بينزل على تراك فاضي من غير ما يلمس كليباتك، ولو مش عاجبك: «شيله» أو بدّله باللي بعده"
+     ],
+     "news_en": [
+      "First version: all your sounds inside Premiere Pro and After Effects, and a window to drag from into any editor",
+      "Search in Arabic or English, and hear a sound the moment you land on it",
+      "Drag across the waveform, mark just the part you want, and drop only that",
+      "Quick Search on a shortcut without opening the panel; Enter drops the sound at the playhead",
+      "Lands on a free track without touching your clips; not right? Remove it or swap it for the next one"
+     ],
+     "downloads": [
+      {
+       "arch": "x64",
+       "label": "Windows 64-bit",
+       "file": "AS-SFX-Setup.exe",
+       "url": "https://github.com/ahmedsartist-ux/AS-SFX/releases/latest/download/AS-SFX-Setup.exe",
+       "sha256": "cd8fe870c4256d06ed947fc08f6972898d09e945a23546788c655878305f34ae",
+       "size": 134769270
+      }
+     ]
+    },
+    "mac": {
+     "bundle": "com.ahmedsaad.assfx",
+     "app": "AS SFX.app",
+     "version": "1.0.0",
+     "minOS": "13.0",
+     "downloads": [
+      {
+       "arch": "arm64",
+       "label": "Apple Silicon (M1 وأحدث)",
+       "file": "AS-SFX-mac-AppleSilicon.zip",
+       "url": "https://github.com/ahmedsartist-ux/AS-SFX/releases/latest/download/AS-SFX-mac-AppleSilicon.zip",
+       "sha256": "b53f2291f04f8fe8cf6bf2a510289b2979e8dfbd4f4d00bdbe5f18645fb636c2",
+       "size": 147058273
+      },
+      {
+       "arch": "x86_64",
+       "label": "Intel",
+       "file": "AS-SFX-mac-Intel.zip",
+       "url": "https://github.com/ahmedsartist-ux/AS-SFX/releases/latest/download/AS-SFX-mac-Intel.zip",
+       "sha256": "f75646d261ddf67f534a67ce518257e9c91a2629c95f93fc306230b6e2000a0c",
+       "size": 160282982
+      }
+     ],
+     "news": [
+      "أول نسخة: كل أصواتك جوه Premiere Pro و After Effects، وشباك تسحب منه لأي برنامج مونتاج",
+      "دوّر بالعربي أو الإنجليزي، واسمع الصوت أول ما تقف عليه",
+      "اسحب بالماوس على الموجة، حدد الحتة اللي عايزها، ونزّلها هي بس",
+      "بحث سريع بالاختصار من غير ما تفتح البانل، وEnter ينزّل الصوت عند المؤشر",
+      "بينزل على تراك فاضي من غير ما يلمس كليباتك، ولو مش عاجبك: «شيله» أو بدّله باللي بعده"
+     ],
+     "setup": {
+      "arch": "universal",
+      "label": "أي ماك، بيختار نسخة جهازك لوحده",
+      "file": "AS-SFX-Mac-Installer.zip",
+      "url": "https://github.com/ahmedsartist-ux/AS-SFX/releases/latest/download/AS-SFX-Mac-Installer.zip",
+      "sha256": "e21b939ccf1f8275d046971541b7327609a57771cdb4ee57ca77041652280b27",
+      "size": 587827
+     },
+     "news_en": [
+      "First version: all your sounds inside Premiere Pro and After Effects, and a window to drag from into any editor",
+      "Search in Arabic or English, and hear a sound the moment you land on it",
+      "Drag across the waveform, mark just the part you want, and drop only that",
+      "Quick Search on a shortcut without opening the panel; Enter drops the sound at the playhead",
+      "Lands on a free track without touching your clips; not right? Remove it or swap it for the next one"
+     ]
+    }
+   },
+   "icon": "icons/as-sfx.png"
   },
   {
    "id": "as-shield",
